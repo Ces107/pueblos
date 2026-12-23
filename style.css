@@ -45,6 +45,9 @@ body[data-p=play] #acts button{pointer-events:none}
 #acts button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:18px;background:var(--cream);box-shadow:0 3px 0 var(--edge);font-weight:600;font-size:16px;line-height:1.1}
 #giant{grid-column:1/-1;display:none;min-height:44px;align-items:center;justify-content:center;border-radius:16px;background:#fff8eae6;color:var(--ink);font-weight:500;font-size:15px;text-decoration:none;text-align:center;padding:6px 12px}
 body[data-p=end] #giant{display:flex}
+#book{grid-column:1/-1;display:none;min-height:50px;align-items:center;justify-content:center;border-radius:18px;background:#ffc02e;box-shadow:0 3px 0 #c98a10;color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;text-align:center;padding:6px 12px}
+body[data-p=end] #book:not([hidden]){display:flex}body[data-p=end] #acts{max-height:190px}
+#provs{display:inline-block;margin:10px 0 4px;padding:9px 0;color:var(--ink);font-weight:500;font-size:15px;text-underline-offset:3px}body[data-typing] #provs{display:none}
 #card .giant{grid-column:1/-1;background:none;box-shadow:none;min-height:40px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 #top,#count,#ground{transition:color .8s}
 body[data-dark] #top{color:#fff3d6}body[data-dark] #top .ic{color:var(--ink)}

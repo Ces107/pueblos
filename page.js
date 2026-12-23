@@ -22,6 +22,7 @@
     n0: ['Cargando los edificios', 'Loading the buildings'], bandsT: ['Edificios que hoy siguen en pie, según cuándo se construyeron', 'Buildings standing today, by when they were built'], before: ['antes de 1950', 'before 1950'],
     count: ['{a} de los {b} edificios que siguen en pie', '{a} of the {b} buildings still standing'],
     countAll: ['{a} edificios siguen en pie', '{a} buildings are standing'],
+    countZ: ['{a} de los {b} edificios en pie de esta zona', '{a} of the {b} buildings standing in this area'], countZAll: ['{a} edificios en pie en esta zona', '{a} buildings standing in this area'],
     drawn: ['En el suelo: mapa dibujado a mano, de entre 1915 y 1960', 'On the ground: hand-drawn map, made between 1915 and 1960'], map: ['En el suelo: primer mapa impreso del IGN', 'On the ground: first printed map'], y1956: ['En el suelo: foto aérea de 1956-1957', 'On the ground: aerial photo of 1956-57'], today: ['En el suelo: foto aérea actual', 'On the ground: aerial photo of today'],
     err: ['No se han podido cargar los edificios de {a}. Comprueba la conexión.', 'The buildings of {a} did not load. Check your connection.'], again: ['Volver a intentarlo', 'Try again'], other: ['Buscar otro pueblo', 'Find another town'],
     gl: ['Este navegador no puede dibujar en 3D. Prueba con Chrome o Safari actualizados.', 'This browser cannot draw in 3D. Try an up-to-date Chrome or Safari.'],
@@ -49,7 +50,8 @@
     w3: ['La forma de cada edificio y sus plantas son las del Catastro, y se dibujan 3 metros por planta. Donde faltan las plantas, la altura es aproximada. Los colores, los tejados y las ventanas no son los reales.', 'The outline and floors of each building come from the land registry, drawn at 3 metres a floor. Where floors are missing, the height is a guess. Colours, roofs and windows are not the real ones.'],
     priv: ['Privacidad', 'Privacy'], privT: ['Contamos cuántas veces se abre y se envía cada pueblo, sin cookies y sin saber quién eres. La casa que buscas y tu posición no salen de tu teléfono.', 'We count how often each town is opened and sent, without cookies and without knowing who you are. The house you look for and your position never leave your phone.'],
     src: ['Fuentes', 'Sources'], srcT: ['Edificios y años: Dirección General del Catastro y catastros forales, reunidos por IagoFrenandez en GitHub (CC BY 4.0; Gipuzkoa, CC BY-SA). Mapas y fotos aéreas: CC BY 4.0 scne.es, Instituto Geográfico Nacional. Calles: CartoCiudad, CC BY 4.0 scne.es. Relieve: Mapzen, Tilezen y sus fuentes. Habitantes: INE y P. Vall Prat, Historical municipal boundaries of Spain (CC BY 4.0). Iglesias y castillos: © colaboradores de OpenStreetMap.', 'Buildings and years: Dirección General del Catastro and regional registries, gathered by IagoFrenandez on GitHub (CC BY 4.0; Gipuzkoa CC BY-SA). Maps and aerial photos: CC BY 4.0 scne.es, Instituto Geográfico Nacional. Streets: CartoCiudad, CC BY 4.0 scne.es. Relief: Mapzen, Tilezen and their sources. People: INE and P. Vall Prat, Historical municipal boundaries of Spain (CC BY 4.0). Churches and castles: © OpenStreetMap contributors.'],
-    tes: ['De los mismos autores', 'From the same makers'], tesT: ['Teselo es un juego gratis para Android. En esta otra página, las casas de una calle se juntan y forman un gigante que anda.', 'Teselo is a free Android game. On this other page the houses of a street join into a giant that walks.'], tesA: ['Ver el gigante', 'See the giant'], tesB: ['Teselo en Google Play', 'Teselo on Google Play'], book: ['El libro de {a}', 'The book of {a}']
+    tes: ['De los mismos autores', 'From the same makers'], tesT: ['Teselo es un juego gratis para Android. En esta otra página, las casas de una calle se juntan y forman un gigante que anda.', 'Teselo is a free Android game. On this other page the houses of a street join into a giant that walks.'], tesA: ['Ver el gigante', 'See the giant'], tesB: ['Teselo en Google Play', 'Teselo on Google Play'], book: ['Libro: {a}, casa a casa', 'Book: {a}, house by house'], bookP: ['Libro: los pueblos de {a}', 'Book: the towns of {a}'], provs: ['Ver los pueblos por provincias', 'See the towns by province'],
+    fewB: ['El Catastro solo tiene {n} edificios en el centro de {a}: muy pocos para la película.', 'The land register has only {n} buildings in the centre of {a}: too few for the film.'], fewV: ['En el mismo municipio hay más edificios en:', 'In the same municipality there are more in:'], fewGo: ['Verla de todos modos', 'Watch it anyway']
   };
   const T = (k, v) => W[k][EN ? 1 : 0].replace(/\{(\w)\}/g, (m, x) => v && v[x] !== undefined ? v[x] : m);
   const USE = { '1_residential': ['Vivienda', 'Housing'], '2_agriculture': ['Edificio agrícola', 'Farm building'], '3_industrial': ['Nave o almacén', 'Industry or storage'], '4_1_office': ['Oficinas', 'Offices'], '4_2_retail': ['Comercio', 'Shop'], '4_3_publicServices': ['Edificio público', 'Public building'], '5_ancillary': ['Anexo', 'Outbuilding'] };
@@ -116,7 +118,7 @@
   const tail = t => { const q = [t.of ? 'pueblo=' + t.id.split('-')[1] : '', EN ? 'lang=en' : ''].filter(Boolean).join('&'); return q ? '?' + q : ''; };
   const link = h => HOME + town.slug + '/' + tail(town) + (h ? '#casa=' + h.ref : '');
   const place = t => t.of && byId.get(t.of) ? t.name + ' (' + byId.get(t.of).name + ')' : t.name;
-  async function open(t, ref, stay) {
+  async function open(t, ref, stay, anyway) {
     const me = ++turn; if (film) { film.close(); film = null; } $('q').blur(); shut(); drop(); town = t; house = null; facts = null; streets = null; lastTick = -1; given = !!ref; delete B.dataset.snd;
     const main = t.of && byId.get(t.of) || t; if (t.of) { t.slug = main.slug; }
     if (!stay) { history.pushState({ town: t.id }, '', local(t)); } D.title = t.name + ' · ' + T('h1');
@@ -127,20 +129,26 @@
     if (!local(t).includes('?p=')) { fetch(ROOT + main.slug + '/').then(x => x.ok ? x.text() : '').then(h => { const a = h && new DOMParser().parseFromString(h, 'text/html').querySelector('article.about'); if (a && me === turn) { facts = Object.assign(JSON.parse(a.querySelector('script').textContent), facts || {}); D.querySelectorAll('article.about').forEach(x => x.remove()); D.body.append(D.importNode(a, true)); } }).catch(() => null); }
     try {
       const f = await Film.open($('c'), t.id, { name: t.name, onProgress: k => { if (me === turn) { bar(k); } }, onTick: s => { if (me === turn) { tick(s); } }, onEnd: () => { if (me === turn) { ended(); } }, onPick: h => { if (me === turn) { show(h); } }, at: t.of ? { lon: t.lon, lat: t.lat } : null });
-      if (me !== turn) { f.close(); return; } film = f;
+      if (me !== turn) { f.close(); return; } film = f; if (!anyway && !ref && f.town.count < 25 && await few(t, f.town.count, me)) { return; } if (me !== turn) { return; }
     } catch (e) { console.warn(e); if (me === turn) { fail(T('err', { a: t.name })); } return; }
     if (ref) { house = film.town.list.find(h => h.ref === ref) || null; if (house && film.setEnd) { film.setEnd(house); } }
-    $('giant').href = giant(); $('giant').textContent = T('giant0', { a: t.name }); $('giant').onclick = () => tell('install'); say('film'); years(); inset(); film.play(); tell('play'); window.ready = true;
+    $('giant').href = giant(); $('giant').textContent = T('giant0', { a: t.name }); $('giant').onclick = () => tell('install'); const bk = bookOf(t); $('book').hidden = !bk; if (bk) { $('book').href = bk[0]; $('book').textContent = bk[1]; $('book').onclick = () => tell('book'); } say('film'); years(); inset(); film.play(); tell('play'); window.ready = true;
   }
   const local = t => Q.get('p') || /index\.html$/.test(location.pathname) || location.protocol === 'file:' ? ROOT + 'index.html?p=' + t.id + (Q.get('lang') ? '&lang=' + Q.get('lang') : '') : ROOT + (t.slug || byId.get(t.of).slug) + '/' + tail(t);
   function hasGL() { try { return !!D.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } }
   const bar = k => { $('waitbox').querySelector('u').style.transform = `scaleX(${cl(k, 0, 1)})`; };
   function fail(text) { say('wait'); bar(0); $('waitbox').querySelector('em').replaceChildren(el('p', { textContent: text }), el('button', { className: 'big go', textContent: T('again'), onclick: () => open(town, null, true) }), el('p'), el('button', { className: 'big', textContent: T('other'), onclick: home })); }
+  async function few(t, n, me) {   // a handful of houses is no film: say so, and offer the villages of the same municipality that have more
+    const V = t.of ? [] : (await loadAll().catch(() => [])).filter(v => v.of === t.id && v.n > 20).sort((a, b) => b.n - a.n).slice(0, 4); if (me !== turn) { return true; } if (n > 14 && !V.length) { return false; }
+    bar(0); $('waitbox').querySelector('em').replaceChildren(el('p', { textContent: T('fewB', { a: t.name, n }) }), ...(V.length ? [el('p', { textContent: T('fewV') }), ...V.flatMap(v => [el('button', { className: 'big go', textContent: v.name, onclick: () => open(v) }), el('p')])] : []), el('button', { className: 'big', textContent: T('fewGo'), onclick: () => { film.close(); film = null; open(t, null, true, true); } }), el('p'), el('button', { className: 'big', textContent: T('other'), onclick: home })); return true;
+  }
+  const bookOf = t => { const B = window.BOOKS || {}, i = t.of || t.id, p = i.slice(0, 2); return B[i] ? [B[i], T('book', { a: t.of ? byId.get(t.of).name : t.name })] : B[p] ? [B[p], T('bookP', { a: t.prov })] : null; };   // the town's own book, or its province's
   function home() { if (film) { film.close(); film = null; } turn++; shut(); drop(); say('home'); delete B.dataset.typing; $('q').value = ''; hits(); D.title = T('h1'); $('loop').play().catch(() => null); }
   $('back').onclick = () => { history.pushState({}, '', Q.get('p') || /index\.html$/.test(location.pathname) ? ROOT + 'index.html' : ROOT); home(); };
   window.addEventListener('popstate', e => { if (!$('sheet').hidden) { shut(); } const i = e.state && e.state.town; load().then(() => { const t = i && byId.get(i) || bySlug.get(location.pathname.replace(ROOT.replace(location.origin, ''), '').replace(/\/.*/, '')); if (t) { if (t !== town || !film) { open(t, null, true); } } else { home(); } }); });
 
-  const countLine = n => !n ? '' : n >= film.town.count ? T('countAll', { a: num(n) }) : T('count', { a: num(n), b: num(film.town.count) });
+  const partly = () => !!(facts && town && !town.of && facts.n && film.town.count < facts.n * .97);   // the film shows the middle of a large municipality: its number is never given as that of the whole town
+  const countLine = n => !n ? '' : n >= film.town.count ? T(partly() ? 'countZAll' : 'countAll', { a: num(n) }) : T(partly() ? 'countZ' : 'count', { a: num(n), b: num(film.town.count) });
   function tick(s) {
     if (!film) { return; }
     st = s; const y = Math.floor(s.year); if (y !== lastTick) { lastTick = y; $('year').textContent = Math.min(2026, y); $('when').setAttribute('aria-valuetext', y); }
@@ -278,7 +286,7 @@
     const f = [], a = D.querySelector('article.about'), l = town && facts && facts.lines ? facts.lines[EN ? 'en' : 'es'] || [] : [];
     if (town) { f.push(el('h2', { textContent: town.name })); if (a && a.dataset.id === (town.of || town.id)) { f.length = 0; f.push(a.cloneNode(true)); } else if (l.length) { f.push(el('ul', { className: 'facts' }, ...l.map(t => el('li', { textContent: t })))); } }
     f.push(el('h3', { textContent: T('what') }), ...['w1', 'w2', 'w3'].map(k => el('p', { textContent: T(k) })), el('h3', { textContent: T('src') }), el('p', { textContent: T('srcT') }), el('h3', { textContent: T('priv') }), el('p', { textContent: T('privT') }));
-    const bk = window.BOOKS && town && window.BOOKS[town.of || town.id]; if (bk) { f.push(el('a', { className: 'big go', href: bk, target: '_blank', rel: 'noopener', textContent: T('book', { a: town.name }), onclick: () => tell('book') })); }
+    const bk = town && bookOf(town); if (bk) { f.push(el('a', { className: 'big go', href: bk[0], target: '_blank', rel: 'noopener', textContent: bk[1], onclick: () => tell('book') })); }
     f.push(el('h3', { textContent: T('tes') }), el('p', { textContent: T('tesT') }), el('div', { className: 'col' }, el('a', { className: 'big', href: town ? giant(house) : 'https://cesio.es/teselo/gigante/', target: '_blank', rel: 'noopener', textContent: T('tesA'), onclick: () => tell('install') }), el('a', { className: 'big', href: 'https://play.google.com/store/apps/details?id=io.github.ces107.teselo', target: '_blank', rel: 'noopener', textContent: T('tesB') }))); sheet(...f);
   }
   $('name').onclick = $('credit').onclick = $('credit0').onclick = infoSheet;

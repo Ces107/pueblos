@@ -2,7 +2,7 @@
 // film.frame(sec, w, h, total) draws one instant of the film in its own canvas; here the words are put on top and the frames become an MP4
 (function (root) {
   'use strict';
-  const VW = 720, VH = 1280, SECONDS = 18, OPEN = 1.1, cl = (v, a, b) => Math.max(a, Math.min(b, v)), ease = k => { k = cl(k, 0, 1); return k * k * (3 - 2 * k); };
+  const VW = 720, VH = 1280, SECONDS = 18, OPEN = 1.7, cl = (v, a, b) => Math.max(a, Math.min(b, v)), ease = k => { k = cl(k, 0, 1); return k * k * (3 - 2 * k); };
   const FONT = 'Fredoka, system-ui, sans-serif', BROWN = '#5b3520', INK = '#4a2f20', CREAM = '#fff8ea', GOLD = '#ffc02e', GOLD2 = '#c98a10', EDGE = '#d9c49a';
   const fonts = () => Promise.all(['400', '500', '600', '700'].map(w => document.fonts.load(w + ' 40px Fredoka', 'Añ1€').catch(() => null)));
 
@@ -29,13 +29,16 @@
   }
   // the town in the hand, by day, in any year: for the first instant of the video (it is also its thumbnail in a chat) and for the picture card
   function still(film, w, h, sec, tight) { const t = film.town, tan = Math.tan(18 * Math.PI / 180); film.frame(0, w, h); const d = t.R * Math.max(1.06 / (tan * w / h), tight / tan); t.mark(null); t.draw(w, h, { yaw: .6, pitch: .74, dist: d, tx: 0, tz: 0, sec, old: 1 - ease((sec - film.plan.w[2]) / 4), hour: .62, dark: 0, rank: 0, ratio: 1, shift: w < h ? -.09 : .1 }); return film.canvas || document.getElementById('c'); }
-  function opening(film, g, I) {
-    const c = Object.assign(document.createElement('canvas'), { width: VW, height: VH }), q = c.getContext('2d', { alpha: false }); q.drawImage(still(film, VW, VH, film.plan.g1 + 2, .95), 0, 0, VW, VH); words(q, { ...I, big: '1900–2026', house: null, count: () => I.en ? 'How it grew, house by house' : 'Así creció, casa a casa' }, 2026, 0, 0, 0); return c;
+  function opening() { return Object.assign(document.createElement('canvas'), { width: VW, height: VH }); }
+  function rewind(film, I, s, c) {   // the first instants: the town as it is today, then back to 1900 with its buildings leaving, and the film starts from there
+    const F = film.plan, k = ease((s - .4) / (OPEN - .65)), sec = F.g1 + 2 + (4.98 - F.g1 - 2) * k, y = film.yearAt(sec), q = c.getContext('2d', { alpha: false }); q.drawImage(still(film, VW, VH, sec, .95), 0, 0, VW, VH);
+    words(q, k > 0 ? { ...I, house: null } : { ...I, big: '1900–2026', house: null, count: () => I.en ? 'How it grew, house by house' : 'Así creció, casa a casa' }, y, film.town.before(y), 0, 0);
   }
   const shown = (film, r) => r && r.year ? r : film.state || { year: 2026, count: film.town.count };
   function paint(film, g, I, s, total, first) {
+    const k = 1 - ease((s - OPEN + .25) / .5); if (first && k > 0) { rewind(film, I, Math.min(s, OPEN), first); if (k >= 1) { g.drawImage(first, 0, 0); return; } }
     const st = shown(film, film.frame(Math.max(0, s - OPEN + .4), VW, VH, total - OPEN + .4, { shift: -.09 })); g.drawImage(film.canvas || document.getElementById('c'), 0, 0, VW, VH); words(g, I, st.year, st.count, (s - (total - 3.6)) / .7, st.dark, first ? ease((s - OPEN) / .35) : 1);
-    const k = 1 - ease((s - OPEN + .5) / .5); if (first && k > 0) { g.globalAlpha = k; g.drawImage(first, 0, 0); g.globalAlpha = 1; }
+    if (first && k > 0) { g.globalAlpha = k; g.drawImage(first, 0, 0); g.globalAlpha = 1; }
   }
 
   const canCodec = () => 'VideoEncoder' in root && 'VideoFrame' in root, canRec = () => 'MediaRecorder' in root && !!HTMLCanvasElement.prototype.captureStream;
@@ -59,7 +62,7 @@
   async function mp4(film, I, g, cv, stop, tell, cfg, withSound) {
     await script('page/mp4-muxer.min.js'); const M = root.Mp4Muxer, a = withSound ? await sound(film, SECONDS).catch(() => null) : null, target = new M.ArrayBufferTarget();
     // a slow phone gets fewer pictures a second in place of a longer wait
-    const first = opening(film, g, I); for (let i = 0; i < 3; i++) { paint(film, g, I, 6 + i, SECONDS); await rest(); } const t0 = performance.now(); for (let i = 0; i < 5; i++) { paint(film, g, I, 9 + i / 30, SECONDS); g.getImageData(0, 0, 1, 1); } const ms = (performance.now() - t0) / 5, FPS = ms < 75 ? 30 : ms < 130 ? 24 : 20;
+    const first = opening(); for (let i = 0; i < 3; i++) { paint(film, g, I, 6 + i, SECONDS); await rest(); } const t0 = performance.now(); for (let i = 0; i < 5; i++) { paint(film, g, I, 9 + i / 30, SECONDS); g.getImageData(0, 0, 1, 1); } const ms = (performance.now() - t0) / 5, FPS = ms < 75 ? 30 : ms < 130 ? 24 : 20;
     const mux = new M.Muxer({ target, video: { codec: 'avc', width: VW, height: VH, frameRate: FPS }, ...(a ? { audio: { codec: 'aac', sampleRate: a.cfg.sampleRate, numberOfChannels: a.cfg.numberOfChannels } } : {}), fastStart: 'in-memory' });
     let bad = null; const enc = new VideoEncoder({ output: (c, m) => mux.addVideoChunk(c, m), error: e => { bad = e; } }); enc.configure(cfg);
     try {
@@ -73,7 +76,7 @@
   }
   function record(film, I, g, cv, stop, tell) {   // browsers without an encoder of their own: record the canvas while it plays
     const type = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)); if (!type) { return Promise.reject(new Error('no recorder')); }
-    const first = opening(film, g, I); paint(film, g, I, 0, SECONDS, first); const parts = [], r = new MediaRecorder(cv.captureStream(30), { mimeType: type, videoBitsPerSecond: 3.8e6 });
+    const first = opening(); paint(film, g, I, 0, SECONDS, first); const parts = [], r = new MediaRecorder(cv.captureStream(30), { mimeType: type, videoBitsPerSecond: 3.8e6 });
     return new Promise((ok, no) => {
       r.ondataavailable = e => { if (e.data.size) { parts.push(e.data); } }; r.onerror = e => no(e.error || new Error('recorder')); r.onstop = () => ok(stop.off ? null : { blob: new Blob(parts, { type: type.split(';')[0] }), ext: type.includes('mp4') ? 'mp4' : 'webm' }); r.start(500);
       const t0 = performance.now(), go = () => { const s = (performance.now() - t0) / 1000; if (stop.off || s >= SECONDS) { r.stop(); return; } paint(film, g, I, s, SECONDS, first); tell(s / SECONDS); requestAnimationFrame(go); }; go();

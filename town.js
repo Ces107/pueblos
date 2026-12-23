@@ -5,6 +5,28 @@
   const HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '';
   const T = root.THREE, D = root.TownData, cl = (v, a, b) => Math.max(a, Math.min(b, v)), KM = 110574;
   const hash = i => { const v = Math.sin(i * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
+  // the long loops live here, outside the async function, where the browser compiles them well
+  function nearer(d, own, F, from, to, way) {
+    const b = way * F, c = way * (F + 1), e = way * (F - 1), i0 = way > 0 ? 1 : F - 2; let j = from;
+    for (let n = Math.abs(to - from); n > 0; n--) { let k = j * F + i0; for (let i = F - 2; i > 0; i--) { const v = d[k]; let m = v, o = -9, t = d[k - way] + 1; if (t < m) { m = t; o = own[k - way]; } t = d[k - b] + 1; if (t < m) { m = t; o = own[k - b]; } t = d[k - c] + 1.414; if (t < m) { m = t; o = own[k - c]; } t = d[k - e] + 1.414; if (t < m) { m = t; o = own[k - e]; } if (m < v) { d[k] = m; own[k] = o; } k += way; } j += way; }
+  }
+  function soften(d, w, F, from, to) { for (let j = from; j < to; j++) { for (let q = j * F + 1, e = j * F + F - 1; q < e; q++) { if (w[q] < 30) { d[q] = (w[q] * 4 + (w[q - 1] + w[q + 1] + w[q - F] + w[q + F]) * 2 + w[q - F - 1] + w[q - F + 1] + w[q + F - 1] + w[q + F + 1]) / 16; } } } }
+  function whole(d, own, F) { nearer(d, own, F, 1, F - 1, 1); nearer(d, own, F, F - 2, 0, -1); for (let k = 0; k < 2; k++) { soften(d, d.slice(), F, 1, F - 1); } }
+  // the same work beside the page, so nothing on the screen waits; if the browser does not allow it, here
+  const spread = (d, own, F) => new Promise(done => {
+    let w = null, url = '', over = false; const here = () => { if (over) { return; } over = true; if (w) { w.terminate(); } whole(d, own, F); done([d, own]); };
+    try {
+      url = URL.createObjectURL(new Blob([nearer, soften, whole, 'onmessage=e=>{const [d,o,F]=e.data;whole(d,o,F);postMessage([d,o],[d.buffer,o.buffer])}'].map(String).map(v => v + '\n'), { type: 'text/javascript' })); w = new Worker(url);
+      w.onmessage = e => { if (over) { return; } over = true; w.terminate(); URL.revokeObjectURL(url); done(e.data); }; w.onerror = here; setTimeout(here, 6000); w.postMessage([d, own, F]);
+    } catch (e) { here(); }
+  });
+  function leaves(shot, trees, j, step, FN, F, S, R, dist, near2, cell) {
+    for (let i = step; i < FN - step; i += step) {
+      let r = 0, g = 0, b = 0, bi = i, bj = j, lo = 999; const m = step * step; for (let y = 0; y < step; y++) { for (let x = 0; x < step; x++) { const q = ((j + y) * FN + i + x) * 4, l = shot[q] + shot[q + 1] + shot[q + 2]; r += shot[q]; g += shot[q + 1]; b += shot[q + 2]; if (l < lo) { lo = l; bi = i + x; bj = j + y; } } } r /= m; g /= m; b /= m;
+      const green = g - (r * .55 + b * .45), dark = 1 - (r + g + b) / 765; if (green < 4.5 || g < b * 1.1 || dark < .5 || dark > .86) { continue; } const x = ((bi + .5) / FN * 2 - 1) * S, z = ((bj + .5) / FN * 2 - 1) * S; if (Math.hypot(x, z) > R * .985) { continue; } const fi = Math.floor((bj + .5) / FN * F) * F + Math.floor((bi + .5) / FN * F); if (dist[fi] * cell < 2.2) { continue; }
+      const s = hash(i * 7 + j * 131); trees.push([x, z, (1.5 + s * 1.5 + Math.min(1.2, green * .05)), r / 255, g / 255, b / 255, s, near2[fi], hash(i + j * 77)]);
+    }
+  }
   const half = v => T.DataUtils.toHalfFloat(v), rest = () => new Promise(r => setTimeout(r, 0));
   // Wall colours by province: whitewash in the south and the islands, stone inland and in the north, lime plaster elsewhere. A guess at the usual look, not data
   const STONE = '01 05 09 15 20 22 24 26 27 31 32 33 34 36 37 39 40 42 44 47 48 49 50 19 16'.split(' '), WHITE = '02 04 06 07 10 11 13 14 18 21 23 29 35 38 41 30'.split(' ');
@@ -160,12 +182,9 @@
     await rest(); tell(.88);
 
     // ---------- the nearest house of every metre of ground: when it comes, how far it is, its place in the row of years
-    const F = 768, near2 = new Int32Array(F * F).fill(-1), dist = new Float32Array(F * F).fill(1e6), cell = 2 * S / F;
+    const F = 768, cell = 2 * S / F; let near2 = new Int32Array(F * F).fill(-1), dist = new Float32Array(F * F).fill(1e6);
     for (let j = 0; j < F; j++) { for (let i = 0; i < F; i++) { const o = own[Math.floor((j + .5) / F * FN) * FN + Math.floor((i + .5) / F * FN)]; if (o >= 0) { near2[j * F + i] = o; dist[j * F + i] = 0; } } }
-    const pass = (k, q, w) => { const d = dist[q] + w; if (d < dist[k]) { dist[k] = d; near2[k] = near2[q]; } };
-    for (let j = 1; j < F - 1; j++) { for (let i = 1; i < F - 1; i++) { const k = j * F + i; pass(k, k - 1, 1); pass(k, k - F, 1); pass(k, k - F - 1, 1.414); pass(k, k - F + 1, 1.414); } } await rest();
-    for (let j = F - 2; j > 0; j--) { for (let i = F - 2; i > 0; i--) { const k = j * F + i; pass(k, k + 1, 1); pass(k, k + F, 1); pass(k, k + F + 1, 1.414); pass(k, k + F - 1, 1.414); } }
-    for (let k = 0; k < 2; k++) { const w = dist.slice(); for (let j = 1; j < F - 1; j++) { for (let i = 1; i < F - 1; i++) { const q = j * F + i; if (w[q] < 30) { dist[q] = (w[q] * 4 + (w[q - 1] + w[q + 1] + w[q - F] + w[q + F]) * 2 + w[q - F - 1] + w[q - F + 1] + w[q + F - 1] + w[q + F + 1]) / 16; } } } }
+    [dist, near2] = await spread(dist, near2, F);
     const field = new Uint16Array(F * F * 4), fieldTex = new T.DataTexture(field, F, F, T.RGBAFormat, T.HalfFloatType); fieldTex.minFilter = fieldTex.magFilter = T.LinearFilter;
 
     // ---------- renderer and the light of the hour
@@ -200,7 +219,7 @@
       void main(){ vec2 p=vP.xz, q=vec2(p.x/uS*.5+.5,.5-p.y/uS*.5); vec4 f; vec3 k=ages(p,f); vec2 fw=max(fwidth(q),1e-7); float span=1./(sqrt(fw.x*fw.y)*uPr), mag=span/float(textureSize(tA,0).x), magB=span/float(textureSize(tB,0).x);
         float grain=noise(p*1.7)*.5+noise(p*5.3)*.3+noise(vec2(p.x*.6,p.y*9.))*.2; float close=smoothstep(.1,.5,uPx);
         vec3 paper=vec3(.955,.9,.785)*(1.-.07*close*(grain-.5)-.05*noise(p/uR*6.)); vec3 c=vec3(0.);
-        if(k.y<1.&&k.z<1.){ vec2 q0=q; q+=(vec2(noise(p*.9),noise(p*.9+31.))-.5)*.9/uS*.5; vec3 a=k.x<1.?pen(tA,q,mag):vec3(1.), b=k.x>0.?pen(tB,q,magB):vec3(1.); a=mix(a,smoothstep(.12,.86,a),.7); b=smoothstep(-.12,.95,b); a=mix(vec3(.27,.17,.12),vec3(1.),a); b=mix(vec3(.24,.16,.12),vec3(1.),b); a=mix(a,vec3(1.),smoothstep(3.,6.5,mag)*.9); b=mix(b,vec3(1.),smoothstep(3.6,8.,magB)*.9); c=mix(a,b,k.x);
+        if(k.y<1.&&k.z<1.){ vec2 q0=q; q+=(vec2(noise(p*.9),noise(p*.9+31.))-.5)*.9/uS*.5; vec3 a=k.x<1.?pen(tA,q,mag):vec3(1.), b=k.x>0.?pen(tB,q,magB):vec3(1.); { float red=smoothstep(.1,.26,b.r-b.g)*smoothstep(.2,.02,b.g-b.b)*smoothstep(.45,.7,b.r); b=mix(b,vec3(1.,.955,.89),red*.86); } a=mix(a,smoothstep(.12,.86,a),.7); b=smoothstep(-.12,.95,b); a=mix(vec3(.27,.17,.12),vec3(1.),a); b=mix(vec3(.24,.16,.12),vec3(1.),b); a=mix(a,vec3(1.),smoothstep(3.,6.5,mag)*.9); b=mix(b,vec3(1.),smoothstep(3.6,8.,magB)*.9); c=mix(a,b,k.x);
           float near=mix(smoothstep(2.6,6.,mag),smoothstep(3.2,7.5,magB),k.x); if(near>0.){ float h=vP.y/6., d=abs(fract(h+.5)-.5)/max(1e-4,fwidth(h)); float lines=(1.-smoothstep(.5,1.4,d))*(1.-smoothstep(.12,.35,fwidth(h))); c=mix(c,vec3(.66,.47,.33),lines*near*.42); c*=1.-near*.035*noise(p*.35); } c*=paper;
           float lw=clamp(1.1/uPx,.22,.9), line=(1.-smoothstep(lw*.35,lw,abs(f.y-lw)))*f.w; c=mix(c,vec3(.33,.2,.13),line*.62*smoothstep(.05,.3,uPx)); q=q0; }
         if(k.y>0.&&k.z<1.){ vec3 g=texture(tC,q).rgb; float l=dot(g,vec3(.34)); l=clamp(mix(l,(l-uLev.x)/(uLev.y-uLev.x),.6),0.,1.); l=mix(l,smoothstep(0.,1.,l),.2); vec3 s=mix(vec3(.31,.26,.21),vec3(1.,.955,.86),l)*(1.-.09*close*(grain-.5)); c=mix(c,s,k.y); }
@@ -272,9 +291,7 @@
     // ---------- trees where today's photo is dark green and no house stands
     const trees = []; if (shot) {
       const step = Math.max(3, Math.round(4.6 / (2 * S / FN))), want = R > 700 ? 5200 : 4200;
-      for (let j = step; j < FN - step; j += step) { for (let i = step; i < FN - step; i += step) { let r = 0, g = 0, b = 0, m = 0, dk = 0, bi = i, bj = j, lo = 999; for (let y = 0; y < step; y++) { for (let x = 0; x < step; x++) { const q = ((j + y) * FN + i + x) * 4, l = shot[q] + shot[q + 1] + shot[q + 2]; r += shot[q]; g += shot[q + 1]; b += shot[q + 2]; m++; if (l < lo) { lo = l; bi = i + x; bj = j + y; } } } r /= m; g /= m; b /= m;
-        const green = g - (r * .55 + b * .45), dark = 1 - (r + g + b) / 765; if (green < 4.5 || g < b * 1.1 || dark < .5 || dark > .86) { continue; } const x = ((bi + .5) / FN * 2 - 1) * S, z = ((bj + .5) / FN * 2 - 1) * S; if (Math.hypot(x, z) > R * .985) { continue; } const fi = Math.floor((bj + .5) / FN * F) * F + Math.floor((bi + .5) / FN * F); if (dist[fi] * cell < 2.2) { continue; }
-        const s = hash(i * 7 + j * 131); trees.push([x, z, (1.5 + s * 1.5 + Math.min(1.2, green * .05)), r / 255, g / 255, b / 255, s, near2[fi], hash(i + j * 77)]); } }
+      for (let j = step; j < FN - step; j += step) { leaves(shot, trees, j, step, FN, F, S, R, dist, near2, cell); await breathe(); }
       if (trees.length > want) { trees.sort((a, b) => a[8] - b[8]); trees.length = want; }
     }
     let treeSec = null; if (trees.length) {
