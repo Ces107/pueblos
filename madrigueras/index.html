@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="02045">
+<meta name="pueblo" content="02045" data-row="[&quot;02045&quot;,&quot;Madrigueras&quot;,3003,4641,-1.8008,39.2352]">
 <title>Madrigueras (Albacete): cómo creció, casa a casa</title>
 <meta name="description" content="Mira aparecer los edificios de Madrigueras en el año en que se construyó cada uno. En 1900 tenía 2.518 habitantes. En 2026 eran 4.641. 19 de cada 100 edificios que siguen en pie son anteriores a 1950.">
 <meta name="theme-color" content="#f3e6c8">
@@ -14,9 +14,11 @@
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Madrigueras</b><span>Albacete</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:45.1%"></i></div><b>388</b></li><li><span>1901–1925</span><div><i style="width:8.6%"></i></div><b>74</b></li><li><span>1926–1950</span><div><i style="width:14.4%"></i></div><b>124</b></li><li><span>1951–1975</span><div><i style="width:70.5%"></i></div><b>607</b></li><li><span>1976–2000</span><div><i style="width:100.0%"></i></div><b>861</b></li><li><span>2001–2026</span><div><i style="width:65.0%"></i></div><b>560</b></li><li><span>Sin año</span><div><i style="width:0.1%"></i></div><b>1</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="02045">
-<div data-lang="es"><h1>Madrigueras, casa a casa</h1><ul class="facts"><li>En 1900 tenía 2.518 habitantes. En 2026 eran 4.641.</li><li>19 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>Es el quinto municipio de la provincia de Albacete con mayor proporción de edificios del año 2000 o posteriores: 27 de cada 100.</li><li>268 de los edificios que siguen en pie son de 2006, más que de cualquier otro año posterior a 1900.</li><li>Los edificios de viviendas más altos tienen 4 plantas, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:52%"></i><b>2.518</b></li><li><span>1910</span><i style="width:66%"></i><b>3.187</b></li><li><span>1920</span><i style="width:84%"></i><b>4.063</b></li><li><span>1930</span><i style="width:82%"></i><b>3.982</b></li><li><span>1940</span><i style="width:87%"></i><b>4.199</b></li><li><span>1950</span><i style="width:87%"></i><b>4.191</b></li><li><span>1960</span><i style="width:88%"></i><b>4.240</b></li><li><span>1970</span><i style="width:88%"></i><b>4.269</b></li><li><span>1981</span><i style="width:90%"></i><b>4.355</b></li><li><span>1991</span><i style="width:90%"></i><b>4.373</b></li><li><span>2001</span><i style="width:93%"></i><b>4.517</b></li><li><span>2011</span><i style="width:100%"></i><b>4.834</b></li><li><span>2021</span><i style="width:96%"></i><b>4.654</b></li><li><span>2026</span><i style="width:96%"></i><b>4.641</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/albacete/">Todos los municipios de la provincia: Albacete</a></p></div>
-<div data-lang="en"><h1>Madrigueras, house by house</h1><ul class="facts"><li>In 1900 it had 2,518 people. In 2026 there were 4,641.</li><li>19 in every 100 buildings still standing are from before 1950.</li><li>It is the fifth municipality of the province of Albacete by share of buildings from 2000 or later: 27 in every 100.</li><li>268 of the buildings still standing are from 2006, more than from any other year after 1900.</li><li>The tallest residential buildings have 4 floors, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:52%"></i><b>2,518</b></li><li><span>1910</span><i style="width:66%"></i><b>3,187</b></li><li><span>1920</span><i style="width:84%"></i><b>4,063</b></li><li><span>1930</span><i style="width:82%"></i><b>3,982</b></li><li><span>1940</span><i style="width:87%"></i><b>4,199</b></li><li><span>1950</span><i style="width:87%"></i><b>4,191</b></li><li><span>1960</span><i style="width:88%"></i><b>4,240</b></li><li><span>1970</span><i style="width:88%"></i><b>4,269</b></li><li><span>1981</span><i style="width:90%"></i><b>4,355</b></li><li><span>1991</span><i style="width:90%"></i><b>4,373</b></li><li><span>2001</span><i style="width:93%"></i><b>4,517</b></li><li><span>2011</span><i style="width:100%"></i><b>4,834</b></li><li><span>2021</span><i style="width:96%"></i><b>4,654</b></li><li><span>2026</span><i style="width:96%"></i><b>4,641</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/albacete/">Every town in the province: Albacete</a></p></div>
+<div data-lang="es"><h1>Madrigueras, casa a casa</h1><ul class="facts"><li>En 1900 tenía 2.518 habitantes. En 2026 eran 4.641.</li><li>19 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>268 de los edificios que siguen en pie son de 2006, más que de cualquier otro año posterior a 1900.</li><li>Los edificios de viviendas más altos tienen 4 plantas, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:52%"></i><b>2.518</b></li><li><span>1910</span><i style="width:66%"></i><b>3.187</b></li><li><span>1920</span><i style="width:84%"></i><b>4.063</b></li><li><span>1930</span><i style="width:82%"></i><b>3.982</b></li><li><span>1940</span><i style="width:87%"></i><b>4.199</b></li><li><span>1950</span><i style="width:87%"></i><b>4.191</b></li><li><span>1960</span><i style="width:88%"></i><b>4.240</b></li><li><span>1970</span><i style="width:88%"></i><b>4.269</b></li><li><span>1981</span><i style="width:90%"></i><b>4.355</b></li><li><span>1991</span><i style="width:90%"></i><b>4.373</b></li><li><span>2001</span><i style="width:93%"></i><b>4.517</b></li><li><span>2011</span><i style="width:100%"></i><b>4.834</b></li><li><span>2021</span><i style="width:96%"></i><b>4.654</b></li><li><span>2026</span><i style="width:96%"></i><b>4.641</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/albacete/">Todos los municipios de la provincia: Albacete</a></p></div>
+<div data-lang="en"><h1>Madrigueras, house by house</h1><ul class="facts"><li>In 1900 it had 2,518 people. In 2026 there were 4,641.</li><li>19 in every 100 buildings still standing are from before 1950.</li><li>268 of the buildings still standing are from 2006, more than from any other year after 1900.</li><li>The tallest residential buildings have 4 floors, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:52%"></i><b>2,518</b></li><li><span>1910</span><i style="width:66%"></i><b>3,187</b></li><li><span>1920</span><i style="width:84%"></i><b>4,063</b></li><li><span>1930</span><i style="width:82%"></i><b>3,982</b></li><li><span>1940</span><i style="width:87%"></i><b>4,199</b></li><li><span>1950</span><i style="width:87%"></i><b>4,191</b></li><li><span>1960</span><i style="width:88%"></i><b>4,240</b></li><li><span>1970</span><i style="width:88%"></i><b>4,269</b></li><li><span>1981</span><i style="width:90%"></i><b>4,355</b></li><li><span>1991</span><i style="width:90%"></i><b>4,373</b></li><li><span>2001</span><i style="width:93%"></i><b>4,517</b></li><li><span>2011</span><i style="width:100%"></i><b>4,834</b></li><li><span>2021</span><i style="width:96%"></i><b>4,654</b></li><li><span>2026</span><i style="width:96%"></i><b>4,641</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/albacete/">Every town in the province: Albacete</a></p></div>
 <script type="application/json">{"pop": [[1900, 2518], [1910, 3187], [1920, 4063], [1930, 3982], [1940, 4199], [1950, 4191], [1960, 4240], [1970, 4269], [1981, 4355], [1991, 4373], [2001, 4517], [2011, 4834], [2021, 4654], [2026, 4641]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

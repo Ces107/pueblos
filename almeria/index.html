@@ -2,21 +2,23 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="04013">
+<meta name="pueblo" content="04013" data-row="[&quot;04013&quot;,&quot;Almería&quot;,30039,207540,-2.4614,36.8445]">
 <title>Almería: cómo creció, casa a casa</title>
-<meta name="description" content="Mira aparecer los edificios de Almería en el año en que se construyó cada uno. Es el número 30 de los municipios de España con más habitantes: 207.540 en 2026. En 1900 tenía 47.202 habitantes. En 2026 eran 207.540.">
+<meta name="description" content="Mira aparecer los edificios de Almería en el año en que se construyó cada uno. Es el número 30 de los municipios de España con más habitantes: 207.540 en 2026. En todo el municipio hay 30.039 edificios y 102.384 viviendas, según el Catastro.">
 <meta name="theme-color" content="#f3e6c8">
 <meta name="robots" content="noindex, follow"><link rel="canonical" href="https://cesio.es/pueblos/almeria/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://cesio.es/pueblos/almeria/"><meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Almería: cómo creció, casa a casa"><meta property="og:description" content="Es el número 30 de los municipios de España con más habitantes: 207.540 en 2026. En 1900 tenía 47.202 habitantes. En 2026 eran 207.540.">
+<meta property="og:title" content="Almería: cómo creció, casa a casa"><meta property="og:description" content="Es el número 30 de los municipios de España con más habitantes: 207.540 en 2026. En todo el municipio hay 30.039 edificios y 102.384 viviendas, según el Catastro.">
 <meta property="og:image" content="https://cesio.es/pueblos/almeria/vista.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="473"><meta property="og:image:alt" content="Plano de Almería con cada edificio pintado según su año">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Almería</b><span>Provincia de Almería</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:5.8%"></i></div><b>142</b></li><li><span>1901–1925</span><div><i style="width:23.4%"></i></div><b>574</b></li><li><span>1926–1950</span><div><i style="width:99.6%"></i></div><b>2.443</b></li><li><span>1951–1975</span><div><i style="width:100.0%"></i></div><b>2.453</b></li><li><span>1976–2000</span><div><i style="width:79.0%"></i></div><b>1.939</b></li><li><span>2001–2026</span><div><i style="width:28.4%"></i></div><b>697</b></li><li><span>Sin año</span><div><i style="width:0.9%"></i></div><b>23</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="04013">
-<div data-lang="es"><h1>Almería, casa a casa</h1><ul class="facts"><li>Es el número 30 de los municipios de España con más habitantes: 207.540 en 2026.</li><li>En 1900 tenía 47.202 habitantes. En 2026 eran 207.540.</li><li>En todo el municipio hay 30.039 edificios y 102.384 viviendas, según el Catastro.</li><li>17 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>5.199 de los edificios que siguen en pie se construyeron entre 1990 y 1999, más que en cualquier otra década desde 1910.</li><li>El edificio de viviendas más alto tiene 18 plantas y es de 2021, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:23%"></i><b>47.202</b></li><li><span>1910</span><i style="width:23%"></i><b>47.637</b></li><li><span>1920</span><i style="width:25%"></i><b>51.034</b></li><li><span>1930</span><i style="width:25%"></i><b>52.409</b></li><li><span>1940</span><i style="width:35%"></i><b>73.097</b></li><li><span>1950</span><i style="width:37%"></i><b>75.861</b></li><li><span>1960</span><i style="width:42%"></i><b>86.680</b></li><li><span>1970</span><i style="width:55%"></i><b>114.298</b></li><li><span>1981</span><i style="width:68%"></i><b>140.745</b></li><li><span>1991</span><i style="width:75%"></i><b>155.120</b></li><li><span>2001</span><i style="width:82%"></i><b>170.994</b></li><li><span>2011</span><i style="width:92%"></i><b>190.349</b></li><li><span>2021</span><i style="width:97%"></i><b>200.753</b></li><li><span>2026</span><i style="width:100%"></i><b>207.540</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/almeria/">Todos los municipios de la provincia: Almería</a></p></div>
-<div data-lang="en"><h1>Almería, house by house</h1><ul class="facts"><li>It is number 30 among the municipalities of Spain by number of people: 207,540 in 2026.</li><li>In 1900 it had 47,202 people. In 2026 there were 207,540.</li><li>In the whole municipality there are 30,039 buildings and 102,384 homes, according to the land registry.</li><li>17 in every 100 buildings still standing are from before 1950.</li><li>5,199 of the buildings still standing went up between 1990 and 1999, more than in any other decade since 1910.</li><li>The tallest residential building has 18 floors and is from 2021, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:23%"></i><b>47,202</b></li><li><span>1910</span><i style="width:23%"></i><b>47,637</b></li><li><span>1920</span><i style="width:25%"></i><b>51,034</b></li><li><span>1930</span><i style="width:25%"></i><b>52,409</b></li><li><span>1940</span><i style="width:35%"></i><b>73,097</b></li><li><span>1950</span><i style="width:37%"></i><b>75,861</b></li><li><span>1960</span><i style="width:42%"></i><b>86,680</b></li><li><span>1970</span><i style="width:55%"></i><b>114,298</b></li><li><span>1981</span><i style="width:68%"></i><b>140,745</b></li><li><span>1991</span><i style="width:75%"></i><b>155,120</b></li><li><span>2001</span><i style="width:82%"></i><b>170,994</b></li><li><span>2011</span><i style="width:92%"></i><b>190,349</b></li><li><span>2021</span><i style="width:97%"></i><b>200,753</b></li><li><span>2026</span><i style="width:100%"></i><b>207,540</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/almeria/">Every town in the province: Almería</a></p></div>
+<div data-lang="es"><h1>Almería, casa a casa</h1><ul class="facts"><li>Es el número 30 de los municipios de España con más habitantes: 207.540 en 2026.</li><li>En todo el municipio hay 30.039 edificios y 102.384 viviendas, según el Catastro.</li><li>17 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>5.199 de los edificios que siguen en pie se construyeron entre 1990 y 1999, más que en cualquier otra década desde 1910.</li><li>El edificio de viviendas más alto tiene 18 plantas y es de 2021, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:23%"></i><b>47.202</b></li><li><span>1910</span><i style="width:23%"></i><b>47.637</b></li><li><span>1920</span><i style="width:25%"></i><b>51.034</b></li><li><span>1930</span><i style="width:25%"></i><b>52.409</b></li><li><span>1940</span><i style="width:35%"></i><b>73.097</b></li><li><span>1950</span><i style="width:37%"></i><b>75.861</b></li><li><span>1960</span><i style="width:42%"></i><b>86.680</b></li><li><span>1970</span><i style="width:55%"></i><b>114.298</b></li><li><span>1981</span><i style="width:68%"></i><b>140.745</b></li><li><span>1991</span><i style="width:75%"></i><b>155.120</b></li><li><span>2001</span><i style="width:82%"></i><b>170.994</b></li><li><span>2011</span><i style="width:92%"></i><b>190.349</b></li><li><span>2021</span><i style="width:97%"></i><b>200.753</b></li><li><span>2026</span><i style="width:100%"></i><b>207.540</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/almeria/">Todos los municipios de la provincia: Almería</a></p></div>
+<div data-lang="en"><h1>Almería, house by house</h1><ul class="facts"><li>It is number 30 among the municipalities of Spain by number of people: 207,540 in 2026.</li><li>In the whole municipality there are 30,039 buildings and 102,384 homes, according to the land registry.</li><li>17 in every 100 buildings still standing are from before 1950.</li><li>5,199 of the buildings still standing went up between 1990 and 1999, more than in any other decade since 1910.</li><li>The tallest residential building has 18 floors and is from 2021, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:23%"></i><b>47,202</b></li><li><span>1910</span><i style="width:23%"></i><b>47,637</b></li><li><span>1920</span><i style="width:25%"></i><b>51,034</b></li><li><span>1930</span><i style="width:25%"></i><b>52,409</b></li><li><span>1940</span><i style="width:35%"></i><b>73,097</b></li><li><span>1950</span><i style="width:37%"></i><b>75,861</b></li><li><span>1960</span><i style="width:42%"></i><b>86,680</b></li><li><span>1970</span><i style="width:55%"></i><b>114,298</b></li><li><span>1981</span><i style="width:68%"></i><b>140,745</b></li><li><span>1991</span><i style="width:75%"></i><b>155,120</b></li><li><span>2001</span><i style="width:82%"></i><b>170,994</b></li><li><span>2011</span><i style="width:92%"></i><b>190,349</b></li><li><span>2021</span><i style="width:97%"></i><b>200,753</b></li><li><span>2026</span><i style="width:100%"></i><b>207,540</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/almeria/">Every town in the province: Almería</a></p></div>
 <script type="application/json">{"pop": [[1900, 47202], [1910, 47637], [1920, 51034], [1930, 52409], [1940, 73097], [1950, 75861], [1960, 86680], [1970, 114298], [1981, 140745], [1991, 155120], [2001, 170994], [2011, 190349], [2021, 200753], [2026, 207540]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

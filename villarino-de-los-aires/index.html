@@ -2,21 +2,23 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="37364">
+<meta name="pueblo" content="37364" data-row="[&quot;37364&quot;,&quot;Villarino de los Aires&quot;,2574,720,-6.4651,41.2687]">
 <title>Villarino de los Aires (Salamanca): cómo creció, casa a casa</title>
-<meta name="description" content="Mira aparecer los edificios de Villarino de los Aires en el año en que se construyó cada uno. Llegó a tener 3.193 habitantes en 1887, contando los pueblos que hoy son del mismo municipio. En 2026 eran 720. 224 españoles inscritos aquí viven en el extranjero. En el municipio viven 720 personas (2026)">
+<meta name="description" content="Mira aparecer los edificios de Villarino de los Aires en el año en que se construyó cada uno. Llegó a tener 3.193 habitantes en 1887, contando los pueblos que hoy son del mismo municipio. En 2026 eran 720. En 1970, Cabeza de Framontanos era todavía un municipio aparte, con 404 habitantes. Hoy forma ">
 <meta name="theme-color" content="#f3e6c8">
 <meta name="robots" content="noindex, follow"><link rel="canonical" href="https://cesio.es/pueblos/villarino-de-los-aires/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://cesio.es/pueblos/villarino-de-los-aires/"><meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Villarino de los Aires (Salamanca): cómo creció, casa a casa"><meta property="og:description" content="Llegó a tener 3.193 habitantes en 1887, contando los pueblos que hoy son del mismo municipio. En 2026 eran 720. 224 españoles inscritos aquí viven en el extranjero. En el municipio viven 720 personas (2026).">
+<meta property="og:title" content="Villarino de los Aires (Salamanca): cómo creció, casa a casa"><meta property="og:description" content="Llegó a tener 3.193 habitantes en 1887, contando los pueblos que hoy son del mismo municipio. En 2026 eran 720. En 1970, Cabeza de Framontanos era todavía un municipio aparte, con 404 habitantes. Hoy forma parte de Villarino de los Aires.">
 <meta property="og:image" content="https://cesio.es/pueblos/villarino-de-los-aires/vista.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="473"><meta property="og:image:alt" content="Plano de Villarino de los Aires con cada edificio pintado según su año">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Villarino de los Aires</b><span>Salamanca</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:100.0%"></i></div><b>488</b></li><li><span>1901–1925</span><div><i style="width:31.6%"></i></div><b>154</b></li><li><span>1926–1950</span><div><i style="width:55.9%"></i></div><b>273</b></li><li><span>1951–1975</span><div><i style="width:21.5%"></i></div><b>105</b></li><li><span>1976–2000</span><div><i style="width:79.1%"></i></div><b>386</b></li><li><span>2001–2026</span><div><i style="width:22.5%"></i></div><b>110</b></li><li><span>Sin año</span><div><i style="width:1.2%"></i></div><b>6</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="37364">
-<div data-lang="es"><h1>Villarino de los Aires, casa a casa</h1><ul class="facts"><li>Llegó a tener 3.193 habitantes en 1887, contando los pueblos que hoy son del mismo municipio. En 2026 eran 720.</li><li>224 españoles inscritos aquí viven en el extranjero. En el municipio viven 720 personas (2026).</li><li>En 1970, Cabeza de Framontanos era todavía un municipio aparte, con 404 habitantes. Hoy forma parte de Villarino de los Aires.</li><li>En todo el municipio hay 2.574 edificios y 1.189 viviendas, según el Catastro.</li><li>59 de cada 100 edificios que siguen en pie son de 1950 o anteriores.</li><li>Según el Catastro hay 1.189 viviendas, más que habitantes (720).</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:93%"></i><b>2.181</b></li><li><span>1910</span><i style="width:100%"></i><b>2.340</b></li><li><span>1920</span><i style="width:80%"></i><b>1.883</b></li><li><span>1930</span><i style="width:87%"></i><b>2.044</b></li><li><span>1940</span><i style="width:84%"></i><b>1.974</b></li><li><span>1950</span><i style="width:77%"></i><b>1.801</b></li><li><span>1960</span><i style="width:65%"></i><b>1.531</b></li><li><span>1970</span><i style="width:91%"></i><b>2.130</b></li><li><span>1981</span><i style="width:75%"></i><b>1.755</b></li><li><span>1991</span><i style="width:56%"></i><b>1.306</b></li><li><span>2001</span><i style="width:49%"></i><b>1.154</b></li><li><span>2011</span><i style="width:42%"></i><b>975</b></li><li><span>2021</span><i style="width:34%"></i><b>789</b></li><li><span>2026</span><i style="width:31%"></i><b>720</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/salamanca/">Todos los municipios de la provincia: Salamanca</a></p></div>
-<div data-lang="en"><h1>Villarino de los Aires, house by house</h1><ul class="facts"><li>It had 3,193 people in 1887, counting the villages that belong to it today. In 2026 there were 720.</li><li>224 Spaniards registered here live abroad. 720 people live in the municipality (2026).</li><li>In 1970, Cabeza de Framontanos was still a separate municipality, with 404 people. Today it is part of Villarino de los Aires.</li><li>In the whole municipality there are 2,574 buildings and 1,189 homes, according to the land registry.</li><li>59 in every 100 buildings still standing are from 1950 or earlier.</li><li>The land registry counts 1,189 homes, more than there are people (720).</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:93%"></i><b>2,181</b></li><li><span>1910</span><i style="width:100%"></i><b>2,340</b></li><li><span>1920</span><i style="width:80%"></i><b>1,883</b></li><li><span>1930</span><i style="width:87%"></i><b>2,044</b></li><li><span>1940</span><i style="width:84%"></i><b>1,974</b></li><li><span>1950</span><i style="width:77%"></i><b>1,801</b></li><li><span>1960</span><i style="width:65%"></i><b>1,531</b></li><li><span>1970</span><i style="width:91%"></i><b>2,130</b></li><li><span>1981</span><i style="width:75%"></i><b>1,755</b></li><li><span>1991</span><i style="width:56%"></i><b>1,306</b></li><li><span>2001</span><i style="width:49%"></i><b>1,154</b></li><li><span>2011</span><i style="width:42%"></i><b>975</b></li><li><span>2021</span><i style="width:34%"></i><b>789</b></li><li><span>2026</span><i style="width:31%"></i><b>720</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/salamanca/">Every town in the province: Salamanca</a></p></div>
-<script type="application/json">{"pop": [[1900, 2181], [1910, 2340], [1920, 1883], [1930, 2044], [1940, 1974], [1950, 1801], [1960, 1531], [1970, 2130], [1981, 1755], [1991, 1306], [2001, 1154], [2011, 975], [2021, 789], [2026, 720]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<div data-lang="es"><h1>Villarino de los Aires, casa a casa</h1><ul class="facts"><li>Llegó a tener 3.193 habitantes en 1887, contando los pueblos que hoy son del mismo municipio. En 2026 eran 720.</li><li>En 1970, Cabeza de Framontanos era todavía un municipio aparte, con 404 habitantes. Hoy forma parte de Villarino de los Aires.</li><li>En todo el municipio hay 2.574 edificios y 1.189 viviendas, según el Catastro.</li><li>59 de cada 100 edificios que siguen en pie son de 1950 o anteriores.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:96%"></i><b>2.920</b></li><li><span>1910</span><i style="width:100%"></i><b>3.039</b></li><li><span>1920</span><i style="width:87%"></i><b>2.650</b></li><li><span>1930</span><i style="width:92%"></i><b>2.804</b></li><li><span>1940</span><i style="width:92%"></i><b>2.782</b></li><li><span>1950</span><i style="width:84%"></i><b>2.544</b></li><li><span>1960</span><i style="width:72%"></i><b>2.174</b></li><li><span>1970</span><i style="width:83%"></i><b>2.534</b></li><li><span>1981</span><i style="width:58%"></i><b>1.755</b></li><li><span>1991</span><i style="width:43%"></i><b>1.306</b></li><li><span>2001</span><i style="width:38%"></i><b>1.154</b></li><li><span>2011</span><i style="width:32%"></i><b>975</b></li><li><span>2021</span><i style="width:26%"></i><b>789</b></li><li><span>2026</span><i style="width:24%"></i><b>720</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de hoy.</p><p><a href="provincia/salamanca/">Todos los municipios de la provincia: Salamanca</a></p></div>
+<div data-lang="en"><h1>Villarino de los Aires, house by house</h1><ul class="facts"><li>It had 3,193 people in 1887, counting the villages that belong to it today. In 2026 there were 720.</li><li>In 1970, Cabeza de Framontanos was still a separate municipality, with 404 people. Today it is part of Villarino de los Aires.</li><li>In the whole municipality there are 2,574 buildings and 1,189 homes, according to the land registry.</li><li>59 in every 100 buildings still standing are from 1950 or earlier.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:96%"></i><b>2,920</b></li><li><span>1910</span><i style="width:100%"></i><b>3,039</b></li><li><span>1920</span><i style="width:87%"></i><b>2,650</b></li><li><span>1930</span><i style="width:92%"></i><b>2,804</b></li><li><span>1940</span><i style="width:92%"></i><b>2,782</b></li><li><span>1950</span><i style="width:84%"></i><b>2,544</b></li><li><span>1960</span><i style="width:72%"></i><b>2,174</b></li><li><span>1970</span><i style="width:83%"></i><b>2,534</b></li><li><span>1981</span><i style="width:58%"></i><b>1,755</b></li><li><span>1991</span><i style="width:43%"></i><b>1,306</b></li><li><span>2001</span><i style="width:38%"></i><b>1,154</b></li><li><span>2011</span><i style="width:32%"></i><b>975</b></li><li><span>2021</span><i style="width:26%"></i><b>789</b></li><li><span>2026</span><i style="width:24%"></i><b>720</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/salamanca/">Every town in the province: Salamanca</a></p></div>
+<script type="application/json">{"pop": [[1900, 2920], [1910, 3039], [1920, 2650], [1930, 2804], [1940, 2782], [1950, 2544], [1960, 2174], [1970, 2534], [1981, 1755], [1991, 1306], [2001, 1154], [2011, 975], [2021, 789], [2026, 720]]}</script></article>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="16022">
+<meta name="pueblo" content="16022" data-row="[&quot;16022&quot;,&quot;Arcos de la Sierra&quot;,381,76,-2.1131,40.3467]">
 <title>Arcos de la Sierra (Cuenca): cómo creció, casa a casa</title>
 <meta name="description" content="Mira aparecer los edificios de Arcos de la Sierra en el año en que se construyó cada uno. Llegó a tener 514 habitantes en 1940. En 2026 eran 76. 6 españoles inscritos aquí viven en el extranjero. En el municipio viven 76 personas (2026).">
 <meta name="theme-color" content="#f3e6c8">
@@ -14,9 +14,11 @@
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Arcos de la Sierra</b><span>Cuenca</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:10.4%"></i></div><b>14</b></li><li><span>1901–1925</span><div><i style="width:8.1%"></i></div><b>11</b></li><li><span>1926–1950</span><div><i style="width:30.4%"></i></div><b>41</b></li><li><span>1951–1975</span><div><i style="width:13.3%"></i></div><b>18</b></li><li><span>1976–2000</span><div><i style="width:86.7%"></i></div><b>117</b></li><li><span>2001–2026</span><div><i style="width:11.9%"></i></div><b>16</b></li><li><span>Sin año</span><div><i style="width:100.0%"></i></div><b>135</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="16022">
-<div data-lang="es"><h1>Arcos de la Sierra, casa a casa</h1><ul class="facts"><li>Llegó a tener 514 habitantes en 1940. En 2026 eran 76.</li><li>6 españoles inscritos aquí viven en el extranjero. En el municipio viven 76 personas (2026).</li><li>52 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>No hay ningún edificio fechado entre 1951 y 1964.</li><li>Según el Catastro hay 209 viviendas, más que habitantes (76).</li><li>Hacia 1850 tenía 50 casas, según el diccionario geográfico de Madoz.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:62%"></i><b>317</b></li><li><span>1910</span><i style="width:67%"></i><b>344</b></li><li><span>1920</span><i style="width:80%"></i><b>409</b></li><li><span>1930</span><i style="width:91%"></i><b>468</b></li><li><span>1940</span><i style="width:100%"></i><b>514</b></li><li><span>1950</span><i style="width:96%"></i><b>495</b></li><li><span>1960</span><i style="width:84%"></i><b>431</b></li><li><span>1970</span><i style="width:56%"></i><b>288</b></li><li><span>1981</span><i style="width:30%"></i><b>155</b></li><li><span>1991</span><i style="width:26%"></i><b>135</b></li><li><span>2001</span><i style="width:23%"></i><b>120</b></li><li><span>2011</span><i style="width:20%"></i><b>105</b></li><li><span>2021</span><i style="width:14%"></i><b>73</b></li><li><span>2026</span><i style="width:15%"></i><b>76</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/cuenca/">Todos los municipios de la provincia: Cuenca</a></p></div>
-<div data-lang="en"><h1>Arcos de la Sierra, house by house</h1><ul class="facts"><li>It had 514 people in 1940. In 2026 there were 76.</li><li>6 Spaniards registered here live abroad. 76 people live in the municipality (2026).</li><li>52 in every 100 buildings still standing are from before 1950.</li><li>There is no building dated between 1951 and 1964.</li><li>The land registry counts 209 homes, more than there are people (76).</li><li>Around 1850 it had 50 houses, according to the geographical dictionary of Pascual Madoz.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:62%"></i><b>317</b></li><li><span>1910</span><i style="width:67%"></i><b>344</b></li><li><span>1920</span><i style="width:80%"></i><b>409</b></li><li><span>1930</span><i style="width:91%"></i><b>468</b></li><li><span>1940</span><i style="width:100%"></i><b>514</b></li><li><span>1950</span><i style="width:96%"></i><b>495</b></li><li><span>1960</span><i style="width:84%"></i><b>431</b></li><li><span>1970</span><i style="width:56%"></i><b>288</b></li><li><span>1981</span><i style="width:30%"></i><b>155</b></li><li><span>1991</span><i style="width:26%"></i><b>135</b></li><li><span>2001</span><i style="width:23%"></i><b>120</b></li><li><span>2011</span><i style="width:20%"></i><b>105</b></li><li><span>2021</span><i style="width:14%"></i><b>73</b></li><li><span>2026</span><i style="width:15%"></i><b>76</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/cuenca/">Every town in the province: Cuenca</a></p></div>
+<div data-lang="es"><h1>Arcos de la Sierra, casa a casa</h1><ul class="facts"><li>Llegó a tener 514 habitantes en 1940. En 2026 eran 76.</li><li>6 españoles inscritos aquí viven en el extranjero. En el municipio viven 76 personas (2026).</li><li>El Catastro da la misma fecha, 1920, a 136 de los 381 edificios con año de este municipio. Muchos pueden ser más antiguos.</li><li>No hay ningún edificio fechado entre 1951 y 1964.</li><li>Según el Catastro hay 209 viviendas, más que habitantes (76).</li><li>Hacia 1850 tenía 50 casas, según el diccionario geográfico de Madoz.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:62%"></i><b>317</b></li><li><span>1910</span><i style="width:67%"></i><b>344</b></li><li><span>1920</span><i style="width:80%"></i><b>409</b></li><li><span>1930</span><i style="width:91%"></i><b>468</b></li><li><span>1940</span><i style="width:100%"></i><b>514</b></li><li><span>1950</span><i style="width:96%"></i><b>495</b></li><li><span>1960</span><i style="width:84%"></i><b>431</b></li><li><span>1970</span><i style="width:56%"></i><b>288</b></li><li><span>1981</span><i style="width:30%"></i><b>155</b></li><li><span>1991</span><i style="width:26%"></i><b>135</b></li><li><span>2001</span><i style="width:23%"></i><b>120</b></li><li><span>2011</span><i style="width:20%"></i><b>105</b></li><li><span>2021</span><i style="width:14%"></i><b>73</b></li><li><span>2026</span><i style="width:15%"></i><b>76</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/cuenca/">Todos los municipios de la provincia: Cuenca</a></p></div>
+<div data-lang="en"><h1>Arcos de la Sierra, house by house</h1><ul class="facts"><li>It had 514 people in 1940. In 2026 there were 76.</li><li>6 Spaniards registered here live abroad. 76 people live in the municipality (2026).</li><li>The land registry gives the same date, 1920, to 136 of the 381 dated buildings in this municipality. Many may be older.</li><li>There is no building dated between 1951 and 1964.</li><li>The land registry counts 209 homes, more than there are people (76).</li><li>Around 1850 it had 50 houses, according to the geographical dictionary of Pascual Madoz.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:62%"></i><b>317</b></li><li><span>1910</span><i style="width:67%"></i><b>344</b></li><li><span>1920</span><i style="width:80%"></i><b>409</b></li><li><span>1930</span><i style="width:91%"></i><b>468</b></li><li><span>1940</span><i style="width:100%"></i><b>514</b></li><li><span>1950</span><i style="width:96%"></i><b>495</b></li><li><span>1960</span><i style="width:84%"></i><b>431</b></li><li><span>1970</span><i style="width:56%"></i><b>288</b></li><li><span>1981</span><i style="width:30%"></i><b>155</b></li><li><span>1991</span><i style="width:26%"></i><b>135</b></li><li><span>2001</span><i style="width:23%"></i><b>120</b></li><li><span>2011</span><i style="width:20%"></i><b>105</b></li><li><span>2021</span><i style="width:14%"></i><b>73</b></li><li><span>2026</span><i style="width:15%"></i><b>76</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/cuenca/">Every town in the province: Cuenca</a></p></div>
 <script type="application/json">{"pop": [[1900, 317], [1910, 344], [1920, 409], [1930, 468], [1940, 514], [1950, 495], [1960, 431], [1970, 288], [1981, 155], [1991, 135], [2001, 120], [2011, 105], [2021, 73], [2026, 76]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

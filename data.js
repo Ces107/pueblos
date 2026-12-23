@@ -1,12 +1,14 @@
 // Everything a town is made of. Our own files (made by tools/pack.py and tools/facts.py, next to this file): pack/index.json, pack/villages.json, pack/<pp>/<id>.bin, pack/<pp>/<ine>.json
 // Old maps and photos come from the IGN and the relief from the Terrarium tiles, asked for by the page itself.
 //
-//   TownData.list()         -> [{ id, name, n, prov, lon, lat, pop }]  the 8,131 municipalities. n = buildings in the municipality, pop = people in 2026
+//   TownData.list()         -> [{ id, name, n, prov, lon, lat, pop, main, alt }]  the 8,130 municipalities. main = its main town when it has another name, alt = other names that lead there. n = buildings in the municipality, pop = people in 2026
 //   TownData.villages()     -> [{ id, name, n, prov, of, ofName, lon, lat, pop }]  other villages of a council (id '36049-010501', of = '36049'). n = buildings of its piece. A second file, 350 kB
 //   TownData.find(text)     -> at most 8 of both, the best first; looks in the villages only when the text has 3 letters or more
-//   TownData.buildings(id)  -> the houses of the round piece: [{ ref, year (0 = not known), use, ruin, homes, floors, guess, top, polys: [[Float64Array lon,lat,...]], lon, lat }]
+//   TownData.buildings(id)  -> the houses of the round piece: [{ ref, year (0 = no year we trust: it stands from the first second), reg (the year of the register), why ('' | 'bulk' | 'name' | 'odd'), mon, use, ruin, homes, floors, guess, top, polys: [[Float64Array lon,lat,...]], lon, lat }]
 //                              floors: above the ground, from the land register; guess true = ours, not the register's; floors 0 = everything is under the ground
-//                              top: how many floors higher its highest part goes (a tower, a lift house). The array also has .centre { lon, lat, R }, .name, .id
+//                              top: how many floors higher its highest part goes (a tower, a lift house). The array also has .centre { lon, lat, R }, .name, .id, .capital,
+//                              .bulk [[year, buildings, 1 = counted in this village only], ...]: years the register gives to a large part of the place (tools/dates.py)
+//   TownData.dateLine(b, B) -> { es, en } one true sentence about its date      TownData.title(t) -> «Panes, capital de Peñamellera Baja»
 //   TownData.centre(B)      -> { lon, lat, R }  middle and radius in metres of the piece, chosen so that the old town is well inside
 //   TownData.facts(id)      -> see tools/facts.py: { pop: [[1842, 601], ...], lines: { es: [...], en: [...] }, years: [[1900, 1901, ...], [616, 3, ...]] (whole municipality), ... }; works for villages too
 //   TownData.picture(layer, box, px), TownData.relief(box)
@@ -27,10 +29,10 @@
   let towns = null, small = null;
   const ART = /^(el|la|los|las|els|les|l|o|a|os|as|es|sa|ses|n|en) /;
   function keys(name) {   // 'Elx/Elche' answers to both; 'La Selva del Camp' also to 'selva del camp'
-    const a = name.split('/').map(flat); return [...new Set(a.concat(a.map(k => k.replace(ART, '')), flat(name)))];
+    const a = name.split(/[/|]/).map(flat); return [...new Set(a.concat(a.map(k => k.replace(ART, '')), flat(name.split('|')[0])))];
   }
   async function list() {
-    if (!towns) { const j = await json('index.json'); towns = j.t.map(a => ({ id: a[0], name: a[1], n: a[2], pop: a[3], lon: a[4], lat: a[5], prov: j.prov[a[0].slice(0, 2)], keys: keys(a[1]) })); }
+    if (!towns) { const j = await json('index.json'); towns = j.t.map(a => ({ id: a[0], name: a[1], n: a[2], pop: a[3], lon: a[4], lat: a[5], prov: j.prov[a[0].slice(0, 2)], main: a[7] ? a[6] : '', alt: [a[6], ...(a[8] || '').split('|')].filter(Boolean), keys: keys([a[1], a[6], a[8]].filter(Boolean).join('|')) })); }
     return towns;
   }
   async function villages() {
@@ -66,9 +68,52 @@
     const kx = 5 * Math.cos(h.lat * Math.PI / 180) * 111320, ky = 5 * KY, X = new Float64Array(pts), Y = new Float64Array(pts); let v = 0;
     for (let i = 0; i < pts; i++) { v += zig(); X[i] = h.lon + v / kx; } v = 0; for (let i = 0; i < pts; i++) { v += zig(); Y[i] = h.lat + v / ky; }
     let at = 0; const ring = c => { const o = new Float64Array(c * 2); for (let i = 0; i < c; i++, at++) { o[i * 2] = X[at]; o[i * 2 + 1] = Y[at]; } return o; };
-    const out = shape.map((P, i) => { const polys = P.map(g => g.map(ring)); return { ref: ref[i], year: year[i] ? year[i] + 1000 : 0, use: USES[use[i] & 7], ruin: use[i] > 7, homes: homes[i], floors: floors[i] >> 1, guess: !!(floors[i] & 1), top: top[i], polys, lon: polys[0][0][0], lat: polys[0][0][1] }; });
-    out.centre = { lon: h.lon, lat: h.lat, R: h.r }; out.id = h.id; out.name = h.name; return out;
+    const bulk = h.bulk || [], many = new Set(bulk.map(x => x[0])), M = h.mon || {};
+    const out = shape.map((P, i) => {
+      const polys = P.map(g => g.map(ring)), reg = year[i] ? year[i] + 1000 : 0, m = M[i]; let y = reg, why = '';
+      if (m && m[1] !== reg) { y = m[1]; why = 'name'; } else if (many.has(reg)) { y = reg < 1900 ? reg : 0; why = 'bulk'; } else if (reg && reg < 1200 && !m) { y = 0; why = 'odd'; }
+      const o = { ref: ref[i], year: y, reg, why, use: USES[use[i] & 7], ruin: use[i] > 7, homes: homes[i], floors: floors[i] >> 1, guess: !!(floors[i] & 1), top: top[i], polys, lon: polys[0][0][0], lat: polys[0][0][1] };
+      if (why && !y) { o.yearDoubt = true; }   // the film lets it stand from the first second
+      if (m) { o.mon = { name: m[0].charAt(0).toUpperCase() + m[0].slice(1), year: m[1], precision: m[2] === 7 ? 'century' : m[2] === 8 ? 'decade' : 'year', src: m[6] || (why === 'name' && m[1] ? 'Wikidata' : 'Catastro'), text: m[5] || '' }; } return o;
+    });
+    beside(out, h.lat);
+    out.centre = { lon: h.lon, lat: h.lat, R: h.r }; out.id = h.id; out.name = h.name; out.bulk = bulk; out.capital = ''; if (!id.includes('-')) { const t = towns && towns.find(x => x.id === id); if (t) { out.capital = t.main; } } return out;
   }
+  // A building without any year (half of Gipuzkoa, a quarter of Navarra): in an old quarter it stands from the start; elsewhere b.beside = the middle year of the dated buildings within 80 m, only for the film
+  function beside(L, lat) {
+    const none = L.filter(b => !b.reg && !b.year); if (!none.length) { return; }
+    const kx = Math.cos(lat * Math.PI / 180) * 111320, S = 80, G = new Map(), at = b => [b.lon * kx, b.lat * KY], key = (x, y) => Math.floor(x / S) + ' ' + Math.floor(y / S);
+    for (const b of L) { const y = b.year || (b.yearDoubt ? 1900 : 0); if (y) { const [p, q] = at(b), k = key(p, q); if (!G.has(k)) { G.set(k, []); } G.get(k).push([p, q, y]); } }
+    for (const b of none) {
+      const [p, q] = at(b), n = []; for (let i = -1; i < 2; i++) { for (let j = -1; j < 2; j++) { for (const g of G.get(key(p + i * S, q + j * S)) || []) { if (Math.hypot(g[0] - p, g[1] - q) <= S) { n.push(g[2]); } } } }
+      if (n.length < 4) { continue; } n.sort((x, y) => x - y); const m = n[n.length >> 1]; if (m <= 1950) { b.yearDoubt = true; } else { b.beside = m; }
+    }
+  }
+  // One finished sentence about the date of a building, the same for the card, the video and the book
+  const ROMAN = n => ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'][n], nth = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+  const say = (es, en) => ({ es, en }), es = n => n.toLocaleString('es-ES', { useGrouping: 'always' }), en = n => n.toLocaleString('en-GB');
+  function dateLine(b, B) {
+    const r = b.reg === undefined ? b.year : b.reg;
+    const many = (B && B.bulk || []).find(x => x[0] === r);
+if (b.mon && b.mon.text) {   // looked up by hand; the source is in mon.src
+      const w = b.mon.text, reg = r && r !== b.year ? [` El Catastro pone ${r}.`, ` The land registry says ${r}.`] : ['', ''], by = /wikipedia/i.test(b.mon.src) ? ['según Wikipedia', 'according to Wikipedia'] : ['según los documentos consultados', 'according to written sources'];
+      if (w === 'empty') { return say(`El Catastro pone ${r}, pero en la foto aérea de 1956 aquí no había ningún edificio.`, `The land registry says ${r}, but in the aerial photo of 1956 there was no building here.`); }
+      return b.year ? say(`Es ${/^\d/.test(w) ? 'de' : 'del'} ${w}, ${by[0]}.` + reg[0], (/^siglo/.test(w) ? `It is from the ${nth(Math.ceil(b.year / 100))} century, ${by[1]}.` : `It is from ${b.year}, ${by[1]}.`) + reg[1]) : say(`No sabemos cuándo se construyó.` + reg[0], `We do not know when it was built.` + reg[1]);
+    }
+    if (b.why === 'name' && b.year) {
+      const c = Math.ceil(b.year / 100), k = b.mon.precision, reg = r ? [` El Catastro pone ${r}.`, ` The land registry says ${r}.`] : ['', ''];
+      return say((k === 'century' ? `Es del siglo ${ROMAN(c)}, según Wikidata.` : k === 'decade' ? `Es de hacia ${b.year}, según Wikidata.` : `Es del año ${b.year}, según Wikidata.`) + reg[0], (k === 'century' ? `It is from the ${nth(c)} century, according to Wikidata.` : k === 'decade' ? `It is from around ${b.year}, according to Wikidata.` : `It is from ${b.year}, according to Wikidata.`) + reg[1]);
+    }
+    if (b.why === 'name' && !many) { return r > 1950 ? say(`El Catastro pone ${r}, que puede ser el año de una reforma. No sabemos cuándo se construyó.`, `The land registry says ${r}, which may be the year of building work. We do not know when it was built.`) : say(`El Catastro pone ${r}. Puede ser más antiguo: no sabemos cuándo se construyó.`, `The land registry says ${r}. It may be older: we do not know when it was built.`); }
+    if (b.why === 'bulk' || many) { const k = many || [r, 0, 0]; return say(`El Catastro da la misma fecha, ${r}, a ${es(k[1])} edificios de este ${k[2] ? 'pueblo' : 'municipio'}. Muchos pueden ser más antiguos.`, `The land registry gives the same date, ${r}, to ${en(k[1])} buildings in this ${k[2] ? 'village' : 'municipality'}. Many may be older.`); }
+    if (b.why === 'odd') { return say(`El Catastro pone ${r}. Puede ser un error al escribir el año.`, `The land registry says ${r}. It may be a mistake in writing the year.`); }
+    if (!r) { return b.placed ? say('El Catastro no dice en qué año se construyó. Aquí aparece a la vez que los edificios de al lado.', 'The land registry does not say when it was built. Here it appears together with the buildings next to it.') : say('El Catastro no dice en qué año se construyó.', 'The land registry does not say when it was built.'); }
+    if (r === 1900) { return say('Es de 1900 o anterior, según el Catastro.', 'It is from 1900 or earlier, according to the land registry.'); }
+    if (r < 1900) { return say(`El Catastro pone ${r}. Las fechas tan antiguas suelen ser aproximadas.`, `The land registry says ${r}. Dates this old are often approximate.`); }
+    if (r % 10 === 0) { return say(`El Catastro pone ${r}. Los años acabados en 0 suelen ser aproximados.`, `The land registry says ${r}. Years ending in 0 are often approximate.`); }
+    return say(`Se construyó en ${r}, según el Catastro.`, `It was built in ${r}, according to the land registry.`);
+  }
+  const title = t => t.main ? `${t.main}, capital de ${t.name}` : t.name;
   function centre(B) { if (B.centre) { return B.centre; } let x = 0, y = 0; for (const b of B) { x += b.lon / B.length; y += b.lat / B.length; } return { lon: x, lat: y }; }
 
   async function facts(id) {
@@ -92,5 +137,5 @@
     const at = (x, y) => h[Math.max(0, Math.min(H - 1, y)) * W + Math.max(0, Math.min(W - 1, x))];
     return (lon, lat) => { const x = (X(lon) - x0) * 256 - .5, y = (Y(lat) - y0) * 256 - .5, i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j; return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v; };
   }
-  root.TownData = { list, villages, find, buildings, centre, facts, picture, relief };
+  root.TownData = { list, villages, find, title, buildings, dateLine, centre, facts, picture, relief };
 })(window);

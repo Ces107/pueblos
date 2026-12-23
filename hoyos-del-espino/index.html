@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="05105">
+<meta name="pueblo" content="05105" data-row="[&quot;05105&quot;,&quot;Hoyos del Espino&quot;,584,342,-5.176,40.3564]">
 <title>Hoyos del Espino (Ávila): cómo creció, casa a casa</title>
 <meta name="description" content="Mira aparecer los edificios de Hoyos del Espino en el año en que se construyó cada uno. Llegó a tener 649 habitantes en 1950. En 2026 eran 342. En todo el municipio hay 584 edificios y 436 viviendas, según el Catastro.">
 <meta name="theme-color" content="#f3e6c8">
@@ -14,9 +14,11 @@
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Hoyos del Espino</b><span>Ávila</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:100.0%"></i></div><b>108</b></li><li><span>1901–1925</span><div><i style="width:70.4%"></i></div><b>76</b></li><li><span>1926–1950</span><div><i style="width:34.3%"></i></div><b>37</b></li><li><span>1951–1975</span><div><i style="width:25.0%"></i></div><b>27</b></li><li><span>1976–2000</span><div><i style="width:98.1%"></i></div><b>106</b></li><li><span>2001–2026</span><div><i style="width:99.1%"></i></div><b>107</b></li><li><span>Sin año</span><div><i style="width:2.8%"></i></div><b>3</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="05105">
-<div data-lang="es"><h1>Hoyos del Espino, casa a casa</h1><ul class="facts"><li>Llegó a tener 649 habitantes en 1950. En 2026 eran 342.</li><li>En todo el municipio hay 584 edificios y 436 viviendas, según el Catastro.</li><li>Es el segundo municipio de la provincia de Ávila con mayor proporción de edificios del año 2000 o posteriores: 29 de cada 100.</li><li>Según el Catastro hay 436 viviendas, más que habitantes (342).</li><li>Es el número 15 de los municipios de España con el núcleo principal a mayor altitud: 1.484 metros.</li><li>El diccionario geográfico de Madoz decía hacia 1850: «su clima es frio, padeciéndose comunmente, catarros y reumas».</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:88%"></i><b>569</b></li><li><span>1910</span><i style="width:93%"></i><b>605</b></li><li><span>1920</span><i style="width:98%"></i><b>639</b></li><li><span>1930</span><i style="width:92%"></i><b>594</b></li><li><span>1940</span><i style="width:96%"></i><b>620</b></li><li><span>1950</span><i style="width:100%"></i><b>649</b></li><li><span>1960</span><i style="width:97%"></i><b>629</b></li><li><span>1970</span><i style="width:79%"></i><b>514</b></li><li><span>1981</span><i style="width:63%"></i><b>411</b></li><li><span>1991</span><i style="width:60%"></i><b>389</b></li><li><span>2001</span><i style="width:67%"></i><b>437</b></li><li><span>2011</span><i style="width:68%"></i><b>444</b></li><li><span>2021</span><i style="width:57%"></i><b>371</b></li><li><span>2026</span><i style="width:53%"></i><b>342</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/avila/">Todos los municipios de la provincia: Ávila</a></p></div>
-<div data-lang="en"><h1>Hoyos del Espino, house by house</h1><ul class="facts"><li>It had 649 people in 1950. In 2026 there were 342.</li><li>In the whole municipality there are 584 buildings and 436 homes, according to the land registry.</li><li>It is the second municipality of the province of Ávila by share of buildings from 2000 or later: 29 in every 100.</li><li>The land registry counts 436 homes, more than there are people (342).</li><li>It is number 15 among the municipalities of Spain by altitude of its main town: 1,484 metres.</li><li>Around 1850 the geographical dictionary of Pascual Madoz said, in Spanish: «su clima es frio, padeciéndose comunmente, catarros y reumas».</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:88%"></i><b>569</b></li><li><span>1910</span><i style="width:93%"></i><b>605</b></li><li><span>1920</span><i style="width:98%"></i><b>639</b></li><li><span>1930</span><i style="width:92%"></i><b>594</b></li><li><span>1940</span><i style="width:96%"></i><b>620</b></li><li><span>1950</span><i style="width:100%"></i><b>649</b></li><li><span>1960</span><i style="width:97%"></i><b>629</b></li><li><span>1970</span><i style="width:79%"></i><b>514</b></li><li><span>1981</span><i style="width:63%"></i><b>411</b></li><li><span>1991</span><i style="width:60%"></i><b>389</b></li><li><span>2001</span><i style="width:67%"></i><b>437</b></li><li><span>2011</span><i style="width:68%"></i><b>444</b></li><li><span>2021</span><i style="width:57%"></i><b>371</b></li><li><span>2026</span><i style="width:53%"></i><b>342</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/avila/">Every town in the province: Ávila</a></p></div>
+<div data-lang="es"><h1>Hoyos del Espino, casa a casa</h1><ul class="facts"><li>Llegó a tener 649 habitantes en 1950. En 2026 eran 342.</li><li>En todo el municipio hay 584 edificios y 436 viviendas, según el Catastro.</li><li>Es el segundo municipio de la provincia de Ávila con mayor proporción de edificios del año 2000 o posteriores: 29 de cada 100.</li><li>Es el número 15 de los municipios de España con el núcleo principal a mayor altitud: 1.484 metros.</li><li>El diccionario geográfico de Madoz decía hacia 1850: «su clima es frio, padeciéndose comunmente, catarros y reumas».</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:88%"></i><b>569</b></li><li><span>1910</span><i style="width:93%"></i><b>605</b></li><li><span>1920</span><i style="width:98%"></i><b>639</b></li><li><span>1930</span><i style="width:92%"></i><b>594</b></li><li><span>1940</span><i style="width:96%"></i><b>620</b></li><li><span>1950</span><i style="width:100%"></i><b>649</b></li><li><span>1960</span><i style="width:97%"></i><b>629</b></li><li><span>1970</span><i style="width:79%"></i><b>514</b></li><li><span>1981</span><i style="width:63%"></i><b>411</b></li><li><span>1991</span><i style="width:60%"></i><b>389</b></li><li><span>2001</span><i style="width:67%"></i><b>437</b></li><li><span>2011</span><i style="width:68%"></i><b>444</b></li><li><span>2021</span><i style="width:57%"></i><b>371</b></li><li><span>2026</span><i style="width:53%"></i><b>342</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/avila/">Todos los municipios de la provincia: Ávila</a></p></div>
+<div data-lang="en"><h1>Hoyos del Espino, house by house</h1><ul class="facts"><li>It had 649 people in 1950. In 2026 there were 342.</li><li>In the whole municipality there are 584 buildings and 436 homes, according to the land registry.</li><li>It is the second municipality of the province of Ávila by share of buildings from 2000 or later: 29 in every 100.</li><li>It is number 15 among the municipalities of Spain by altitude of its main town: 1,484 metres.</li><li>Around 1850 the geographical dictionary of Pascual Madoz said, in Spanish: «su clima es frio, padeciéndose comunmente, catarros y reumas».</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:88%"></i><b>569</b></li><li><span>1910</span><i style="width:93%"></i><b>605</b></li><li><span>1920</span><i style="width:98%"></i><b>639</b></li><li><span>1930</span><i style="width:92%"></i><b>594</b></li><li><span>1940</span><i style="width:96%"></i><b>620</b></li><li><span>1950</span><i style="width:100%"></i><b>649</b></li><li><span>1960</span><i style="width:97%"></i><b>629</b></li><li><span>1970</span><i style="width:79%"></i><b>514</b></li><li><span>1981</span><i style="width:63%"></i><b>411</b></li><li><span>1991</span><i style="width:60%"></i><b>389</b></li><li><span>2001</span><i style="width:67%"></i><b>437</b></li><li><span>2011</span><i style="width:68%"></i><b>444</b></li><li><span>2021</span><i style="width:57%"></i><b>371</b></li><li><span>2026</span><i style="width:53%"></i><b>342</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/avila/">Every town in the province: Ávila</a></p></div>
 <script type="application/json">{"pop": [[1900, 569], [1910, 605], [1920, 639], [1930, 594], [1940, 620], [1950, 649], [1960, 629], [1970, 514], [1981, 411], [1991, 389], [2001, 437], [2011, 444], [2021, 371], [2026, 342]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

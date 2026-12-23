@@ -2,21 +2,23 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="42154">
+<meta name="pueblo" content="42154" data-row="[&quot;42154&quot;,&quot;Renieblas&quot;,281,105,-2.3731,41.8201]">
 <title>Renieblas (Soria): cómo creció, casa a casa</title>
-<meta name="description" content="Mira aparecer los edificios de Renieblas en el año en que se construyó cada uno. Llegó a tener 578 habitantes en 1940. En 2026 eran 105. 9 españoles inscritos aquí viven en el extranjero. En el municipio viven 105 personas (2026).">
+<meta name="description" content="Mira aparecer los edificios de Renieblas en el año en que se construyó cada uno. Llegó a tener 578 habitantes en 1940. En 2026 eran 105. En todo el municipio hay 281 edificios y 146 viviendas, según el Catastro.">
 <meta name="theme-color" content="#f3e6c8">
 <meta name="robots" content="noindex, follow"><link rel="canonical" href="https://cesio.es/pueblos/renieblas/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://cesio.es/pueblos/renieblas/"><meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Renieblas (Soria): cómo creció, casa a casa"><meta property="og:description" content="Llegó a tener 578 habitantes en 1940. En 2026 eran 105. 9 españoles inscritos aquí viven en el extranjero. En el municipio viven 105 personas (2026).">
+<meta property="og:title" content="Renieblas (Soria): cómo creció, casa a casa"><meta property="og:description" content="Llegó a tener 578 habitantes en 1940. En 2026 eran 105. En todo el municipio hay 281 edificios y 146 viviendas, según el Catastro.">
 <meta property="og:image" content="https://cesio.es/pueblos/renieblas/vista.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="473"><meta property="og:image:alt" content="Plano de Renieblas con cada edificio pintado según su año">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Renieblas</b><span>Soria</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:1.8%"></i></div><b>1</b></li><li><span>1901–1925</span><div><i style="width:3.6%"></i></div><b>2</b></li><li><span>1926–1950</span><div><i style="width:41.1%"></i></div><b>23</b></li><li><span>1951–1975</span><div><i style="width:16.1%"></i></div><b>9</b></li><li><span>1976–2000</span><div><i style="width:44.6%"></i></div><b>25</b></li><li><span>2001–2026</span><div><i style="width:33.9%"></i></div><b>19</b></li><li><span>Sin año</span><div><i style="width:100.0%"></i></div><b>56</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="42154">
-<div data-lang="es"><h1>Renieblas, casa a casa</h1><ul class="facts"><li>Llegó a tener 578 habitantes en 1940. En 2026 eran 105.</li><li>9 españoles inscritos aquí viven en el extranjero. En el municipio viven 105 personas (2026).</li><li>En todo el municipio hay 281 edificios y 146 viviendas, según el Catastro.</li><li>56 de cada 100 edificios que siguen en pie son de 1950 o anteriores.</li><li>Según el Catastro hay 146 viviendas, más que habitantes (105).</li><li>Hacia 1850 tenía 70 casas, según el diccionario geográfico de Madoz.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:92%"></i><b>534</b></li><li><span>1910</span><i style="width:95%"></i><b>551</b></li><li><span>1920</span><i style="width:87%"></i><b>501</b></li><li><span>1930</span><i style="width:88%"></i><b>508</b></li><li><span>1940</span><i style="width:100%"></i><b>578</b></li><li><span>1950</span><i style="width:92%"></i><b>532</b></li><li><span>1960</span><i style="width:73%"></i><b>422</b></li><li><span>1970</span><i style="width:33%"></i><b>193</b></li><li><span>1981</span><i style="width:24%"></i><b>139</b></li><li><span>1991</span><i style="width:22%"></i><b>127</b></li><li><span>2001</span><i style="width:22%"></i><b>126</b></li><li><span>2011</span><i style="width:18%"></i><b>106</b></li><li><span>2021</span><i style="width:19%"></i><b>111</b></li><li><span>2026</span><i style="width:18%"></i><b>105</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/soria/">Todos los municipios de la provincia: Soria</a></p></div>
-<div data-lang="en"><h1>Renieblas, house by house</h1><ul class="facts"><li>It had 578 people in 1940. In 2026 there were 105.</li><li>9 Spaniards registered here live abroad. 105 people live in the municipality (2026).</li><li>In the whole municipality there are 281 buildings and 146 homes, according to the land registry.</li><li>56 in every 100 buildings still standing are from 1950 or earlier.</li><li>The land registry counts 146 homes, more than there are people (105).</li><li>Around 1850 it had 70 houses, according to the geographical dictionary of Pascual Madoz.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:92%"></i><b>534</b></li><li><span>1910</span><i style="width:95%"></i><b>551</b></li><li><span>1920</span><i style="width:87%"></i><b>501</b></li><li><span>1930</span><i style="width:88%"></i><b>508</b></li><li><span>1940</span><i style="width:100%"></i><b>578</b></li><li><span>1950</span><i style="width:92%"></i><b>532</b></li><li><span>1960</span><i style="width:73%"></i><b>422</b></li><li><span>1970</span><i style="width:33%"></i><b>193</b></li><li><span>1981</span><i style="width:24%"></i><b>139</b></li><li><span>1991</span><i style="width:22%"></i><b>127</b></li><li><span>2001</span><i style="width:22%"></i><b>126</b></li><li><span>2011</span><i style="width:18%"></i><b>106</b></li><li><span>2021</span><i style="width:19%"></i><b>111</b></li><li><span>2026</span><i style="width:18%"></i><b>105</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/soria/">Every town in the province: Soria</a></p></div>
+<div data-lang="es"><h1>Renieblas, casa a casa</h1><ul class="facts"><li>Llegó a tener 578 habitantes en 1940. En 2026 eran 105.</li><li>En todo el municipio hay 281 edificios y 146 viviendas, según el Catastro.</li><li>Hacia 1850 tenía 70 casas, según el diccionario geográfico de Madoz.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:92%"></i><b>534</b></li><li><span>1910</span><i style="width:95%"></i><b>551</b></li><li><span>1920</span><i style="width:87%"></i><b>501</b></li><li><span>1930</span><i style="width:88%"></i><b>508</b></li><li><span>1940</span><i style="width:100%"></i><b>578</b></li><li><span>1950</span><i style="width:92%"></i><b>532</b></li><li><span>1960</span><i style="width:73%"></i><b>422</b></li><li><span>1970</span><i style="width:33%"></i><b>193</b></li><li><span>1981</span><i style="width:24%"></i><b>139</b></li><li><span>1991</span><i style="width:22%"></i><b>127</b></li><li><span>2001</span><i style="width:22%"></i><b>126</b></li><li><span>2011</span><i style="width:18%"></i><b>106</b></li><li><span>2021</span><i style="width:19%"></i><b>111</b></li><li><span>2026</span><i style="width:18%"></i><b>105</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/soria/">Todos los municipios de la provincia: Soria</a></p></div>
+<div data-lang="en"><h1>Renieblas, house by house</h1><ul class="facts"><li>It had 578 people in 1940. In 2026 there were 105.</li><li>In the whole municipality there are 281 buildings and 146 homes, according to the land registry.</li><li>Around 1850 it had 70 houses, according to the geographical dictionary of Pascual Madoz.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:92%"></i><b>534</b></li><li><span>1910</span><i style="width:95%"></i><b>551</b></li><li><span>1920</span><i style="width:87%"></i><b>501</b></li><li><span>1930</span><i style="width:88%"></i><b>508</b></li><li><span>1940</span><i style="width:100%"></i><b>578</b></li><li><span>1950</span><i style="width:92%"></i><b>532</b></li><li><span>1960</span><i style="width:73%"></i><b>422</b></li><li><span>1970</span><i style="width:33%"></i><b>193</b></li><li><span>1981</span><i style="width:24%"></i><b>139</b></li><li><span>1991</span><i style="width:22%"></i><b>127</b></li><li><span>2001</span><i style="width:22%"></i><b>126</b></li><li><span>2011</span><i style="width:18%"></i><b>106</b></li><li><span>2021</span><i style="width:19%"></i><b>111</b></li><li><span>2026</span><i style="width:18%"></i><b>105</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/soria/">Every town in the province: Soria</a></p></div>
 <script type="application/json">{"pop": [[1900, 534], [1910, 551], [1920, 501], [1930, 508], [1940, 578], [1950, 532], [1960, 422], [1970, 193], [1981, 139], [1991, 127], [2001, 126], [2011, 106], [2021, 111], [2026, 105]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

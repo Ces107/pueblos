@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="07046">
+<meta name="pueblo" content="07046" data-row="[&quot;07046&quot;,&quot;Sant Antoni de Portmany&quot;,5707,30079,1.302,38.9829]">
 <title>Sant Antoni de Portmany (Illes Balears): cómo creció, casa a casa</title>
 <meta name="description" content="Mira aparecer los edificios de Sant Antoni de Portmany en el año en que se construyó cada uno. En 1900 tenía 4.264 habitantes. En 2026 eran 30.079. En todo el municipio hay 5.707 edificios y 11.760 viviendas, según el Catastro.">
 <meta name="theme-color" content="#f3e6c8">
@@ -14,9 +14,11 @@
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Sant Antoni de Portmany</b><span>Illes Balears</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:16.6%"></i></div><b>75</b></li><li><span>1901–1925</span><div><i style="width:3.3%"></i></div><b>15</b></li><li><span>1926–1950</span><div><i style="width:16.6%"></i></div><b>75</b></li><li><span>1951–1975</span><div><i style="width:100.0%"></i></div><b>453</b></li><li><span>1976–2000</span><div><i style="width:54.3%"></i></div><b>246</b></li><li><span>2001–2026</span><div><i style="width:20.5%"></i></div><b>93</b></li><li><span>Sin año</span><div><i style="width:2.0%"></i></div><b>9</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="07046">
 <div data-lang="es"><h1>Sant Antoni de Portmany, casa a casa</h1><ul class="facts"><li>En 1900 tenía 4.264 habitantes. En 2026 eran 30.079.</li><li>En todo el municipio hay 5.707 edificios y 11.760 viviendas, según el Catastro.</li><li>16 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>1.292 de los edificios que siguen en pie se construyeron entre 1980 y 1989, más que en cualquier otra década desde 1910.</li><li>Los edificios de viviendas más altos tienen 15 plantas, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:14%"></i><b>4.264</b></li><li><span>1910</span><i style="width:15%"></i><b>4.535</b></li><li><span>1920</span><i style="width:17%"></i><b>5.088</b></li><li><span>1930</span><i style="width:18%"></i><b>5.328</b></li><li><span>1940</span><i style="width:19%"></i><b>5.565</b></li><li><span>1950</span><i style="width:20%"></i><b>6.023</b></li><li><span>1960</span><i style="width:19%"></i><b>5.785</b></li><li><span>1970</span><i style="width:29%"></i><b>8.845</b></li><li><span>1981</span><i style="width:38%"></i><b>11.490</b></li><li><span>1991</span><i style="width:45%"></i><b>13.558</b></li><li><span>2001</span><i style="width:54%"></i><b>16.209</b></li><li><span>2011</span><i style="width:74%"></i><b>22.299</b></li><li><span>2021</span><i style="width:90%"></i><b>27.205</b></li><li><span>2026</span><i style="width:100%"></i><b>30.079</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/illes-balears/">Todos los municipios de la provincia: Illes Balears</a></p></div>
 <div data-lang="en"><h1>Sant Antoni de Portmany, house by house</h1><ul class="facts"><li>In 1900 it had 4,264 people. In 2026 there were 30,079.</li><li>In the whole municipality there are 5,707 buildings and 11,760 homes, according to the land registry.</li><li>16 in every 100 buildings still standing are from before 1950.</li><li>1,292 of the buildings still standing went up between 1980 and 1989, more than in any other decade since 1910.</li><li>The tallest residential buildings have 15 floors, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:14%"></i><b>4,264</b></li><li><span>1910</span><i style="width:15%"></i><b>4,535</b></li><li><span>1920</span><i style="width:17%"></i><b>5,088</b></li><li><span>1930</span><i style="width:18%"></i><b>5,328</b></li><li><span>1940</span><i style="width:19%"></i><b>5,565</b></li><li><span>1950</span><i style="width:20%"></i><b>6,023</b></li><li><span>1960</span><i style="width:19%"></i><b>5,785</b></li><li><span>1970</span><i style="width:29%"></i><b>8,845</b></li><li><span>1981</span><i style="width:38%"></i><b>11,490</b></li><li><span>1991</span><i style="width:45%"></i><b>13,558</b></li><li><span>2001</span><i style="width:54%"></i><b>16,209</b></li><li><span>2011</span><i style="width:74%"></i><b>22,299</b></li><li><span>2021</span><i style="width:90%"></i><b>27,205</b></li><li><span>2026</span><i style="width:100%"></i><b>30,079</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/illes-balears/">Every town in the province: Illes Balears</a></p></div>
 <script type="application/json">{"pop": [[1900, 4264], [1910, 4535], [1920, 5088], [1930, 5328], [1940, 5565], [1950, 6023], [1960, 5785], [1970, 8845], [1981, 11490], [1991, 13558], [2001, 16209], [2011, 22299], [2021, 27205], [2026, 30079]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

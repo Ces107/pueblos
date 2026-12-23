@@ -2,21 +2,23 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="36009">
+<meta name="pueblo" content="36009" data-row="[&quot;36009&quot;,&quot;A Cañiza&quot;,4229,5014,-8.2745,42.2134,&quot;&quot;,0,&quot;Santa Teresa de A Cañiza&quot;]">
 <title>A Cañiza (Pontevedra): cómo creció, casa a casa</title>
-<meta name="description" content="Mira aparecer los edificios de A Cañiza en el año en que se construyó cada uno. Llegó a tener 11.464 habitantes en 1960. En 2026 eran 5.014. 2.438 españoles inscritos aquí viven en el extranjero. En el municipio viven 5.014 personas (2026).">
+<meta name="description" content="Mira aparecer los edificios de A Cañiza en el año en que se construyó cada uno. Llegó a tener 11.464 habitantes en 1960. En 2026 eran 5.014. En todo el municipio hay 4.229 edificios y 4.189 viviendas, según el Catastro.">
 <meta name="theme-color" content="#f3e6c8">
 <meta name="robots" content="noindex, follow"><link rel="canonical" href="https://cesio.es/pueblos/a-caniza/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://cesio.es/pueblos/a-caniza/"><meta property="og:locale" content="es_ES">
-<meta property="og:title" content="A Cañiza (Pontevedra): cómo creció, casa a casa"><meta property="og:description" content="Llegó a tener 11.464 habitantes en 1960. En 2026 eran 5.014. 2.438 españoles inscritos aquí viven en el extranjero. En el municipio viven 5.014 personas (2026).">
+<meta property="og:title" content="A Cañiza (Pontevedra): cómo creció, casa a casa"><meta property="og:description" content="Llegó a tener 11.464 habitantes en 1960. En 2026 eran 5.014. En todo el municipio hay 4.229 edificios y 4.189 viviendas, según el Catastro.">
 <meta property="og:image" content="https://cesio.es/pueblos/a-caniza/vista.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="473"><meta property="og:image:alt" content="Plano de A Cañiza con cada edificio pintado según su año">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>A Cañiza</b><span>Pontevedra</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:71.0%"></i></div><b>71</b></li><li><span>1901–1925</span><div><i style="width:22.0%"></i></div><b>22</b></li><li><span>1926–1950</span><div><i style="width:56.0%"></i></div><b>56</b></li><li><span>1951–1975</span><div><i style="width:28.0%"></i></div><b>28</b></li><li><span>1976–2000</span><div><i style="width:100.0%"></i></div><b>100</b></li><li><span>2001–2026</span><div><i style="width:63.0%"></i></div><b>63</b></li><li><span>Sin año</span><div><i style="width:5.0%"></i></div><b>5</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="36009">
-<div data-lang="es"><h1>A Cañiza, casa a casa</h1><ul class="facts"><li>Llegó a tener 11.464 habitantes en 1960. En 2026 eran 5.014.</li><li>2.438 españoles inscritos aquí viven en el extranjero. En el municipio viven 5.014 personas (2026).</li><li>En todo el municipio hay 4.229 edificios y 4.189 viviendas, según el Catastro.</li><li>43 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>215 de los edificios que siguen en pie son de 2012, más que de cualquier otro año posterior a 1900.</li><li>El edificio de viviendas más alto tiene 9 plantas y es de 1975, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:77%"></i><b>8.837</b></li><li><span>1910</span><i style="width:77%"></i><b>8.884</b></li><li><span>1920</span><i style="width:79%"></i><b>9.010</b></li><li><span>1930</span><i style="width:82%"></i><b>9.382</b></li><li><span>1940</span><i style="width:87%"></i><b>10.020</b></li><li><span>1950</span><i style="width:96%"></i><b>10.987</b></li><li><span>1960</span><i style="width:100%"></i><b>11.464</b></li><li><span>1970</span><i style="width:71%"></i><b>8.147</b></li><li><span>1981</span><i style="width:74%"></i><b>8.488</b></li><li><span>1991</span><i style="width:70%"></i><b>8.025</b></li><li><span>2001</span><i style="width:61%"></i><b>7.022</b></li><li><span>2011</span><i style="width:56%"></i><b>6.461</b></li><li><span>2021</span><i style="width:45%"></i><b>5.115</b></li><li><span>2026</span><i style="width:44%"></i><b>5.014</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/pontevedra/">Todos los municipios de la provincia: Pontevedra</a></p></div>
-<div data-lang="en"><h1>A Cañiza, house by house</h1><ul class="facts"><li>It had 11,464 people in 1960. In 2026 there were 5,014.</li><li>2,438 Spaniards registered here live abroad. 5,014 people live in the municipality (2026).</li><li>In the whole municipality there are 4,229 buildings and 4,189 homes, according to the land registry.</li><li>43 in every 100 buildings still standing are from before 1950.</li><li>215 of the buildings still standing are from 2012, more than from any other year after 1900.</li><li>The tallest residential building has 9 floors and is from 1975, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:77%"></i><b>8,837</b></li><li><span>1910</span><i style="width:77%"></i><b>8,884</b></li><li><span>1920</span><i style="width:79%"></i><b>9,010</b></li><li><span>1930</span><i style="width:82%"></i><b>9,382</b></li><li><span>1940</span><i style="width:87%"></i><b>10,020</b></li><li><span>1950</span><i style="width:96%"></i><b>10,987</b></li><li><span>1960</span><i style="width:100%"></i><b>11,464</b></li><li><span>1970</span><i style="width:71%"></i><b>8,147</b></li><li><span>1981</span><i style="width:74%"></i><b>8,488</b></li><li><span>1991</span><i style="width:70%"></i><b>8,025</b></li><li><span>2001</span><i style="width:61%"></i><b>7,022</b></li><li><span>2011</span><i style="width:56%"></i><b>6,461</b></li><li><span>2021</span><i style="width:45%"></i><b>5,115</b></li><li><span>2026</span><i style="width:44%"></i><b>5,014</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/pontevedra/">Every town in the province: Pontevedra</a></p></div>
+<div data-lang="es"><h1>A Cañiza, casa a casa</h1><ul class="facts"><li>Llegó a tener 11.464 habitantes en 1960. En 2026 eran 5.014.</li><li>En todo el municipio hay 4.229 edificios y 4.189 viviendas, según el Catastro.</li><li>43 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>El Catastro da la misma fecha, 1880, a 1.165 de los 4.218 edificios con año de este municipio. Muchos pueden ser más antiguos.</li><li>El edificio de viviendas más alto tiene 9 plantas y es de 1975, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:77%"></i><b>8.837</b></li><li><span>1910</span><i style="width:77%"></i><b>8.884</b></li><li><span>1920</span><i style="width:79%"></i><b>9.010</b></li><li><span>1930</span><i style="width:82%"></i><b>9.382</b></li><li><span>1940</span><i style="width:87%"></i><b>10.020</b></li><li><span>1950</span><i style="width:96%"></i><b>10.987</b></li><li><span>1960</span><i style="width:100%"></i><b>11.464</b></li><li><span>1970</span><i style="width:71%"></i><b>8.147</b></li><li><span>1981</span><i style="width:74%"></i><b>8.488</b></li><li><span>1991</span><i style="width:70%"></i><b>8.025</b></li><li><span>2001</span><i style="width:61%"></i><b>7.022</b></li><li><span>2011</span><i style="width:56%"></i><b>6.461</b></li><li><span>2021</span><i style="width:45%"></i><b>5.115</b></li><li><span>2026</span><i style="width:44%"></i><b>5.014</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/pontevedra/">Todos los municipios de la provincia: Pontevedra</a></p></div>
+<div data-lang="en"><h1>A Cañiza, house by house</h1><ul class="facts"><li>It had 11,464 people in 1960. In 2026 there were 5,014.</li><li>In the whole municipality there are 4,229 buildings and 4,189 homes, according to the land registry.</li><li>43 in every 100 buildings still standing are from before 1950.</li><li>The land registry gives the same date, 1880, to 1,165 of the 4,218 dated buildings in this municipality. Many may be older.</li><li>The tallest residential building has 9 floors and is from 1975, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:77%"></i><b>8,837</b></li><li><span>1910</span><i style="width:77%"></i><b>8,884</b></li><li><span>1920</span><i style="width:79%"></i><b>9,010</b></li><li><span>1930</span><i style="width:82%"></i><b>9,382</b></li><li><span>1940</span><i style="width:87%"></i><b>10,020</b></li><li><span>1950</span><i style="width:96%"></i><b>10,987</b></li><li><span>1960</span><i style="width:100%"></i><b>11,464</b></li><li><span>1970</span><i style="width:71%"></i><b>8,147</b></li><li><span>1981</span><i style="width:74%"></i><b>8,488</b></li><li><span>1991</span><i style="width:70%"></i><b>8,025</b></li><li><span>2001</span><i style="width:61%"></i><b>7,022</b></li><li><span>2011</span><i style="width:56%"></i><b>6,461</b></li><li><span>2021</span><i style="width:45%"></i><b>5,115</b></li><li><span>2026</span><i style="width:44%"></i><b>5,014</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/pontevedra/">Every town in the province: Pontevedra</a></p></div>
 <script type="application/json">{"pop": [[1900, 8837], [1910, 8884], [1920, 9010], [1930, 9382], [1940, 10020], [1950, 10987], [1960, 11464], [1970, 8147], [1981, 8488], [1991, 8025], [2001, 7022], [2011, 6461], [2021, 5115], [2026, 5014]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

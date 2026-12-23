@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="22150">
+<meta name="pueblo" content="22150" data-row="[&quot;22150&quot;,&quot;Loporzano&quot;,952,582,-0.3237,42.1614]">
 <title>Loporzano (Huesca): cómo creció, casa a casa</title>
 <meta name="description" content="Mira aparecer los edificios de Loporzano en el año en que se construyó cada uno. Llegó a tener 3.406 habitantes en 1860, contando los pueblos que hoy son del mismo municipio. En 2026 eran 582. 8 lugares que fueron municipios aparte en el siglo XX forman hoy parte de Loporzano. Los más grandes eran B">
 <meta name="theme-color" content="#f3e6c8">
@@ -14,9 +14,11 @@
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Loporzano</b><span>Huesca</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:100.0%"></i></div><b>70</b></li><li><span>1901–1925</span><div><i style="width:0.0%"></i></div><b>0</b></li><li><span>1926–1950</span><div><i style="width:12.9%"></i></div><b>9</b></li><li><span>1951–1975</span><div><i style="width:10.0%"></i></div><b>7</b></li><li><span>1976–2000</span><div><i style="width:15.7%"></i></div><b>11</b></li><li><span>2001–2026</span><div><i style="width:7.1%"></i></div><b>5</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="22150">
-<div data-lang="es"><h1>Loporzano, casa a casa</h1><ul class="facts"><li>Llegó a tener 3.406 habitantes en 1860, contando los pueblos que hoy son del mismo municipio. En 2026 eran 582.</li><li>8 lugares que fueron municipios aparte en el siglo XX forman hoy parte de Loporzano. Los más grandes eran Barluenga, Aguas y Santa Eulalia la Mayor.</li><li>En todo el municipio hay 952 edificios y 461 viviendas, según el Catastro.</li><li>57 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>100 de los edificios que siguen en pie se construyeron entre 1970 y 1979, más que en cualquier otra década desde 1910.</li><li>El Catastro cuenta 53 piscinas, una por cada 11 habitantes.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:71%"></i><b>548</b></li><li><span>1910</span><i style="width:73%"></i><b>563</b></li><li><span>1920</span><i style="width:55%"></i><b>428</b></li><li><span>1930</span><i style="width:52%"></i><b>405</b></li><li><span>1940</span><i style="width:47%"></i><b>366</b></li><li><span>1950</span><i style="width:39%"></i><b>305</b></li><li><span>1960</span><i style="width:26%"></i><b>200</b></li><li><span>1970</span><i style="width:100%"></i><b>776</b></li><li><span>1981</span><i style="width:63%"></i><b>488</b></li><li><span>1991</span><i style="width:70%"></i><b>545</b></li><li><span>2001</span><i style="width:66%"></i><b>513</b></li><li><span>2011</span><i style="width:73%"></i><b>563</b></li><li><span>2021</span><i style="width:74%"></i><b>574</b></li><li><span>2026</span><i style="width:75%"></i><b>582</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/huesca/">Todos los municipios de la provincia: Huesca</a></p></div>
-<div data-lang="en"><h1>Loporzano, house by house</h1><ul class="facts"><li>It had 3,406 people in 1860, counting the villages that belong to it today. In 2026 there were 582.</li><li>8 places that were separate municipalities in the 20th century are now part of Loporzano. The largest were Barluenga, Aguas and Santa Eulalia la Mayor.</li><li>In the whole municipality there are 952 buildings and 461 homes, according to the land registry.</li><li>57 in every 100 buildings still standing are from before 1950.</li><li>100 of the buildings still standing went up between 1970 and 1979, more than in any other decade since 1910.</li><li>The land registry counts 53 swimming pools, one for every 11 people.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:71%"></i><b>548</b></li><li><span>1910</span><i style="width:73%"></i><b>563</b></li><li><span>1920</span><i style="width:55%"></i><b>428</b></li><li><span>1930</span><i style="width:52%"></i><b>405</b></li><li><span>1940</span><i style="width:47%"></i><b>366</b></li><li><span>1950</span><i style="width:39%"></i><b>305</b></li><li><span>1960</span><i style="width:26%"></i><b>200</b></li><li><span>1970</span><i style="width:100%"></i><b>776</b></li><li><span>1981</span><i style="width:63%"></i><b>488</b></li><li><span>1991</span><i style="width:70%"></i><b>545</b></li><li><span>2001</span><i style="width:66%"></i><b>513</b></li><li><span>2011</span><i style="width:73%"></i><b>563</b></li><li><span>2021</span><i style="width:74%"></i><b>574</b></li><li><span>2026</span><i style="width:75%"></i><b>582</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/huesca/">Every town in the province: Huesca</a></p></div>
-<script type="application/json">{"pop": [[1900, 548], [1910, 563], [1920, 428], [1930, 405], [1940, 366], [1950, 305], [1960, 200], [1970, 776], [1981, 488], [1991, 545], [2001, 513], [2011, 563], [2021, 574], [2026, 582]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<div data-lang="es"><h1>Loporzano, casa a casa</h1><ul class="facts"><li>Llegó a tener 3.406 habitantes en 1860, contando los pueblos que hoy son del mismo municipio. En 2026 eran 582.</li><li>8 lugares que fueron municipios aparte en el siglo XX forman hoy parte de Loporzano. Los más grandes eran Barluenga, Aguas y Santa Eulalia la Mayor.</li><li>En todo el municipio hay 952 edificios y 461 viviendas, según el Catastro.</li><li>57 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>El Catastro da la misma fecha, 1894, a 472 de los 948 edificios con año de este municipio. Muchos pueden ser más antiguos.</li><li>El Catastro cuenta 53 piscinas, una por cada 11 habitantes.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:99%"></i><b>3.139</b></li><li><span>1910</span><i style="width:100%"></i><b>3.181</b></li><li><span>1920</span><i style="width:89%"></i><b>2.833</b></li><li><span>1930</span><i style="width:80%"></i><b>2.533</b></li><li><span>1940</span><i style="width:70%"></i><b>2.211</b></li><li><span>1950</span><i style="width:57%"></i><b>1.818</b></li><li><span>1960</span><i style="width:42%"></i><b>1.347</b></li><li><span>1970</span><i style="width:24%"></i><b>776</b></li><li><span>1981</span><i style="width:15%"></i><b>488</b></li><li><span>1991</span><i style="width:17%"></i><b>545</b></li><li><span>2001</span><i style="width:16%"></i><b>513</b></li><li><span>2011</span><i style="width:18%"></i><b>563</b></li><li><span>2021</span><i style="width:18%"></i><b>574</b></li><li><span>2026</span><i style="width:18%"></i><b>582</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de hoy.</p><p><a href="provincia/huesca/">Todos los municipios de la provincia: Huesca</a></p></div>
+<div data-lang="en"><h1>Loporzano, house by house</h1><ul class="facts"><li>It had 3,406 people in 1860, counting the villages that belong to it today. In 2026 there were 582.</li><li>8 places that were separate municipalities in the 20th century are now part of Loporzano. The largest were Barluenga, Aguas and Santa Eulalia la Mayor.</li><li>In the whole municipality there are 952 buildings and 461 homes, according to the land registry.</li><li>57 in every 100 buildings still standing are from before 1950.</li><li>The land registry gives the same date, 1894, to 472 of the 948 dated buildings in this municipality. Many may be older.</li><li>The land registry counts 53 swimming pools, one for every 11 people.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:99%"></i><b>3,139</b></li><li><span>1910</span><i style="width:100%"></i><b>3,181</b></li><li><span>1920</span><i style="width:89%"></i><b>2,833</b></li><li><span>1930</span><i style="width:80%"></i><b>2,533</b></li><li><span>1940</span><i style="width:70%"></i><b>2,211</b></li><li><span>1950</span><i style="width:57%"></i><b>1,818</b></li><li><span>1960</span><i style="width:42%"></i><b>1,347</b></li><li><span>1970</span><i style="width:24%"></i><b>776</b></li><li><span>1981</span><i style="width:15%"></i><b>488</b></li><li><span>1991</span><i style="width:17%"></i><b>545</b></li><li><span>2001</span><i style="width:16%"></i><b>513</b></li><li><span>2011</span><i style="width:18%"></i><b>563</b></li><li><span>2021</span><i style="width:18%"></i><b>574</b></li><li><span>2026</span><i style="width:18%"></i><b>582</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/huesca/">Every town in the province: Huesca</a></p></div>
+<script type="application/json">{"pop": [[1900, 3139], [1910, 3181], [1920, 2833], [1930, 2533], [1940, 2211], [1950, 1818], [1960, 1347], [1970, 776], [1981, 488], [1991, 545], [2001, 513], [2011, 563], [2021, 574], [2026, 582]]}</script></article>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

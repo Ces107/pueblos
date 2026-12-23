@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="50123">
+<meta name="pueblo" content="50123" data-row="[&quot;50123&quot;,&quot;Grisén&quot;,368,640,-1.1637,41.7443]">
 <title>Grisén (Zaragoza): cómo creció, casa a casa</title>
 <meta name="description" content="Mira aparecer los edificios de Grisén en el año en que se construyó cada uno. En 1900 tenía 360 habitantes. En 2026 eran 640. En todo el municipio hay 368 edificios y 365 viviendas, según el Catastro.">
 <meta name="theme-color" content="#f3e6c8">
@@ -14,9 +14,11 @@
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Grisén</b><span>Zaragoza</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:1.3%"></i></div><b>1</b></li><li><span>1901–1925</span><div><i style="width:3.8%"></i></div><b>3</b></li><li><span>1926–1950</span><div><i style="width:44.9%"></i></div><b>35</b></li><li><span>1951–1975</span><div><i style="width:100.0%"></i></div><b>78</b></li><li><span>1976–2000</span><div><i style="width:100.0%"></i></div><b>78</b></li><li><span>2001–2026</span><div><i style="width:24.4%"></i></div><b>19</b></li><li><span>Sin año</span><div><i style="width:57.7%"></i></div><b>45</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="50123">
-<div data-lang="es"><h1>Grisén, casa a casa</h1><ul class="facts"><li>En 1900 tenía 360 habitantes. En 2026 eran 640.</li><li>En todo el municipio hay 368 edificios y 365 viviendas, según el Catastro.</li><li>32 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>El Catastro da a 62 de sus 368 edificios la misma fecha, 1947. Es probable que sea aproximada.</li><li>El edificio de viviendas más alto tiene 4 plantas y es de 1968, según el Catastro.</li><li>El diccionario geográfico de Madoz decía hacia 1850: «Tiene sobre 40 casas, 2 calles y una plaza».</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:50%"></i><b>360</b></li><li><span>1910</span><i style="width:61%"></i><b>440</b></li><li><span>1920</span><i style="width:75%"></i><b>545</b></li><li><span>1930</span><i style="width:90%"></i><b>651</b></li><li><span>1940</span><i style="width:98%"></i><b>705</b></li><li><span>1950</span><i style="width:100%"></i><b>723</b></li><li><span>1960</span><i style="width:98%"></i><b>708</b></li><li><span>1970</span><i style="width:87%"></i><b>627</b></li><li><span>1981</span><i style="width:69%"></i><b>501</b></li><li><span>1991</span><i style="width:67%"></i><b>485</b></li><li><span>2001</span><i style="width:67%"></i><b>485</b></li><li><span>2011</span><i style="width:78%"></i><b>563</b></li><li><span>2021</span><i style="width:84%"></i><b>605</b></li><li><span>2026</span><i style="width:89%"></i><b>640</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/zaragoza/">Todos los municipios de la provincia: Zaragoza</a></p></div>
-<div data-lang="en"><h1>Grisén, house by house</h1><ul class="facts"><li>In 1900 it had 360 people. In 2026 there were 640.</li><li>In the whole municipality there are 368 buildings and 365 homes, according to the land registry.</li><li>32 in every 100 buildings still standing are from before 1950.</li><li>The land registry gives 62 of its 368 buildings the same date, 1947. It is probably approximate.</li><li>The tallest residential building has 4 floors and is from 1968, according to the land registry.</li><li>Around 1850 the geographical dictionary of Pascual Madoz said, in Spanish: «Tiene sobre 40 casas, 2 calles y una plaza».</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:50%"></i><b>360</b></li><li><span>1910</span><i style="width:61%"></i><b>440</b></li><li><span>1920</span><i style="width:75%"></i><b>545</b></li><li><span>1930</span><i style="width:90%"></i><b>651</b></li><li><span>1940</span><i style="width:98%"></i><b>705</b></li><li><span>1950</span><i style="width:100%"></i><b>723</b></li><li><span>1960</span><i style="width:98%"></i><b>708</b></li><li><span>1970</span><i style="width:87%"></i><b>627</b></li><li><span>1981</span><i style="width:69%"></i><b>501</b></li><li><span>1991</span><i style="width:67%"></i><b>485</b></li><li><span>2001</span><i style="width:67%"></i><b>485</b></li><li><span>2011</span><i style="width:78%"></i><b>563</b></li><li><span>2021</span><i style="width:84%"></i><b>605</b></li><li><span>2026</span><i style="width:89%"></i><b>640</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/zaragoza/">Every town in the province: Zaragoza</a></p></div>
+<div data-lang="es"><h1>Grisén, casa a casa</h1><ul class="facts"><li>En 1900 tenía 360 habitantes. En 2026 eran 640.</li><li>En todo el municipio hay 368 edificios y 365 viviendas, según el Catastro.</li><li>El edificio de viviendas más alto tiene 4 plantas y es de 1968, según el Catastro.</li><li>El diccionario geográfico de Madoz decía hacia 1850: «Tiene sobre 40 casas, 2 calles y una plaza».</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:50%"></i><b>360</b></li><li><span>1910</span><i style="width:61%"></i><b>440</b></li><li><span>1920</span><i style="width:75%"></i><b>545</b></li><li><span>1930</span><i style="width:90%"></i><b>651</b></li><li><span>1940</span><i style="width:98%"></i><b>705</b></li><li><span>1950</span><i style="width:100%"></i><b>723</b></li><li><span>1960</span><i style="width:98%"></i><b>708</b></li><li><span>1970</span><i style="width:87%"></i><b>627</b></li><li><span>1981</span><i style="width:69%"></i><b>501</b></li><li><span>1991</span><i style="width:67%"></i><b>485</b></li><li><span>2001</span><i style="width:67%"></i><b>485</b></li><li><span>2011</span><i style="width:78%"></i><b>563</b></li><li><span>2021</span><i style="width:84%"></i><b>605</b></li><li><span>2026</span><i style="width:89%"></i><b>640</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/zaragoza/">Todos los municipios de la provincia: Zaragoza</a></p></div>
+<div data-lang="en"><h1>Grisén, house by house</h1><ul class="facts"><li>In 1900 it had 360 people. In 2026 there were 640.</li><li>In the whole municipality there are 368 buildings and 365 homes, according to the land registry.</li><li>The tallest residential building has 4 floors and is from 1968, according to the land registry.</li><li>Around 1850 the geographical dictionary of Pascual Madoz said, in Spanish: «Tiene sobre 40 casas, 2 calles y una plaza».</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:50%"></i><b>360</b></li><li><span>1910</span><i style="width:61%"></i><b>440</b></li><li><span>1920</span><i style="width:75%"></i><b>545</b></li><li><span>1930</span><i style="width:90%"></i><b>651</b></li><li><span>1940</span><i style="width:98%"></i><b>705</b></li><li><span>1950</span><i style="width:100%"></i><b>723</b></li><li><span>1960</span><i style="width:98%"></i><b>708</b></li><li><span>1970</span><i style="width:87%"></i><b>627</b></li><li><span>1981</span><i style="width:69%"></i><b>501</b></li><li><span>1991</span><i style="width:67%"></i><b>485</b></li><li><span>2001</span><i style="width:67%"></i><b>485</b></li><li><span>2011</span><i style="width:78%"></i><b>563</b></li><li><span>2021</span><i style="width:84%"></i><b>605</b></li><li><span>2026</span><i style="width:89%"></i><b>640</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/zaragoza/">Every town in the province: Zaragoza</a></p></div>
 <script type="application/json">{"pop": [[1900, 360], [1910, 440], [1920, 545], [1930, 651], [1940, 705], [1950, 723], [1960, 708], [1970, 627], [1981, 501], [1991, 485], [2001, 485], [2011, 563], [2021, 605], [2026, 640]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

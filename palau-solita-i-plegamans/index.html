@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="08156">
+<meta name="pueblo" content="08156" data-row="[&quot;08156&quot;,&quot;Palau-solità i Plegamans&quot;,4440,15759,2.1789,41.5864,&quot;&quot;,0,&quot;Montjuïc|La Serra&quot;]">
 <title>Palau-solità i Plegamans (Barcelona): cómo creció, casa a casa</title>
 <meta name="description" content="Mira aparecer los edificios de Palau-solità i Plegamans en el año en que se construyó cada uno. En 1900 tenía 929 habitantes. En 2026 eran 15.759. En todo el municipio hay 4.440 edificios y 5.924 viviendas, según el Catastro.">
 <meta name="theme-color" content="#f3e6c8">
@@ -14,9 +14,11 @@
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Palau-solità i Plegamans</b><span>Barcelona</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:6.4%"></i></div><b>89</b></li><li><span>1901–1925</span><div><i style="width:3.4%"></i></div><b>48</b></li><li><span>1926–1950</span><div><i style="width:7.8%"></i></div><b>108</b></li><li><span>1951–1975</span><div><i style="width:36.5%"></i></div><b>508</b></li><li><span>1976–2000</span><div><i style="width:100.0%"></i></div><b>1.392</b></li><li><span>2001–2026</span><div><i style="width:29.3%"></i></div><b>408</b></li><li><span>Sin año</span><div><i style="width:0.8%"></i></div><b>11</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="08156">
 <div data-lang="es"><h1>Palau-solità i Plegamans, casa a casa</h1><ul class="facts"><li>En 1900 tenía 929 habitantes. En 2026 eran 15.759.</li><li>En todo el municipio hay 4.440 edificios y 5.924 viviendas, según el Catastro.</li><li>6 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>1.050 de los edificios que siguen en pie se construyeron entre 1970 y 1979, más que en cualquier otra década desde 1910.</li><li>Los edificios de viviendas más altos tienen 7 plantas, según el Catastro.</li><li>El Catastro cuenta 1.224 piscinas, una por cada 13 habitantes.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:6%"></i><b>929</b></li><li><span>1910</span><i style="width:6%"></i><b>969</b></li><li><span>1920</span><i style="width:7%"></i><b>1.107</b></li><li><span>1930</span><i style="width:8%"></i><b>1.294</b></li><li><span>1940</span><i style="width:9%"></i><b>1.474</b></li><li><span>1950</span><i style="width:10%"></i><b>1.503</b></li><li><span>1960</span><i style="width:10%"></i><b>1.601</b></li><li><span>1970</span><i style="width:18%"></i><b>2.888</b></li><li><span>1981</span><i style="width:27%"></i><b>4.209</b></li><li><span>1991</span><i style="width:47%"></i><b>7.479</b></li><li><span>2001</span><i style="width:72%"></i><b>11.419</b></li><li><span>2011</span><i style="width:91%"></i><b>14.352</b></li><li><span>2021</span><i style="width:95%"></i><b>14.917</b></li><li><span>2026</span><i style="width:100%"></i><b>15.759</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/barcelona/">Todos los municipios de la provincia: Barcelona</a></p></div>
 <div data-lang="en"><h1>Palau-solità i Plegamans, house by house</h1><ul class="facts"><li>In 1900 it had 929 people. In 2026 there were 15,759.</li><li>In the whole municipality there are 4,440 buildings and 5,924 homes, according to the land registry.</li><li>6 in every 100 buildings still standing are from before 1950.</li><li>1,050 of the buildings still standing went up between 1970 and 1979, more than in any other decade since 1910.</li><li>The tallest residential buildings have 7 floors, according to the land registry.</li><li>The land registry counts 1,224 swimming pools, one for every 13 people.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:6%"></i><b>929</b></li><li><span>1910</span><i style="width:6%"></i><b>969</b></li><li><span>1920</span><i style="width:7%"></i><b>1,107</b></li><li><span>1930</span><i style="width:8%"></i><b>1,294</b></li><li><span>1940</span><i style="width:9%"></i><b>1,474</b></li><li><span>1950</span><i style="width:10%"></i><b>1,503</b></li><li><span>1960</span><i style="width:10%"></i><b>1,601</b></li><li><span>1970</span><i style="width:18%"></i><b>2,888</b></li><li><span>1981</span><i style="width:27%"></i><b>4,209</b></li><li><span>1991</span><i style="width:47%"></i><b>7,479</b></li><li><span>2001</span><i style="width:72%"></i><b>11,419</b></li><li><span>2011</span><i style="width:91%"></i><b>14,352</b></li><li><span>2021</span><i style="width:95%"></i><b>14,917</b></li><li><span>2026</span><i style="width:100%"></i><b>15,759</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/barcelona/">Every town in the province: Barcelona</a></p></div>
 <script type="application/json">{"pop": [[1900, 929], [1910, 969], [1920, 1107], [1930, 1294], [1940, 1474], [1950, 1503], [1960, 1601], [1970, 2888], [1981, 4209], [1991, 7479], [2001, 11419], [2011, 14352], [2021, 14917], [2026, 15759]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

@@ -2,21 +2,23 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="24089">
+<meta name="pueblo" content="24089" data-row="[&quot;24089&quot;,&quot;León&quot;,10372,124662,-5.5692,42.5985]">
 <title>León: cómo creció, casa a casa</title>
-<meta name="description" content="Mira aparecer los edificios de León en el año en que se construyó cada uno. Es el municipio de la provincia de León con más habitantes: 124.662 en 2026. En 1900 tenía 18.191 habitantes, contando los pueblos que hoy son del mismo municipio. En 2026 eran 124.662.">
+<meta name="description" content="Mira aparecer los edificios de León en el año en que se construyó cada uno. Es el municipio de la provincia de León con más habitantes: 124.662 en 2026. En 1960, Armunia era todavía un municipio aparte, con 5.448 habitantes. Hoy forma parte de León.">
 <meta name="theme-color" content="#f3e6c8">
 <link rel="canonical" href="https://cesio.es/pueblos/leon/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://cesio.es/pueblos/leon/"><meta property="og:locale" content="es_ES">
-<meta property="og:title" content="León: cómo creció, casa a casa"><meta property="og:description" content="Es el municipio de la provincia de León con más habitantes: 124.662 en 2026. En 1900 tenía 18.191 habitantes, contando los pueblos que hoy son del mismo municipio. En 2026 eran 124.662.">
+<meta property="og:title" content="León: cómo creció, casa a casa"><meta property="og:description" content="Es el municipio de la provincia de León con más habitantes: 124.662 en 2026. En 1960, Armunia era todavía un municipio aparte, con 5.448 habitantes. Hoy forma parte de León.">
 <meta property="og:image" content="https://cesio.es/pueblos/leon/vista.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="473"><meta property="og:image:alt" content="Plano de León con cada edificio pintado según su año">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>León</b><span>Provincia de León</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:15.1%"></i></div><b>353</b></li><li><span>1901–1925</span><div><i style="width:5.2%"></i></div><b>121</b></li><li><span>1926–1950</span><div><i style="width:30.3%"></i></div><b>707</b></li><li><span>1951–1975</span><div><i style="width:100.0%"></i></div><b>2.331</b></li><li><span>1976–2000</span><div><i style="width:38.7%"></i></div><b>902</b></li><li><span>2001–2026</span><div><i style="width:19.0%"></i></div><b>444</b></li><li><span>Sin año</span><div><i style="width:0.7%"></i></div><b>16</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="24089">
-<div data-lang="es"><h1>León, casa a casa</h1><ul class="facts"><li>Es el municipio de la provincia de León con más habitantes: 124.662 en 2026.</li><li>En 1900 tenía 18.191 habitantes, contando los pueblos que hoy son del mismo municipio. En 2026 eran 124.662.</li><li>En 1960, Armunia era todavía un municipio aparte, con 5.448 habitantes. Hoy forma parte de León.</li><li>En todo el municipio hay 10.372 edificios y 76.360 viviendas, según el Catastro.</li><li>2.468 de los edificios que siguen en pie se construyeron entre 1960 y 1969, más que en cualquier otra década desde 1910.</li><li>Los edificios de viviendas más altos tienen 16 plantas, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:12%"></i><b>17.022</b></li><li><span>1910</span><i style="width:13%"></i><b>19.152</b></li><li><span>1920</span><i style="width:15%"></i><b>22.260</b></li><li><span>1930</span><i style="width:20%"></i><b>28.727</b></li><li><span>1940</span><i style="width:29%"></i><b>42.219</b></li><li><span>1950</span><i style="width:41%"></i><b>59.403</b></li><li><span>1960</span><i style="width:50%"></i><b>72.135</b></li><li><span>1970</span><i style="width:73%"></i><b>105.243</b></li><li><span>1981</span><i style="width:88%"></i><b>127.095</b></li><li><span>1991</span><i style="width:100%"></i><b>144.021</b></li><li><span>2001</span><i style="width:95%"></i><b>137.384</b></li><li><span>2011</span><i style="width:92%"></i><b>132.744</b></li><li><span>2021</span><i style="width:85%"></i><b>122.051</b></li><li><span>2026</span><i style="width:87%"></i><b>124.662</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/leon/">Todos los municipios de la provincia: León</a></p></div>
-<div data-lang="en"><h1>León, house by house</h1><ul class="facts"><li>It is the first municipality of the province of León by number of people: 124,662 in 2026.</li><li>In 1900 it had 18,191 people, counting the villages that belong to it today. In 2026 there were 124,662.</li><li>In 1960, Armunia was still a separate municipality, with 5,448 people. Today it is part of León.</li><li>In the whole municipality there are 10,372 buildings and 76,360 homes, according to the land registry.</li><li>2,468 of the buildings still standing went up between 1960 and 1969, more than in any other decade since 1910.</li><li>The tallest residential buildings have 16 floors, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:12%"></i><b>17,022</b></li><li><span>1910</span><i style="width:13%"></i><b>19,152</b></li><li><span>1920</span><i style="width:15%"></i><b>22,260</b></li><li><span>1930</span><i style="width:20%"></i><b>28,727</b></li><li><span>1940</span><i style="width:29%"></i><b>42,219</b></li><li><span>1950</span><i style="width:41%"></i><b>59,403</b></li><li><span>1960</span><i style="width:50%"></i><b>72,135</b></li><li><span>1970</span><i style="width:73%"></i><b>105,243</b></li><li><span>1981</span><i style="width:88%"></i><b>127,095</b></li><li><span>1991</span><i style="width:100%"></i><b>144,021</b></li><li><span>2001</span><i style="width:95%"></i><b>137,384</b></li><li><span>2011</span><i style="width:92%"></i><b>132,744</b></li><li><span>2021</span><i style="width:85%"></i><b>122,051</b></li><li><span>2026</span><i style="width:87%"></i><b>124,662</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/leon/">Every town in the province: León</a></p></div>
-<script type="application/json">{"pop": [[1900, 17022], [1910, 19152], [1920, 22260], [1930, 28727], [1940, 42219], [1950, 59403], [1960, 72135], [1970, 105243], [1981, 127095], [1991, 144021], [2001, 137384], [2011, 132744], [2021, 122051], [2026, 124662]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<div data-lang="es"><h1>León, casa a casa</h1><ul class="facts"><li>Es el municipio de la provincia de León con más habitantes: 124.662 en 2026.</li><li>En 1960, Armunia era todavía un municipio aparte, con 5.448 habitantes. Hoy forma parte de León.</li><li>En todo el municipio hay 10.372 edificios y 76.360 viviendas, según el Catastro.</li><li>2.468 de los edificios que siguen en pie se construyeron entre 1960 y 1969, más que en cualquier otra década desde 1910.</li><li>Los edificios de viviendas más altos tienen 16 plantas, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:13%"></i><b>18.191</b></li><li><span>1910</span><i style="width:14%"></i><b>20.555</b></li><li><span>1920</span><i style="width:16%"></i><b>23.675</b></li><li><span>1930</span><i style="width:22%"></i><b>30.989</b></li><li><span>1940</span><i style="width:32%"></i><b>45.531</b></li><li><span>1950</span><i style="width:44%"></i><b>63.706</b></li><li><span>1960</span><i style="width:54%"></i><b>77.583</b></li><li><span>1970</span><i style="width:73%"></i><b>105.243</b></li><li><span>1981</span><i style="width:88%"></i><b>127.095</b></li><li><span>1991</span><i style="width:100%"></i><b>144.021</b></li><li><span>2001</span><i style="width:95%"></i><b>137.384</b></li><li><span>2011</span><i style="width:92%"></i><b>132.744</b></li><li><span>2021</span><i style="width:85%"></i><b>122.051</b></li><li><span>2026</span><i style="width:87%"></i><b>124.662</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de hoy.</p><p><a href="provincia/leon/">Todos los municipios de la provincia: León</a></p></div>
+<div data-lang="en"><h1>León, house by house</h1><ul class="facts"><li>It is the first municipality of the province of León by number of people: 124,662 in 2026.</li><li>In 1960, Armunia was still a separate municipality, with 5,448 people. Today it is part of León.</li><li>In the whole municipality there are 10,372 buildings and 76,360 homes, according to the land registry.</li><li>2,468 of the buildings still standing went up between 1960 and 1969, more than in any other decade since 1910.</li><li>The tallest residential buildings have 16 floors, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:13%"></i><b>18,191</b></li><li><span>1910</span><i style="width:14%"></i><b>20,555</b></li><li><span>1920</span><i style="width:16%"></i><b>23,675</b></li><li><span>1930</span><i style="width:22%"></i><b>30,989</b></li><li><span>1940</span><i style="width:32%"></i><b>45,531</b></li><li><span>1950</span><i style="width:44%"></i><b>63,706</b></li><li><span>1960</span><i style="width:54%"></i><b>77,583</b></li><li><span>1970</span><i style="width:73%"></i><b>105,243</b></li><li><span>1981</span><i style="width:88%"></i><b>127,095</b></li><li><span>1991</span><i style="width:100%"></i><b>144,021</b></li><li><span>2001</span><i style="width:95%"></i><b>137,384</b></li><li><span>2011</span><i style="width:92%"></i><b>132,744</b></li><li><span>2021</span><i style="width:85%"></i><b>122,051</b></li><li><span>2026</span><i style="width:87%"></i><b>124,662</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/leon/">Every town in the province: León</a></p></div>
+<script type="application/json">{"pop": [[1900, 18191], [1910, 20555], [1920, 23675], [1930, 30989], [1940, 45531], [1950, 63706], [1960, 77583], [1970, 105243], [1981, 127095], [1991, 144021], [2001, 137384], [2011, 132744], [2021, 122051], [2026, 124662]]}</script></article>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

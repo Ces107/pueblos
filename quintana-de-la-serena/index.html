@@ -2,21 +2,23 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="06109">
+<meta name="pueblo" content="06109" data-row="[&quot;06109&quot;,&quot;Quintana de la Serena&quot;,3230,4425,-5.6696,38.7413]">
 <title>Quintana de la Serena (Badajoz): cómo creció, casa a casa</title>
-<meta name="description" content="Mira aparecer los edificios de Quintana de la Serena en el año en que se construyó cada uno. Llegó a tener 9.098 habitantes en 1950. En 2026 eran 4.425. 339 españoles inscritos aquí viven en el extranjero. En el municipio viven 4.425 personas (2026).">
+<meta name="description" content="Mira aparecer los edificios de Quintana de la Serena en el año en que se construyó cada uno. Llegó a tener 9.098 habitantes en 1950. En 2026 eran 4.425. En todo el municipio hay 3.230 edificios y 3.214 viviendas, según el Catastro.">
 <meta name="theme-color" content="#f3e6c8">
 <meta name="robots" content="noindex, follow"><link rel="canonical" href="https://cesio.es/pueblos/quintana-de-la-serena/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://cesio.es/pueblos/quintana-de-la-serena/"><meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Quintana de la Serena (Badajoz): cómo creció, casa a casa"><meta property="og:description" content="Llegó a tener 9.098 habitantes en 1950. En 2026 eran 4.425. 339 españoles inscritos aquí viven en el extranjero. En el municipio viven 4.425 personas (2026).">
+<meta property="og:title" content="Quintana de la Serena (Badajoz): cómo creció, casa a casa"><meta property="og:description" content="Llegó a tener 9.098 habitantes en 1950. En 2026 eran 4.425. En todo el municipio hay 3.230 edificios y 3.214 viviendas, según el Catastro.">
 <meta property="og:image" content="https://cesio.es/pueblos/quintana-de-la-serena/vista.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="473"><meta property="og:image:alt" content="Plano de Quintana de la Serena con cada edificio pintado según su año">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Quintana de la Serena</b><span>Badajoz</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:0.5%"></i></div><b>4</b></li><li><span>1901–1925</span><div><i style="width:1.2%"></i></div><b>10</b></li><li><span>1926–1950</span><div><i style="width:15.2%"></i></div><b>130</b></li><li><span>1951–1975</span><div><i style="width:40.8%"></i></div><b>349</b></li><li><span>1976–2000</span><div><i style="width:88.5%"></i></div><b>757</b></li><li><span>2001–2026</span><div><i style="width:53.6%"></i></div><b>458</b></li><li><span>Sin año</span><div><i style="width:100.0%"></i></div><b>855</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="06109">
-<div data-lang="es"><h1>Quintana de la Serena, casa a casa</h1><ul class="facts"><li>Llegó a tener 9.098 habitantes en 1950. En 2026 eran 4.425.</li><li>339 españoles inscritos aquí viven en el extranjero. En el municipio viven 4.425 personas (2026).</li><li>En todo el municipio hay 3.230 edificios y 3.214 viviendas, según el Catastro.</li><li>32 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>El Catastro da a 847 de sus 3.221 edificios la misma fecha, 1939. Es probable que sea aproximada.</li><li>Los edificios de viviendas más altos tienen 5 plantas, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:53%"></i><b>4.818</b></li><li><span>1910</span><i style="width:68%"></i><b>6.198</b></li><li><span>1920</span><i style="width:75%"></i><b>6.818</b></li><li><span>1930</span><i style="width:88%"></i><b>8.047</b></li><li><span>1940</span><i style="width:84%"></i><b>7.677</b></li><li><span>1950</span><i style="width:100%"></i><b>9.098</b></li><li><span>1960</span><i style="width:91%"></i><b>8.269</b></li><li><span>1970</span><i style="width:62%"></i><b>5.598</b></li><li><span>1981</span><i style="width:54%"></i><b>4.888</b></li><li><span>1991</span><i style="width:56%"></i><b>5.087</b></li><li><span>2001</span><i style="width:57%"></i><b>5.171</b></li><li><span>2011</span><i style="width:55%"></i><b>5.011</b></li><li><span>2021</span><i style="width:50%"></i><b>4.576</b></li><li><span>2026</span><i style="width:49%"></i><b>4.425</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/badajoz/">Todos los municipios de la provincia: Badajoz</a></p></div>
-<div data-lang="en"><h1>Quintana de la Serena, house by house</h1><ul class="facts"><li>It had 9,098 people in 1950. In 2026 there were 4,425.</li><li>339 Spaniards registered here live abroad. 4,425 people live in the municipality (2026).</li><li>In the whole municipality there are 3,230 buildings and 3,214 homes, according to the land registry.</li><li>32 in every 100 buildings still standing are from before 1950.</li><li>The land registry gives 847 of its 3,221 buildings the same date, 1939. It is probably approximate.</li><li>The tallest residential buildings have 5 floors, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:53%"></i><b>4,818</b></li><li><span>1910</span><i style="width:68%"></i><b>6,198</b></li><li><span>1920</span><i style="width:75%"></i><b>6,818</b></li><li><span>1930</span><i style="width:88%"></i><b>8,047</b></li><li><span>1940</span><i style="width:84%"></i><b>7,677</b></li><li><span>1950</span><i style="width:100%"></i><b>9,098</b></li><li><span>1960</span><i style="width:91%"></i><b>8,269</b></li><li><span>1970</span><i style="width:62%"></i><b>5,598</b></li><li><span>1981</span><i style="width:54%"></i><b>4,888</b></li><li><span>1991</span><i style="width:56%"></i><b>5,087</b></li><li><span>2001</span><i style="width:57%"></i><b>5,171</b></li><li><span>2011</span><i style="width:55%"></i><b>5,011</b></li><li><span>2021</span><i style="width:50%"></i><b>4,576</b></li><li><span>2026</span><i style="width:49%"></i><b>4,425</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/badajoz/">Every town in the province: Badajoz</a></p></div>
+<div data-lang="es"><h1>Quintana de la Serena, casa a casa</h1><ul class="facts"><li>Llegó a tener 9.098 habitantes en 1950. En 2026 eran 4.425.</li><li>En todo el municipio hay 3.230 edificios y 3.214 viviendas, según el Catastro.</li><li>El Catastro da la misma fecha, 1939, a 847 de los 3.221 edificios con año de este municipio. Muchos pueden ser más antiguos.</li><li>Los edificios de viviendas más altos tienen 5 plantas, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:53%"></i><b>4.818</b></li><li><span>1910</span><i style="width:68%"></i><b>6.198</b></li><li><span>1920</span><i style="width:75%"></i><b>6.818</b></li><li><span>1930</span><i style="width:88%"></i><b>8.047</b></li><li><span>1940</span><i style="width:84%"></i><b>7.677</b></li><li><span>1950</span><i style="width:100%"></i><b>9.098</b></li><li><span>1960</span><i style="width:91%"></i><b>8.269</b></li><li><span>1970</span><i style="width:62%"></i><b>5.598</b></li><li><span>1981</span><i style="width:54%"></i><b>4.888</b></li><li><span>1991</span><i style="width:56%"></i><b>5.087</b></li><li><span>2001</span><i style="width:57%"></i><b>5.171</b></li><li><span>2011</span><i style="width:55%"></i><b>5.011</b></li><li><span>2021</span><i style="width:50%"></i><b>4.576</b></li><li><span>2026</span><i style="width:49%"></i><b>4.425</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/badajoz/">Todos los municipios de la provincia: Badajoz</a></p></div>
+<div data-lang="en"><h1>Quintana de la Serena, house by house</h1><ul class="facts"><li>It had 9,098 people in 1950. In 2026 there were 4,425.</li><li>In the whole municipality there are 3,230 buildings and 3,214 homes, according to the land registry.</li><li>The land registry gives the same date, 1939, to 847 of the 3,221 dated buildings in this municipality. Many may be older.</li><li>The tallest residential buildings have 5 floors, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:53%"></i><b>4,818</b></li><li><span>1910</span><i style="width:68%"></i><b>6,198</b></li><li><span>1920</span><i style="width:75%"></i><b>6,818</b></li><li><span>1930</span><i style="width:88%"></i><b>8,047</b></li><li><span>1940</span><i style="width:84%"></i><b>7,677</b></li><li><span>1950</span><i style="width:100%"></i><b>9,098</b></li><li><span>1960</span><i style="width:91%"></i><b>8,269</b></li><li><span>1970</span><i style="width:62%"></i><b>5,598</b></li><li><span>1981</span><i style="width:54%"></i><b>4,888</b></li><li><span>1991</span><i style="width:56%"></i><b>5,087</b></li><li><span>2001</span><i style="width:57%"></i><b>5,171</b></li><li><span>2011</span><i style="width:55%"></i><b>5,011</b></li><li><span>2021</span><i style="width:50%"></i><b>4,576</b></li><li><span>2026</span><i style="width:49%"></i><b>4,425</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/badajoz/">Every town in the province: Badajoz</a></p></div>
 <script type="application/json">{"pop": [[1900, 4818], [1910, 6198], [1920, 6818], [1930, 8047], [1940, 7677], [1950, 9098], [1960, 8269], [1970, 5598], [1981, 4888], [1991, 5087], [2001, 5171], [2011, 5011], [2021, 4576], [2026, 4425]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

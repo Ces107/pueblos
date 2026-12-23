@@ -2,21 +2,23 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="09361">
+<meta name="pueblo" content="09361" data-row="[&quot;09361&quot;,&quot;Sargentes de la Lora&quot;,628,127,-3.8722,42.7687]">
 <title>Sargentes de la Lora (Burgos): cómo creció, casa a casa</title>
-<meta name="description" content="Mira aparecer los edificios de Sargentes de la Lora en el año en que se construyó cada uno. Llegó a tener 1.155 habitantes en 1860. En 2026 eran 127. En todo el municipio hay 628 edificios y 237 viviendas, según el Catastro.">
+<meta name="description" content="Mira aparecer los edificios de Sargentes de la Lora en el año en que se construyó cada uno. En 1860 tenía 1.155 habitantes. En 2026 eran 127. En todo el municipio hay 628 edificios y 237 viviendas, según el Catastro.">
 <meta name="theme-color" content="#f3e6c8">
 <meta name="robots" content="noindex, follow"><link rel="canonical" href="https://cesio.es/pueblos/sargentes-de-la-lora/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://cesio.es/pueblos/sargentes-de-la-lora/"><meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Sargentes de la Lora (Burgos): cómo creció, casa a casa"><meta property="og:description" content="Llegó a tener 1.155 habitantes en 1860. En 2026 eran 127. En todo el municipio hay 628 edificios y 237 viviendas, según el Catastro.">
+<meta property="og:title" content="Sargentes de la Lora (Burgos): cómo creció, casa a casa"><meta property="og:description" content="En 1860 tenía 1.155 habitantes. En 2026 eran 127. En todo el municipio hay 628 edificios y 237 viviendas, según el Catastro.">
 <meta property="og:image" content="https://cesio.es/pueblos/sargentes-de-la-lora/vista.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="473"><meta property="og:image:alt" content="Plano de Sargentes de la Lora con cada edificio pintado según su año">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Sargentes de la Lora</b><span>Burgos</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:100.0%"></i></div><b>169</b></li><li><span>1901–1925</span><div><i style="width:0.0%"></i></div><b>0</b></li><li><span>1926–1950</span><div><i style="width:1.2%"></i></div><b>2</b></li><li><span>1951–1975</span><div><i style="width:23.1%"></i></div><b>39</b></li><li><span>1976–2000</span><div><i style="width:7.7%"></i></div><b>13</b></li><li><span>2001–2026</span><div><i style="width:5.9%"></i></div><b>10</b></li><li><span>Sin año</span><div><i style="width:0.6%"></i></div><b>1</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="09361">
-<div data-lang="es"><h1>Sargentes de la Lora, casa a casa</h1><ul class="facts"><li>Llegó a tener 1.155 habitantes en 1860. En 2026 eran 127.</li><li>En todo el municipio hay 628 edificios y 237 viviendas, según el Catastro.</li><li>81 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>Según el Catastro hay 237 viviendas, más que habitantes (127).</li><li>El Catastro da por ruinosos 64 de sus 628 edificios.</li><li>Hacia 1850 tenía 29 casas, según el diccionario geográfico de Madoz.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:88%"></i><b>976</b></li><li><span>1910</span><i style="width:98%"></i><b>1.088</b></li><li><span>1920</span><i style="width:99%"></i><b>1.095</b></li><li><span>1930</span><i style="width:100%"></i><b>1.105</b></li><li><span>1940</span><i style="width:99%"></i><b>1.099</b></li><li><span>1950</span><i style="width:91%"></i><b>1.005</b></li><li><span>1960</span><i style="width:77%"></i><b>847</b></li><li><span>1970</span><i style="width:44%"></i><b>488</b></li><li><span>1981</span><i style="width:23%"></i><b>254</b></li><li><span>1991</span><i style="width:18%"></i><b>198</b></li><li><span>2001</span><i style="width:15%"></i><b>168</b></li><li><span>2011</span><i style="width:13%"></i><b>144</b></li><li><span>2021</span><i style="width:10%"></i><b>115</b></li><li><span>2026</span><i style="width:11%"></i><b>127</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/burgos/">Todos los municipios de la provincia: Burgos</a></p></div>
-<div data-lang="en"><h1>Sargentes de la Lora, house by house</h1><ul class="facts"><li>It had 1,155 people in 1860. In 2026 there were 127.</li><li>In the whole municipality there are 628 buildings and 237 homes, according to the land registry.</li><li>81 in every 100 buildings still standing are from before 1950.</li><li>The land registry counts 237 homes, more than there are people (127).</li><li>The land registry lists 64 of its 628 buildings as ruins.</li><li>Around 1850 it had 29 houses, according to the geographical dictionary of Pascual Madoz.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:88%"></i><b>976</b></li><li><span>1910</span><i style="width:98%"></i><b>1,088</b></li><li><span>1920</span><i style="width:99%"></i><b>1,095</b></li><li><span>1930</span><i style="width:100%"></i><b>1,105</b></li><li><span>1940</span><i style="width:99%"></i><b>1,099</b></li><li><span>1950</span><i style="width:91%"></i><b>1,005</b></li><li><span>1960</span><i style="width:77%"></i><b>847</b></li><li><span>1970</span><i style="width:44%"></i><b>488</b></li><li><span>1981</span><i style="width:23%"></i><b>254</b></li><li><span>1991</span><i style="width:18%"></i><b>198</b></li><li><span>2001</span><i style="width:15%"></i><b>168</b></li><li><span>2011</span><i style="width:13%"></i><b>144</b></li><li><span>2021</span><i style="width:10%"></i><b>115</b></li><li><span>2026</span><i style="width:11%"></i><b>127</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/burgos/">Every town in the province: Burgos</a></p></div>
+<div data-lang="es"><h1>Sargentes de la Lora, casa a casa</h1><ul class="facts"><li>En 1860 tenía 1.155 habitantes. En 2026 eran 127.</li><li>En todo el municipio hay 628 edificios y 237 viviendas, según el Catastro.</li><li>81 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>Hacia 1850 tenía 29 casas, según el diccionario geográfico de Madoz.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:88%"></i><b>976</b></li><li><span>1910</span><i style="width:98%"></i><b>1.088</b></li><li><span>1920</span><i style="width:99%"></i><b>1.095</b></li><li><span>1930</span><i style="width:100%"></i><b>1.105</b></li><li><span>1940</span><i style="width:99%"></i><b>1.099</b></li><li><span>1950</span><i style="width:91%"></i><b>1.005</b></li><li><span>1960</span><i style="width:77%"></i><b>847</b></li><li><span>1970</span><i style="width:44%"></i><b>488</b></li><li><span>1981</span><i style="width:23%"></i><b>254</b></li><li><span>1991</span><i style="width:18%"></i><b>198</b></li><li><span>2001</span><i style="width:15%"></i><b>168</b></li><li><span>2011</span><i style="width:13%"></i><b>144</b></li><li><span>2021</span><i style="width:10%"></i><b>115</b></li><li><span>2026</span><i style="width:11%"></i><b>127</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/burgos/">Todos los municipios de la provincia: Burgos</a></p></div>
+<div data-lang="en"><h1>Sargentes de la Lora, house by house</h1><ul class="facts"><li>In 1860 it had 1,155 people. In 2026 there were 127.</li><li>In the whole municipality there are 628 buildings and 237 homes, according to the land registry.</li><li>81 in every 100 buildings still standing are from before 1950.</li><li>Around 1850 it had 29 houses, according to the geographical dictionary of Pascual Madoz.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:88%"></i><b>976</b></li><li><span>1910</span><i style="width:98%"></i><b>1,088</b></li><li><span>1920</span><i style="width:99%"></i><b>1,095</b></li><li><span>1930</span><i style="width:100%"></i><b>1,105</b></li><li><span>1940</span><i style="width:99%"></i><b>1,099</b></li><li><span>1950</span><i style="width:91%"></i><b>1,005</b></li><li><span>1960</span><i style="width:77%"></i><b>847</b></li><li><span>1970</span><i style="width:44%"></i><b>488</b></li><li><span>1981</span><i style="width:23%"></i><b>254</b></li><li><span>1991</span><i style="width:18%"></i><b>198</b></li><li><span>2001</span><i style="width:15%"></i><b>168</b></li><li><span>2011</span><i style="width:13%"></i><b>144</b></li><li><span>2021</span><i style="width:10%"></i><b>115</b></li><li><span>2026</span><i style="width:11%"></i><b>127</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/burgos/">Every town in the province: Burgos</a></p></div>
 <script type="application/json">{"pop": [[1900, 976], [1910, 1088], [1920, 1095], [1930, 1105], [1940, 1099], [1950, 1005], [1960, 847], [1970, 488], [1981, 254], [1991, 198], [2001, 168], [2011, 144], [2021, 115], [2026, 127]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="26095">
+<meta name="pueblo" content="26095" data-row="[&quot;26095&quot;,&quot;Matute&quot;,408,91,-2.7962,42.2981]">
 <title>Matute (La Rioja): cómo creció, casa a casa</title>
 <meta name="description" content="Mira aparecer los edificios de Matute en el año en que se construyó cada uno. Llegó a tener 821 habitantes en 1887. En 2026 eran 91. Hay más españoles inscritos aquí que viven en el extranjero (148) que habitantes en el municipio (91).">
 <meta name="theme-color" content="#f3e6c8">
@@ -14,9 +14,11 @@
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Matute</b><span>La Rioja</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:100.0%"></i></div><b>274</b></li><li><span>1901–1925</span><div><i style="width:0.4%"></i></div><b>1</b></li><li><span>1926–1950</span><div><i style="width:1.1%"></i></div><b>3</b></li><li><span>1951–1975</span><div><i style="width:8.8%"></i></div><b>24</b></li><li><span>1976–2000</span><div><i style="width:12.4%"></i></div><b>34</b></li><li><span>2001–2026</span><div><i style="width:6.6%"></i></div><b>18</b></li><li><span>Sin año</span><div><i style="width:2.6%"></i></div><b>7</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="26095">
 <div data-lang="es"><h1>Matute, casa a casa</h1><ul class="facts"><li>Llegó a tener 821 habitantes en 1887. En 2026 eran 91.</li><li>Hay más españoles inscritos aquí que viven en el extranjero (148) que habitantes en el municipio (91).</li><li>75 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>Los edificios de viviendas más altos tienen 4 plantas, según el Catastro.</li><li>Según el Catastro hay 201 viviendas, más que habitantes (91).</li><li>Hacia 1850 tenía 200 casas, según el diccionario geográfico de Madoz.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:100%"></i><b>782</b></li><li><span>1910</span><i style="width:94%"></i><b>734</b></li><li><span>1920</span><i style="width:84%"></i><b>653</b></li><li><span>1930</span><i style="width:71%"></i><b>552</b></li><li><span>1940</span><i style="width:71%"></i><b>557</b></li><li><span>1950</span><i style="width:74%"></i><b>578</b></li><li><span>1960</span><i style="width:63%"></i><b>495</b></li><li><span>1970</span><i style="width:43%"></i><b>333</b></li><li><span>1981</span><i style="width:30%"></i><b>237</b></li><li><span>1991</span><i style="width:25%"></i><b>192</b></li><li><span>2001</span><i style="width:4%"></i><b>29</b></li><li><span>2011</span><i style="width:18%"></i><b>142</b></li><li><span>2021</span><i style="width:12%"></i><b>97</b></li><li><span>2026</span><i style="width:12%"></i><b>91</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/la-rioja/">Todos los municipios de la provincia: La Rioja</a></p></div>
 <div data-lang="en"><h1>Matute, house by house</h1><ul class="facts"><li>It had 821 people in 1887. In 2026 there were 91.</li><li>More Spaniards registered here live abroad (148) than people live in the municipality (91).</li><li>75 in every 100 buildings still standing are from before 1950.</li><li>The tallest residential buildings have 4 floors, according to the land registry.</li><li>The land registry counts 201 homes, more than there are people (91).</li><li>Around 1850 it had 200 houses, according to the geographical dictionary of Pascual Madoz.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:100%"></i><b>782</b></li><li><span>1910</span><i style="width:94%"></i><b>734</b></li><li><span>1920</span><i style="width:84%"></i><b>653</b></li><li><span>1930</span><i style="width:71%"></i><b>552</b></li><li><span>1940</span><i style="width:71%"></i><b>557</b></li><li><span>1950</span><i style="width:74%"></i><b>578</b></li><li><span>1960</span><i style="width:63%"></i><b>495</b></li><li><span>1970</span><i style="width:43%"></i><b>333</b></li><li><span>1981</span><i style="width:30%"></i><b>237</b></li><li><span>1991</span><i style="width:25%"></i><b>192</b></li><li><span>2001</span><i style="width:4%"></i><b>29</b></li><li><span>2011</span><i style="width:18%"></i><b>142</b></li><li><span>2021</span><i style="width:12%"></i><b>97</b></li><li><span>2026</span><i style="width:12%"></i><b>91</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/la-rioja/">Every town in the province: La Rioja</a></p></div>
 <script type="application/json">{"pop": [[1900, 782], [1910, 734], [1920, 653], [1930, 552], [1940, 557], [1950, 578], [1960, 495], [1970, 333], [1981, 237], [1991, 192], [2001, 29], [2011, 142], [2021, 97], [2026, 91]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

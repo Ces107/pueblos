@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="15005">
+<meta name="pueblo" content="15005" data-row="[&quot;15005&quot;,&quot;Arteixo&quot;,7620,34899,-8.505,43.3043,&quot;A Baiuca&quot;,1]">
 <title>Arteixo (A Coruña): cómo creció, casa a casa</title>
 <meta name="description" content="Mira aparecer los edificios de Arteixo en el año en que se construyó cada uno. En 1900 tenía 10.160 habitantes. En 2026 eran 34.899. En todo el municipio hay 7.620 edificios y 15.996 viviendas, según el Catastro.">
 <meta name="theme-color" content="#f3e6c8">
@@ -14,9 +14,11 @@
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Arteixo</b><span>A Baiuca, su capital · A Coruña</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:29.5%"></i></div><b>28</b></li><li><span>1901–1925</span><div><i style="width:18.9%"></i></div><b>18</b></li><li><span>1926–1950</span><div><i style="width:27.4%"></i></div><b>26</b></li><li><span>1951–1975</span><div><i style="width:44.2%"></i></div><b>42</b></li><li><span>1976–2000</span><div><i style="width:100.0%"></i></div><b>95</b></li><li><span>2001–2026</span><div><i style="width:26.3%"></i></div><b>25</b></li><li><span>Sin año</span><div><i style="width:2.1%"></i></div><b>2</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="15005">
 <div data-lang="es"><h1>Arteixo, casa a casa</h1><ul class="facts"><li>En 1900 tenía 10.160 habitantes. En 2026 eran 34.899.</li><li>En todo el municipio hay 7.620 edificios y 15.996 viviendas, según el Catastro.</li><li>22 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>437 de los edificios que siguen en pie son de 1925, más que de cualquier otro año posterior a 1900.</li><li>El edificio de viviendas más alto tiene 8 plantas y es de 2007, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:29%"></i><b>10.160</b></li><li><span>1910</span><i style="width:30%"></i><b>10.397</b></li><li><span>1920</span><i style="width:29%"></i><b>10.024</b></li><li><span>1930</span><i style="width:29%"></i><b>10.127</b></li><li><span>1940</span><i style="width:31%"></i><b>10.879</b></li><li><span>1950</span><i style="width:31%"></i><b>10.722</b></li><li><span>1960</span><i style="width:32%"></i><b>11.285</b></li><li><span>1970</span><i style="width:35%"></i><b>12.380</b></li><li><span>1981</span><i style="width:44%"></i><b>15.448</b></li><li><span>1991</span><i style="width:51%"></i><b>17.931</b></li><li><span>2001</span><i style="width:65%"></i><b>22.709</b></li><li><span>2011</span><i style="width:87%"></i><b>30.482</b></li><li><span>2021</span><i style="width:94%"></i><b>32.894</b></li><li><span>2026</span><i style="width:100%"></i><b>34.899</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/a-coruna/">Todos los municipios de la provincia: A Coruña</a></p></div>
 <div data-lang="en"><h1>Arteixo, house by house</h1><ul class="facts"><li>In 1900 it had 10,160 people. In 2026 there were 34,899.</li><li>In the whole municipality there are 7,620 buildings and 15,996 homes, according to the land registry.</li><li>22 in every 100 buildings still standing are from before 1950.</li><li>437 of the buildings still standing are from 1925, more than from any other year after 1900.</li><li>The tallest residential building has 8 floors and is from 2007, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:29%"></i><b>10,160</b></li><li><span>1910</span><i style="width:30%"></i><b>10,397</b></li><li><span>1920</span><i style="width:29%"></i><b>10,024</b></li><li><span>1930</span><i style="width:29%"></i><b>10,127</b></li><li><span>1940</span><i style="width:31%"></i><b>10,879</b></li><li><span>1950</span><i style="width:31%"></i><b>10,722</b></li><li><span>1960</span><i style="width:32%"></i><b>11,285</b></li><li><span>1970</span><i style="width:35%"></i><b>12,380</b></li><li><span>1981</span><i style="width:44%"></i><b>15,448</b></li><li><span>1991</span><i style="width:51%"></i><b>17,931</b></li><li><span>2001</span><i style="width:65%"></i><b>22,709</b></li><li><span>2011</span><i style="width:87%"></i><b>30,482</b></li><li><span>2021</span><i style="width:94%"></i><b>32,894</b></li><li><span>2026</span><i style="width:100%"></i><b>34,899</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/a-coruna/">Every town in the province: A Coruña</a></p></div>
 <script type="application/json">{"pop": [[1900, 10160], [1910, 10397], [1920, 10024], [1930, 10127], [1940, 10879], [1950, 10722], [1960, 11285], [1970, 12380], [1981, 15448], [1991, 17931], [2001, 22709], [2011, 30482], [2021, 32894], [2026, 34899]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

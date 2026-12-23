@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="44019">
+<meta name="pueblo" content="44019" data-row="[&quot;44019&quot;,&quot;Alobras&quot;,262,60,-1.3891,40.1776]">
 <title>Alobras (Teruel): cómo creció, casa a casa</title>
 <meta name="description" content="Mira aparecer los edificios de Alobras en el año en que se construyó cada uno. Llegó a tener 561 habitantes en 1910. En 2026 eran 60. En todo el municipio hay 262 edificios y 118 viviendas, según el Catastro.">
 <meta name="theme-color" content="#f3e6c8">
@@ -14,9 +14,11 @@
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Alobras</b><span>Teruel</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:100.0%"></i></div><b>40</b></li><li><span>1901–1925</span><div><i style="width:2.5%"></i></div><b>1</b></li><li><span>1926–1950</span><div><i style="width:7.5%"></i></div><b>3</b></li><li><span>1951–1975</span><div><i style="width:7.5%"></i></div><b>3</b></li><li><span>1976–2000</span><div><i style="width:27.5%"></i></div><b>11</b></li><li><span>2001–2026</span><div><i style="width:20.0%"></i></div><b>8</b></li><li><span>Sin año</span><div><i style="width:30.0%"></i></div><b>12</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="44019">
-<div data-lang="es"><h1>Alobras, casa a casa</h1><ul class="facts"><li>Llegó a tener 561 habitantes en 1910. En 2026 eran 60.</li><li>En todo el municipio hay 262 edificios y 118 viviendas, según el Catastro.</li><li>70 de cada 100 edificios que siguen en pie con año conocido son anteriores a 1950.</li><li>El edificio de viviendas más alto tiene 4 plantas y es de 1930, según el Catastro.</li><li>Según el Catastro hay 118 viviendas, más que habitantes (60).</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:97%"></i><b>546</b></li><li><span>1910</span><i style="width:100%"></i><b>561</b></li><li><span>1920</span><i style="width:95%"></i><b>533</b></li><li><span>1930</span><i style="width:80%"></i><b>449</b></li><li><span>1940</span><i style="width:79%"></i><b>441</b></li><li><span>1950</span><i style="width:66%"></i><b>371</b></li><li><span>1960</span><i style="width:54%"></i><b>305</b></li><li><span>1970</span><i style="width:41%"></i><b>231</b></li><li><span>1981</span><i style="width:27%"></i><b>150</b></li><li><span>1991</span><i style="width:20%"></i><b>111</b></li><li><span>2001</span><i style="width:17%"></i><b>93</b></li><li><span>2011</span><i style="width:13%"></i><b>75</b></li><li><span>2021</span><i style="width:12%"></i><b>65</b></li><li><span>2026</span><i style="width:11%"></i><b>60</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/teruel/">Todos los municipios de la provincia: Teruel</a></p></div>
-<div data-lang="en"><h1>Alobras, house by house</h1><ul class="facts"><li>It had 561 people in 1910. In 2026 there were 60.</li><li>In the whole municipality there are 262 buildings and 118 homes, according to the land registry.</li><li>70 in every 100 buildings still standing with a known year are from before 1950.</li><li>The tallest residential building has 4 floors and is from 1930, according to the land registry.</li><li>The land registry counts 118 homes, more than there are people (60).</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:97%"></i><b>546</b></li><li><span>1910</span><i style="width:100%"></i><b>561</b></li><li><span>1920</span><i style="width:95%"></i><b>533</b></li><li><span>1930</span><i style="width:80%"></i><b>449</b></li><li><span>1940</span><i style="width:79%"></i><b>441</b></li><li><span>1950</span><i style="width:66%"></i><b>371</b></li><li><span>1960</span><i style="width:54%"></i><b>305</b></li><li><span>1970</span><i style="width:41%"></i><b>231</b></li><li><span>1981</span><i style="width:27%"></i><b>150</b></li><li><span>1991</span><i style="width:20%"></i><b>111</b></li><li><span>2001</span><i style="width:17%"></i><b>93</b></li><li><span>2011</span><i style="width:13%"></i><b>75</b></li><li><span>2021</span><i style="width:12%"></i><b>65</b></li><li><span>2026</span><i style="width:11%"></i><b>60</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/teruel/">Every town in the province: Teruel</a></p></div>
+<div data-lang="es"><h1>Alobras, casa a casa</h1><ul class="facts"><li>Llegó a tener 561 habitantes en 1910. En 2026 eran 60.</li><li>En todo el municipio hay 262 edificios y 118 viviendas, según el Catastro.</li><li>70 de cada 100 edificios que siguen en pie con año conocido son anteriores a 1950.</li><li>El edificio de viviendas más alto tiene 4 plantas y es de 1930, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:97%"></i><b>546</b></li><li><span>1910</span><i style="width:100%"></i><b>561</b></li><li><span>1920</span><i style="width:95%"></i><b>533</b></li><li><span>1930</span><i style="width:80%"></i><b>449</b></li><li><span>1940</span><i style="width:79%"></i><b>441</b></li><li><span>1950</span><i style="width:66%"></i><b>371</b></li><li><span>1960</span><i style="width:54%"></i><b>305</b></li><li><span>1970</span><i style="width:41%"></i><b>231</b></li><li><span>1981</span><i style="width:27%"></i><b>150</b></li><li><span>1991</span><i style="width:20%"></i><b>111</b></li><li><span>2001</span><i style="width:17%"></i><b>93</b></li><li><span>2011</span><i style="width:13%"></i><b>75</b></li><li><span>2021</span><i style="width:12%"></i><b>65</b></li><li><span>2026</span><i style="width:11%"></i><b>60</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/teruel/">Todos los municipios de la provincia: Teruel</a></p></div>
+<div data-lang="en"><h1>Alobras, house by house</h1><ul class="facts"><li>It had 561 people in 1910. In 2026 there were 60.</li><li>In the whole municipality there are 262 buildings and 118 homes, according to the land registry.</li><li>70 in every 100 buildings still standing with a known year are from before 1950.</li><li>The tallest residential building has 4 floors and is from 1930, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:97%"></i><b>546</b></li><li><span>1910</span><i style="width:100%"></i><b>561</b></li><li><span>1920</span><i style="width:95%"></i><b>533</b></li><li><span>1930</span><i style="width:80%"></i><b>449</b></li><li><span>1940</span><i style="width:79%"></i><b>441</b></li><li><span>1950</span><i style="width:66%"></i><b>371</b></li><li><span>1960</span><i style="width:54%"></i><b>305</b></li><li><span>1970</span><i style="width:41%"></i><b>231</b></li><li><span>1981</span><i style="width:27%"></i><b>150</b></li><li><span>1991</span><i style="width:20%"></i><b>111</b></li><li><span>2001</span><i style="width:17%"></i><b>93</b></li><li><span>2011</span><i style="width:13%"></i><b>75</b></li><li><span>2021</span><i style="width:12%"></i><b>65</b></li><li><span>2026</span><i style="width:11%"></i><b>60</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/teruel/">Every town in the province: Teruel</a></p></div>
 <script type="application/json">{"pop": [[1900, 546], [1910, 561], [1920, 533], [1930, 449], [1940, 441], [1950, 371], [1960, 305], [1970, 231], [1981, 150], [1991, 111], [2001, 93], [2011, 75], [2021, 65], [2026, 60]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

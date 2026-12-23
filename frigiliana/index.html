@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="29053">
+<meta name="pueblo" content="29053" data-row="[&quot;29053&quot;,&quot;Frigiliana&quot;,2628,3484,-3.8984,36.7934]">
 <title>Frigiliana (Málaga): cómo creció, casa a casa</title>
 <meta name="description" content="Mira aparecer los edificios de Frigiliana en el año en que se construyó cada uno. En todo el municipio hay 2.628 edificios y 3.072 viviendas, según el Catastro. 35 de cada 100 edificios son del año 2000 o posteriores.">
 <meta name="theme-color" content="#f3e6c8">
@@ -14,9 +14,11 @@
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Frigiliana</b><span>Málaga</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:53.7%"></i></div><b>137</b></li><li><span>1901–1925</span><div><i style="width:16.9%"></i></div><b>43</b></li><li><span>1926–1950</span><div><i style="width:100.0%"></i></div><b>255</b></li><li><span>1951–1975</span><div><i style="width:17.6%"></i></div><b>45</b></li><li><span>1976–2000</span><div><i style="width:30.2%"></i></div><b>77</b></li><li><span>2001–2026</span><div><i style="width:26.3%"></i></div><b>67</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="29053">
 <div data-lang="es"><h1>Frigiliana, casa a casa</h1><ul class="facts"><li>En todo el municipio hay 2.628 edificios y 3.072 viviendas, según el Catastro.</li><li>35 de cada 100 edificios son del año 2000 o posteriores.</li><li>790 de los edificios que siguen en pie se construyeron entre 2000 y 2009, más que en cualquier otra década desde 1910.</li><li>Los edificios de viviendas más altos tienen 7 plantas, según el Catastro.</li><li>El Catastro cuenta 1.062 piscinas, una por cada 3 habitantes.</li><li>El diccionario geográfico de Madoz decía hacia 1850: «Tiene 680 casas, de ningún mérito, que componen diferentes calles irregulares».</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:73%"></i><b>2.531</b></li><li><span>1910</span><i style="width:67%"></i><b>2.341</b></li><li><span>1920</span><i style="width:63%"></i><b>2.194</b></li><li><span>1930</span><i style="width:64%"></i><b>2.244</b></li><li><span>1940</span><i style="width:70%"></i><b>2.447</b></li><li><span>1950</span><i style="width:67%"></i><b>2.322</b></li><li><span>1960</span><i style="width:66%"></i><b>2.294</b></li><li><span>1970</span><i style="width:65%"></i><b>2.253</b></li><li><span>1981</span><i style="width:61%"></i><b>2.112</b></li><li><span>1991</span><i style="width:62%"></i><b>2.169</b></li><li><span>2001</span><i style="width:63%"></i><b>2.182</b></li><li><span>2011</span><i style="width:94%"></i><b>3.273</b></li><li><span>2021</span><i style="width:92%"></i><b>3.198</b></li><li><span>2026</span><i style="width:100%"></i><b>3.484</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/malaga/">Todos los municipios de la provincia: Málaga</a></p></div>
 <div data-lang="en"><h1>Frigiliana, house by house</h1><ul class="facts"><li>In the whole municipality there are 2,628 buildings and 3,072 homes, according to the land registry.</li><li>35 in every 100 buildings are from 2000 or later.</li><li>790 of the buildings still standing went up between 2000 and 2009, more than in any other decade since 1910.</li><li>The tallest residential buildings have 7 floors, according to the land registry.</li><li>The land registry counts 1,062 swimming pools, one for every 3 people.</li><li>Around 1850 the geographical dictionary of Pascual Madoz said, in Spanish: «Tiene 680 casas, de ningún mérito, que componen diferentes calles irregulares».</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:73%"></i><b>2,531</b></li><li><span>1910</span><i style="width:67%"></i><b>2,341</b></li><li><span>1920</span><i style="width:63%"></i><b>2,194</b></li><li><span>1930</span><i style="width:64%"></i><b>2,244</b></li><li><span>1940</span><i style="width:70%"></i><b>2,447</b></li><li><span>1950</span><i style="width:67%"></i><b>2,322</b></li><li><span>1960</span><i style="width:66%"></i><b>2,294</b></li><li><span>1970</span><i style="width:65%"></i><b>2,253</b></li><li><span>1981</span><i style="width:61%"></i><b>2,112</b></li><li><span>1991</span><i style="width:62%"></i><b>2,169</b></li><li><span>2001</span><i style="width:63%"></i><b>2,182</b></li><li><span>2011</span><i style="width:94%"></i><b>3,273</b></li><li><span>2021</span><i style="width:92%"></i><b>3,198</b></li><li><span>2026</span><i style="width:100%"></i><b>3,484</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/malaga/">Every town in the province: Málaga</a></p></div>
 <script type="application/json">{"pop": [[1900, 2531], [1910, 2341], [1920, 2194], [1930, 2244], [1940, 2447], [1950, 2322], [1960, 2294], [1970, 2253], [1981, 2112], [1991, 2169], [2001, 2182], [2011, 3273], [2021, 3198], [2026, 3484]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>

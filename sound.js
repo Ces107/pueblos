@@ -4,7 +4,7 @@
   const BEAT = 60 / 96 / 4, mid = m => 440 * Math.pow(2, (m - 69) / 12), cl = (v, a, b) => Math.max(a, Math.min(b, v));
   const CHORDS = [[45, [57, 60, 64, 67, 72, 76, 79, 84]], [41, [53, 57, 60, 65, 69, 72, 76, 81]], [48, [55, 60, 64, 67, 72, 74, 79, 84]], [43, [55, 59, 62, 67, 71, 74, 79, 83]]];
   // score: a list of {t, k: note|knock|bell|low, f, v, p}. births = [{t, size 0..1, pan}], m = marks of the film in seconds
-  function score(births, m) {
+  function score(births, m, leaving) {
     const out = [], slots = new Map(), chord = t => CHORDS[Math.floor(Math.max(0, t) / (BEAT * 16)) % 4];
     for (const b of births) { const s = Math.round(b.t / BEAT); if (!slots.has(s)) { slots.set(s, []); } slots.get(s).push(b); }
     let last = -9; for (const s of [...slots.keys()].sort((a, b) => a - b)) {
@@ -13,6 +13,7 @@
       for (let k = 0; k < voices; k++) { const h = g[Math.floor(k * n / voices)], i = cl(Math.round((1 - h.size) * 6.4 + ((s * 7 + k * 3) % 3) - 1), 0, 7); out.push({ t: t + k * .012, k: 'note', f: mid(c[i]), v: v / Math.sqrt(voices) * (i > 5 ? .8 : 1), p: h.pan }); }
       out.push({ t, k: 'knock', v: cl(.05 + .025 * Math.log2(n), .05, .17), p: g[n >> 1].pan, f: 700 + 500 * (1 - g[0].size) });
     }
+    let gone = -9; for (const b of leaving || []) { const t = Math.round(b.t / BEAT * 2) * BEAT / 2; if (t <= gone) { continue; } gone = t; out.push({ t, k: 'knock', v: .07 + .05 * b.size, p: b.pan, f: 620 + 500 * (1 - b.size) }); }
     for (let t = m.pro; t < m.grown; t += BEAT * 16) { const q = Math.round(t / (BEAT * 16)) * BEAT * 16, c = chord(q + .01); out.push({ t: q, k: 'low', f: mid(c[0]), v: .2, p: 0 }); }
     if (m.church) { out.push({ t: m.bell, k: 'bell', f: 392, v: .16, p: -.1 }); out.push({ t: m.lights + .2, k: 'bell', f: 392, v: .15, p: .1 }, { t: m.lights + 2.6, k: 'bell', f: 392, v: .12, p: .1 }); }
     const L = m.lightsEnd - m.lights, H = [84, 79, 88, 76, 81, 72, 79, 74, 76, 84]; for (let i = 0; i < 22; i++) { const u = i / 22, t = m.lights + .15 + L * Math.pow(u, .8); out.push({ t, k: 'note', f: mid(H[i % 10] - (i > 15 ? 12 : 0)), v: .1 + .05 * u, p: ((i * 37) % 11) / 11 - .5 }); }

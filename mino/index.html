@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <base href="../">
-<meta name="pueblo" content="15048">
+<meta name="pueblo" content="15048" data-row="[&quot;15048&quot;,&quot;Miño&quot;,3036,7190,-8.2063,43.3474,&quot;A Carreira&quot;,1,&quot;Santa María de Miño&quot;]">
 <title>Miño (A Coruña): cómo creció, casa a casa</title>
 <meta name="description" content="Mira aparecer los edificios de Miño en el año en que se construyó cada uno. 718 españoles inscritos aquí viven en el extranjero. En el municipio viven 7.190 personas (2026). En todo el municipio hay 3.036 edificios y 5.763 viviendas, según el Catastro.">
 <meta name="theme-color" content="#f3e6c8">
@@ -14,9 +14,11 @@
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body data-s="home">
+</head><body data-s="wait">
 <canvas id="c" aria-label=""></canvas>
+<canvas id="still" hidden></canvas>
 <div id="veil"></div>
+<div id="tags" aria-hidden="true"></div>
 
 <header id="top">
   <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -27,23 +29,26 @@
   <div id="ground"></div>
 </header>
 
+<figure id="was" hidden></figure>
+
 <footer id="bottom">
   <div id="card" hidden></div>
   <div id="acts">
-    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span></span></button>
     <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
     <a id="book" target="_blank" rel="noopener" hidden></a>
-    <a id="giant" target="_blank" rel="noopener"></a>
+    <div id="near" hidden></div>
+    <button id="whole"></button>
   </div>
   <div id="line">
     <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
-    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="0" max="1000" step="1"></div>
   </div>
-  <button id="credit" data-t="credit"></button>
+  <button id="credit"></button>
 </footer>
 
 <main id="home">
-  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -51,15 +56,16 @@
     <div id="hits"></div>
     <a id="provs" href="provincia/" data-t="provs"></a>
   </div>
-  <button id="credit0" data-t="credit"></button>
+  <button id="credit0"></button>
 </main>
 
-<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="wait"><div id="waitbox"><b>Miño</b><span>A Carreira, su capital · A Coruña</span><div id="ages"><p>Edificios que siguen en pie, según el año en que se construyeron</p><ol><li><span>1900 o antes</span><div><i style="width:55.3%"></i></div><b>78</b></li><li><span>1901–1925</span><div><i style="width:19.1%"></i></div><b>27</b></li><li><span>1926–1950</span><div><i style="width:26.2%"></i></div><b>37</b></li><li><span>1951–1975</span><div><i style="width:67.4%"></i></div><b>95</b></li><li><span>1976–2000</span><div><i style="width:100.0%"></i></div><b>141</b></li><li><span>2001–2026</span><div><i style="width:48.9%"></i></div><b>69</b></li><li><span>Sin año</span><div><i style="width:6.4%"></i></div><b>9</b></li></ol></div><i><u></u></i><em>Cargando los edificios</em></div></div>
+<section id="who" hidden></section>
 <div id="shade" hidden></div>
-<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div id="body"></div></section>
 <article class="about" data-id="15048">
-<div data-lang="es"><h1>Miño, casa a casa</h1><ul class="facts"><li>718 españoles inscritos aquí viven en el extranjero. En el municipio viven 7.190 personas (2026).</li><li>En todo el municipio hay 3.036 edificios y 5.763 viviendas, según el Catastro.</li><li>31 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>Es el quinto municipio de la provincia de A Coruña con mayor proporción de edificios del año 2000 o posteriores: 26 de cada 100.</li><li>457 de los edificios que siguen en pie se construyeron entre 2000 y 2009, más que en cualquier otra década desde 1910.</li><li>El edificio de viviendas más alto tiene 8 plantas y es de 1970, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:70%"></i><b>5.025</b></li><li><span>1910</span><i style="width:74%"></i><b>5.300</b></li><li><span>1920</span><i style="width:79%"></i><b>5.665</b></li><li><span>1930</span><i style="width:81%"></i><b>5.794</b></li><li><span>1940</span><i style="width:80%"></i><b>5.733</b></li><li><span>1950</span><i style="width:84%"></i><b>6.035</b></li><li><span>1960</span><i style="width:86%"></i><b>6.173</b></li><li><span>1970</span><i style="width:74%"></i><b>5.354</b></li><li><span>1981</span><i style="width:76%"></i><b>5.476</b></li><li><span>1991</span><i style="width:71%"></i><b>5.074</b></li><li><span>2001</span><i style="width:69%"></i><b>4.986</b></li><li><span>2011</span><i style="width:80%"></i><b>5.760</b></li><li><span>2021</span><i style="width:89%"></i><b>6.423</b></li><li><span>2026</span><i style="width:100%"></i><b>7.190</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/a-coruna/">Todos los municipios de la provincia: A Coruña</a></p></div>
-<div data-lang="en"><h1>Miño, house by house</h1><ul class="facts"><li>718 Spaniards registered here live abroad. 7,190 people live in the municipality (2026).</li><li>In the whole municipality there are 3,036 buildings and 5,763 homes, according to the land registry.</li><li>31 in every 100 buildings still standing are from before 1950.</li><li>It is the fifth municipality of the province of A Coruña by share of buildings from 2000 or later: 26 in every 100.</li><li>457 of the buildings still standing went up between 2000 and 2009, more than in any other decade since 1910.</li><li>The tallest residential building has 8 floors and is from 1970, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:70%"></i><b>5,025</b></li><li><span>1910</span><i style="width:74%"></i><b>5,300</b></li><li><span>1920</span><i style="width:79%"></i><b>5,665</b></li><li><span>1930</span><i style="width:81%"></i><b>5,794</b></li><li><span>1940</span><i style="width:80%"></i><b>5,733</b></li><li><span>1950</span><i style="width:84%"></i><b>6,035</b></li><li><span>1960</span><i style="width:86%"></i><b>6,173</b></li><li><span>1970</span><i style="width:74%"></i><b>5,354</b></li><li><span>1981</span><i style="width:76%"></i><b>5,476</b></li><li><span>1991</span><i style="width:71%"></i><b>5,074</b></li><li><span>2001</span><i style="width:69%"></i><b>4,986</b></li><li><span>2011</span><i style="width:80%"></i><b>5,760</b></li><li><span>2021</span><i style="width:89%"></i><b>6,423</b></li><li><span>2026</span><i style="width:100%"></i><b>7,190</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/a-coruna/">Every town in the province: A Coruña</a></p></div>
+<div data-lang="es"><h1>Miño, casa a casa</h1><ul class="facts"><li>718 españoles inscritos aquí viven en el extranjero. En el municipio viven 7.190 personas (2026).</li><li>En todo el municipio hay 3.036 edificios y 5.763 viviendas, según el Catastro.</li><li>31 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>457 de los edificios que siguen en pie se construyeron entre 2000 y 2009, más que en cualquier otra década desde 1910.</li><li>El edificio de viviendas más alto tiene 8 plantas y es de 1970, según el Catastro.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:70%"></i><b>5.025</b></li><li><span>1910</span><i style="width:74%"></i><b>5.300</b></li><li><span>1920</span><i style="width:79%"></i><b>5.665</b></li><li><span>1930</span><i style="width:81%"></i><b>5.794</b></li><li><span>1940</span><i style="width:80%"></i><b>5.733</b></li><li><span>1950</span><i style="width:84%"></i><b>6.035</b></li><li><span>1960</span><i style="width:86%"></i><b>6.173</b></li><li><span>1970</span><i style="width:74%"></i><b>5.354</b></li><li><span>1981</span><i style="width:76%"></i><b>5.476</b></li><li><span>1991</span><i style="width:71%"></i><b>5.074</b></li><li><span>2001</span><i style="width:69%"></i><b>4.986</b></li><li><span>2011</span><i style="width:80%"></i><b>5.760</b></li><li><span>2021</span><i style="width:89%"></i><b>6.423</b></li><li><span>2026</span><i style="width:100%"></i><b>7.190</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/a-coruna/">Todos los municipios de la provincia: A Coruña</a></p></div>
+<div data-lang="en"><h1>Miño, house by house</h1><ul class="facts"><li>718 Spaniards registered here live abroad. 7,190 people live in the municipality (2026).</li><li>In the whole municipality there are 3,036 buildings and 5,763 homes, according to the land registry.</li><li>31 in every 100 buildings still standing are from before 1950.</li><li>457 of the buildings still standing went up between 2000 and 2009, more than in any other decade since 1910.</li><li>The tallest residential building has 8 floors and is from 1970, according to the land registry.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:70%"></i><b>5,025</b></li><li><span>1910</span><i style="width:74%"></i><b>5,300</b></li><li><span>1920</span><i style="width:79%"></i><b>5,665</b></li><li><span>1930</span><i style="width:81%"></i><b>5,794</b></li><li><span>1940</span><i style="width:80%"></i><b>5,733</b></li><li><span>1950</span><i style="width:84%"></i><b>6,035</b></li><li><span>1960</span><i style="width:86%"></i><b>6,173</b></li><li><span>1970</span><i style="width:74%"></i><b>5,354</b></li><li><span>1981</span><i style="width:76%"></i><b>5,476</b></li><li><span>1991</span><i style="width:71%"></i><b>5,074</b></li><li><span>2001</span><i style="width:69%"></i><b>4,986</b></li><li><span>2011</span><i style="width:80%"></i><b>5,760</b></li><li><span>2021</span><i style="width:89%"></i><b>6,423</b></li><li><span>2026</span><i style="width:100%"></i><b>7,190</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/a-coruna/">Every town in the province: A Coruña</a></p></div>
 <script type="application/json">{"pop": [[1900, 5025], [1910, 5300], [1920, 5665], [1930, 5794], [1940, 5733], [1950, 6035], [1960, 6173], [1970, 5354], [1981, 5476], [1991, 5074], [2001, 4986], [2011, 5760], [2021, 6423], [2026, 7190]]}</script></article>
-<script src="three.min.js"></script><script src="books.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+<script src="books.js"></script><script src="data.js"></script><script src="page.js"></script>
 </body></html>
