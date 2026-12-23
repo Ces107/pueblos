@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<base href="../">
+<meta name="pueblo" content="34076">
+<title>Fuentes de Nava (Palencia): cómo creció, casa a casa</title>
+<meta name="description" content="Mira aparecer los edificios de Fuentes de Nava en el año en que se construyó cada uno. Llegó a tener 2.386 habitantes en 1857. En 2026 eran 593. 44 españoles inscritos aquí viven en el extranjero. En el municipio viven 593 personas (2026).">
+<meta name="theme-color" content="#f3e6c8">
+<meta name="robots" content="noindex, follow"><link rel="canonical" href="https://cesio.es/pueblos/fuentes-de-nava/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cesio.es/pueblos/fuentes-de-nava/"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Fuentes de Nava (Palencia): cómo creció, casa a casa"><meta property="og:description" content="Llegó a tener 2.386 habitantes en 1857. En 2026 eran 593. 44 españoles inscritos aquí viven en el extranjero. En el municipio viven 593 personas (2026).">
+<meta property="og:image" content="https://cesio.es/pueblos/fuentes-de-nava/vista.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="473"><meta property="og:image:alt" content="Plano de Fuentes de Nava con cada edificio pintado según su año">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="page/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head><body data-s="home">
+<canvas id="c" aria-label=""></canvas>
+<div id="veil"></div>
+
+<header id="top">
+  <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+  <button id="name"><b></b><span></span></button>
+  <button id="snd" class="ic"><svg viewBox="0 0 24 24"><path d="M4.5 9.7v4.6h3.2L12 18V6L7.700 9.700z"/><path class="on" d="M15.200 9.200a4 4 0 0 1 0 5.600M17.700 6.700a7.500 7.500 0 0 1 0 10.600"/><path class="off" d="m15.500 9.700 4.600 4.600M20.100 9.700l-4.600 4.600"/></svg></button>
+  <div id="year" aria-live="off"></div>
+  <div id="count"></div>
+  <div id="ground"></div>
+</header>
+
+<footer id="bottom">
+  <div id="card" hidden></div>
+  <div id="acts">
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
+    <a id="giant" target="_blank" rel="noopener"></a>
+  </div>
+  <div id="line">
+    <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+  </div>
+  <button id="credit" data-t="credit"></button>
+</footer>
+
+<main id="home">
+  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="ask">
+    <h1 data-t="h1"></h1>
+    <p data-t="lead"></p>
+    <label id="box"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"></label>
+    <div id="hits"></div>
+  </div>
+  <button id="credit0" data-t="credit"></button>
+</main>
+
+<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="shade" hidden></div>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<article class="about" data-id="34076">
+<div data-lang="es"><h1>Fuentes de Nava, casa a casa</h1><ul class="facts"><li>Llegó a tener 2.386 habitantes en 1857. En 2026 eran 593.</li><li>44 españoles inscritos aquí viven en el extranjero. En el municipio viven 593 personas (2026).</li><li>El Catastro cuenta aquí 691 edificios y 439 viviendas.</li><li>66 de cada 100 edificios que siguen en pie son anteriores a 1950.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:99%"></i><b>2.063</b></li><li><span>1910</span><i style="width:100%"></i><b>2.087</b></li><li><span>1920</span><i style="width:98%"></i><b>2.049</b></li><li><span>1930</span><i style="width:96%"></i><b>1.998</b></li><li><span>1940</span><i style="width:94%"></i><b>1.964</b></li><li><span>1950</span><i style="width:85%"></i><b>1.775</b></li><li><span>1960</span><i style="width:73%"></i><b>1.532</b></li><li><span>1970</span><i style="width:59%"></i><b>1.241</b></li><li><span>1981</span><i style="width:52%"></i><b>1.077</b></li><li><span>1991</span><i style="width:45%"></i><b>936</b></li><li><span>2001</span><i style="width:39%"></i><b>815</b></li><li><span>2011</span><i style="width:35%"></i><b>740</b></li><li><span>2021</span><i style="width:30%"></i><b>625</b></li><li><span>2026</span><i style="width:28%"></i><b>593</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/palencia/">Todos los municipios de la provincia: Palencia</a></p></div>
+<div data-lang="en"><h1>Fuentes de Nava, house by house</h1><ul class="facts"><li>It had 2,386 people in 1857. In 2026 there were 593.</li><li>44 Spaniards registered here live abroad. 593 people live in the municipality (2026).</li><li>The land registry counts 691 buildings and 439 homes here.</li><li>66 in every 100 buildings still standing are from before 1950.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:99%"></i><b>2,063</b></li><li><span>1910</span><i style="width:100%"></i><b>2,087</b></li><li><span>1920</span><i style="width:98%"></i><b>2,049</b></li><li><span>1930</span><i style="width:96%"></i><b>1,998</b></li><li><span>1940</span><i style="width:94%"></i><b>1,964</b></li><li><span>1950</span><i style="width:85%"></i><b>1,775</b></li><li><span>1960</span><i style="width:73%"></i><b>1,532</b></li><li><span>1970</span><i style="width:59%"></i><b>1,241</b></li><li><span>1981</span><i style="width:52%"></i><b>1,077</b></li><li><span>1991</span><i style="width:45%"></i><b>936</b></li><li><span>2001</span><i style="width:39%"></i><b>815</b></li><li><span>2011</span><i style="width:35%"></i><b>740</b></li><li><span>2021</span><i style="width:30%"></i><b>625</b></li><li><span>2026</span><i style="width:28%"></i><b>593</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/palencia/">Every town in the province: Palencia</a></p></div>
+<script type="application/json">{"pop": [[1900, 2063], [1910, 2087], [1920, 2049], [1930, 1998], [1940, 1964], [1950, 1775], [1960, 1532], [1970, 1241], [1981, 1077], [1991, 936], [2001, 815], [2011, 740], [2021, 625], [2026, 593]]}</script></article>
+<script src="three.min.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+</body></html>

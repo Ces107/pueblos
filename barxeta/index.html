@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<base href="../">
+<meta name="pueblo" content="46045">
+<title>Barxeta (Valencia): cómo creció, casa a casa</title>
+<meta name="description" content="Mira aparecer los edificios de Barxeta en el año en que se construyó cada uno. Tenía 1.100 habitantes en 1900 y 1.592 en 2026. 28 de cada 100 edificios que siguen en pie son de 1950 o anteriores.">
+<meta name="theme-color" content="#f3e6c8">
+<meta name="robots" content="noindex, follow"><link rel="canonical" href="https://cesio.es/pueblos/barxeta/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cesio.es/pueblos/barxeta/"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Barxeta (Valencia): cómo creció, casa a casa"><meta property="og:description" content="Tenía 1.100 habitantes en 1900 y 1.592 en 2026. 28 de cada 100 edificios que siguen en pie son de 1950 o anteriores.">
+<meta property="og:image" content="https://cesio.es/pueblos/barxeta/vista.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="473"><meta property="og:image:alt" content="Plano de Barxeta con cada edificio pintado según su año">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="page/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head><body data-s="home">
+<canvas id="c" aria-label=""></canvas>
+<div id="veil"></div>
+
+<header id="top">
+  <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+  <button id="name"><b></b><span></span></button>
+  <button id="snd" class="ic"><svg viewBox="0 0 24 24"><path d="M4.5 9.7v4.6h3.2L12 18V6L7.700 9.700z"/><path class="on" d="M15.200 9.200a4 4 0 0 1 0 5.600M17.700 6.700a7.500 7.500 0 0 1 0 10.600"/><path class="off" d="m15.500 9.700 4.600 4.600M20.100 9.700l-4.600 4.600"/></svg></button>
+  <div id="year" aria-live="off"></div>
+  <div id="count"></div>
+  <div id="ground"></div>
+</header>
+
+<footer id="bottom">
+  <div id="card" hidden></div>
+  <div id="acts">
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
+    <a id="giant" target="_blank" rel="noopener"></a>
+  </div>
+  <div id="line">
+    <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+  </div>
+  <button id="credit" data-t="credit"></button>
+</footer>
+
+<main id="home">
+  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="ask">
+    <h1 data-t="h1"></h1>
+    <p data-t="lead"></p>
+    <label id="box"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"></label>
+    <div id="hits"></div>
+  </div>
+  <button id="credit0" data-t="credit"></button>
+</main>
+
+<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="shade" hidden></div>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<article class="about" data-id="46045">
+<div data-lang="es"><h1>Barxeta, casa a casa</h1><ul class="facts"><li>Tenía 1.100 habitantes en 1900 y 1.592 en 2026.</li><li>28 de cada 100 edificios que siguen en pie son de 1950 o anteriores.</li><li>217 de los edificios que siguen en pie se construyeron entre 1970 y 1979, más que en cualquier otra década desde 1910.</li><li>El edificio de viviendas más alto tiene 6 plantas y es de 1970, según el Catastro.</li><li>El Catastro cuenta 206 piscinas, una por cada 8 habitantes.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:67%"></i><b>1.100</b></li><li><span>1910</span><i style="width:76%"></i><b>1.247</b></li><li><span>1920</span><i style="width:82%"></i><b>1.353</b></li><li><span>1930</span><i style="width:92%"></i><b>1.520</b></li><li><span>1940</span><i style="width:87%"></i><b>1.437</b></li><li><span>1950</span><i style="width:92%"></i><b>1.523</b></li><li><span>1960</span><i style="width:93%"></i><b>1.529</b></li><li><span>1970</span><i style="width:91%"></i><b>1.497</b></li><li><span>1981</span><i style="width:92%"></i><b>1.525</b></li><li><span>1991</span><i style="width:97%"></i><b>1.599</b></li><li><span>2001</span><i style="width:99%"></i><b>1.630</b></li><li><span>2011</span><i style="width:100%"></i><b>1.649</b></li><li><span>2021</span><i style="width:97%"></i><b>1.604</b></li><li><span>2026</span><i style="width:97%"></i><b>1.592</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/valencia/">Todos los municipios de la provincia: Valencia</a></p></div>
+<div data-lang="en"><h1>Barxeta, house by house</h1><ul class="facts"><li>It had 1,100 people in 1900 and 1,592 in 2026.</li><li>28 in every 100 buildings still standing are from 1950 or earlier.</li><li>217 of the buildings still standing went up between 1970 and 1979, more than in any other decade since 1910.</li><li>The tallest block of homes has 6 floors and is from 1970, according to the land registry.</li><li>The land registry counts 206 swimming pools, one for every 8 people.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:67%"></i><b>1,100</b></li><li><span>1910</span><i style="width:76%"></i><b>1,247</b></li><li><span>1920</span><i style="width:82%"></i><b>1,353</b></li><li><span>1930</span><i style="width:92%"></i><b>1,520</b></li><li><span>1940</span><i style="width:87%"></i><b>1,437</b></li><li><span>1950</span><i style="width:92%"></i><b>1,523</b></li><li><span>1960</span><i style="width:93%"></i><b>1,529</b></li><li><span>1970</span><i style="width:91%"></i><b>1,497</b></li><li><span>1981</span><i style="width:92%"></i><b>1,525</b></li><li><span>1991</span><i style="width:97%"></i><b>1,599</b></li><li><span>2001</span><i style="width:99%"></i><b>1,630</b></li><li><span>2011</span><i style="width:100%"></i><b>1,649</b></li><li><span>2021</span><i style="width:97%"></i><b>1,604</b></li><li><span>2026</span><i style="width:97%"></i><b>1,592</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/valencia/">Every town in the province: Valencia</a></p></div>
+<script type="application/json">{"pop": [[1900, 1100], [1910, 1247], [1920, 1353], [1930, 1520], [1940, 1437], [1950, 1523], [1960, 1529], [1970, 1497], [1981, 1525], [1991, 1599], [2001, 1630], [2011, 1649], [2021, 1604], [2026, 1592]]}</script></article>
+<script src="three.min.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+</body></html>

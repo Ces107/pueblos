@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<base href="../">
+<meta name="pueblo" content="40052">
+<title>Cedillo de la Torre (Segovia): cómo creció, casa a casa</title>
+<meta name="description" content="Mira aparecer los edificios de Cedillo de la Torre en el año en que se construyó cada uno. Llegó a tener 612 habitantes en 1920. En 2026 eran 76. 13 españoles inscritos aquí viven en el extranjero. En el municipio viven 76 personas (2026).">
+<meta name="theme-color" content="#f3e6c8">
+<meta name="robots" content="noindex, follow"><link rel="canonical" href="https://cesio.es/pueblos/cedillo-de-la-torre/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cesio.es/pueblos/cedillo-de-la-torre/"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Cedillo de la Torre (Segovia): cómo creció, casa a casa"><meta property="og:description" content="Llegó a tener 612 habitantes en 1920. En 2026 eran 76. 13 españoles inscritos aquí viven en el extranjero. En el municipio viven 76 personas (2026).">
+<meta property="og:image" content="https://cesio.es/pueblos/cedillo-de-la-torre/vista.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="473"><meta property="og:image:alt" content="Plano de Cedillo de la Torre con cada edificio pintado según su año">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="page/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head><body data-s="home">
+<canvas id="c" aria-label=""></canvas>
+<div id="veil"></div>
+
+<header id="top">
+  <button id="back" class="ic" data-l="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+  <button id="name"><b></b><span></span></button>
+  <button id="snd" class="ic"><svg viewBox="0 0 24 24"><path d="M4.5 9.7v4.6h3.2L12 18V6L7.700 9.700z"/><path class="on" d="M15.200 9.200a4 4 0 0 1 0 5.600M17.700 6.700a7.500 7.500 0 0 1 0 10.600"/><path class="off" d="m15.500 9.700 4.600 4.600M20.100 9.700l-4.600 4.600"/></svg></button>
+  <div id="year" aria-live="off"></div>
+  <div id="count"></div>
+  <div id="ground"></div>
+</header>
+
+<footer id="bottom">
+  <div id="card" hidden></div>
+  <div id="acts">
+    <button id="mine"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg><span data-t="mine"></span></button>
+    <button id="send" class="go"><svg viewBox="0 0 24 24"><path d="M12 15V4.5"/><path d="M8 8.3 12 4.4l4 3.9"/><path d="M5 13v6.5h14V13"/></svg><span data-t="send"></span></button>
+    <a id="giant" target="_blank" rel="noopener"></a>
+  </div>
+  <div id="line">
+    <button id="play" class="ic go"><svg viewBox="0 0 24 24"><path class="p1" d="M8.5 6v12l9.5-6z"/><path class="p2" d="M9 6.5v11M15 6.5v11"/><path class="p3" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.8v3.9h-3.9"/></svg></button>
+    <div id="bars"><canvas id="hist"></canvas><input id="when" type="range" min="1900" max="2026.95" step="0.05"></div>
+  </div>
+  <button id="credit" data-t="credit"></button>
+</footer>
+
+<main id="home">
+  <div id="hero"><video id="loop" muted loop playsinline preload="auto" poster="page/hero.jpg"></video></div>
+  <div id="ask">
+    <h1 data-t="h1"></h1>
+    <p data-t="lead"></p>
+    <label id="box"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"></label>
+    <div id="hits"></div>
+  </div>
+  <button id="credit0" data-t="credit"></button>
+</main>
+
+<div id="wait"><div id="waitbox"><b></b><span></span><canvas id="bands"></canvas><i><u></u></i><em></em></div></div>
+<div id="shade" hidden></div>
+<section id="sheet" hidden role="dialog" aria-modal="true"><button id="close" class="ic" data-l="close"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div id="body"></div></section>
+<article class="about" data-id="40052">
+<div data-lang="es"><h1>Cedillo de la Torre, casa a casa</h1><ul class="facts"><li>Llegó a tener 612 habitantes en 1920. En 2026 eran 76.</li><li>13 españoles inscritos aquí viven en el extranjero. En el municipio viven 76 personas (2026).</li><li>58 de cada 100 edificios que siguen en pie son anteriores a 1950.</li><li>Según el Catastro hay 173 viviendas, más que habitantes (76).</li><li>La fecha más antigua que el Catastro da a un edificio de aquí es 1750.</li><li>Hacia 1850 tenía 82 casas, según el diccionario geográfico de Madoz.</li></ul><h3>Habitantes</h3><ul class="pop"><li><span>1900</span><i style="width:98%"></i><b>602</b></li><li><span>1910</span><i style="width:95%"></i><b>583</b></li><li><span>1920</span><i style="width:100%"></i><b>612</b></li><li><span>1930</span><i style="width:100%"></i><b>609</b></li><li><span>1940</span><i style="width:93%"></i><b>569</b></li><li><span>1950</span><i style="width:79%"></i><b>482</b></li><li><span>1960</span><i style="width:80%"></i><b>489</b></li><li><span>1970</span><i style="width:48%"></i><b>291</b></li><li><span>1981</span><i style="width:30%"></i><b>185</b></li><li><span>1991</span><i style="width:27%"></i><b>164</b></li><li><span>2001</span><i style="width:19%"></i><b>119</b></li><li><span>2011</span><i style="width:21%"></i><b>129</b></li><li><span>2021</span><i style="width:15%"></i><b>89</b></li><li><span>2026</span><i style="width:12%"></i><b>76</b></li></ul><p class="note">Edificios que siguen en pie, según el Catastro. Habitantes: censos de población y padrón (INE), con los límites municipales de cada época.</p><p><a href="provincia/segovia/">Todos los municipios de la provincia: Segovia</a></p></div>
+<div data-lang="en"><h1>Cedillo de la Torre, house by house</h1><ul class="facts"><li>It had 612 people in 1920. In 2026 there were 76.</li><li>13 Spaniards registered here live abroad. 76 people live in the municipality (2026).</li><li>58 in every 100 buildings still standing are from before 1950.</li><li>The land registry counts 173 homes, more than there are people (76).</li><li>The oldest date the land registry gives to a building here is 1750.</li><li>Around 1850 it had 82 houses, according to the geographical dictionary of Pascual Madoz.</li></ul><h3>People</h3><ul class="pop"><li><span>1900</span><i style="width:98%"></i><b>602</b></li><li><span>1910</span><i style="width:95%"></i><b>583</b></li><li><span>1920</span><i style="width:100%"></i><b>612</b></li><li><span>1930</span><i style="width:100%"></i><b>609</b></li><li><span>1940</span><i style="width:93%"></i><b>569</b></li><li><span>1950</span><i style="width:79%"></i><b>482</b></li><li><span>1960</span><i style="width:80%"></i><b>489</b></li><li><span>1970</span><i style="width:48%"></i><b>291</b></li><li><span>1981</span><i style="width:30%"></i><b>185</b></li><li><span>1991</span><i style="width:27%"></i><b>164</b></li><li><span>2001</span><i style="width:19%"></i><b>119</b></li><li><span>2011</span><i style="width:21%"></i><b>129</b></li><li><span>2021</span><i style="width:15%"></i><b>89</b></li><li><span>2026</span><i style="width:12%"></i><b>76</b></li></ul><p class="note">Buildings still standing, from the land registry. People: population censuses and the municipal register (INE).</p><p><a href="provincia/segovia/">Every town in the province: Segovia</a></p></div>
+<script type="application/json">{"pop": [[1900, 602], [1910, 583], [1920, 612], [1930, 609], [1940, 569], [1950, 482], [1960, 489], [1970, 291], [1981, 185], [1991, 164], [2001, 119], [2011, 129], [2021, 89], [2026, 76]]}</script></article>
+<script src="three.min.js"></script><script src="data.js"></script><script src="town.js"></script><script src="sound.js"></script><script src="film.js"></script><script src="share.js"></script><script src="page.js"></script>
+</body></html>
