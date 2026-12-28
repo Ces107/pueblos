@@ -47,15 +47,39 @@
     return small;
   }
   const CAST = { coruna: 'a coruna', 'la coruna': 'a coruna', lerida: 'lleida', gerona: 'girona', orense: 'ourense', poyo: 'poio', villagarcia: 'vilagarcia', 'villagarcia de arosa': 'vilagarcia de arousa', rianjo: 'rianxo', ribadavia: 'ribadavia', arosa: 'arousa', mahon: 'mao', ibiza: 'eivissa', ciudadela: 'ciutadella', fuenterrabia: 'hondarribia', mondragon: 'arrasate', vergara: 'bergara', oyarzun: 'oiartzun', guetaria: 'getaria', guecho: 'getxo', baracaldo: 'barakaldo', santurce: 'santurtzi', guernica: 'gernika', bermeo: 'bermeo', lequeitio: 'lekeitio', 'san baudilio': 'sant boi' };   // names in Spanish that the official list no longer has
+  const sound = k => k.replace(/ /g, '').replace(/^sant(?=[bcdfgjlmnpqrv])/, 'san').replace(/tx|ch/g, '%').replace(/tz/g, 's').replace(/h/g, '').replace(/ll/g, 'y').replace(/[vw]/g, 'b').replace(/qu(?=[ei])|k|c(?![ei])/g, 'k').replace(/[zc]/g, 's').replace(/gu(?=[ei])/g, 'g').replace(/g(?=[ei])/g, 'j').replace(/n(?=[pb])/g, 'm').replace(/y$/, 'i').replace(/(.)\1/g, '$1');
+  const ROW = [0, 0, 0].map(() => new Uint8Array(200));
+  function far(a, b, max) {   // how many letters are different; two that changed places count one
+    if (Math.abs(a.length - b.length) > max) { return 9; }
+    let [p2, p1, c] = ROW; const m = b.length; for (let j = 0; j <= m; j++) { p1[j] = j; }
+    for (let i = 1; i <= a.length; i++) {
+      const x = a.charCodeAt(i - 1); let low = c[0] = i; for (let j = 1; j <= m; j++) { const y = b.charCodeAt(j - 1); let v = p1[j - 1] + (x === y ? 0 : 1); if (p1[j] + 1 < v) { v = p1[j] + 1; } if (c[j - 1] + 1 < v) { v = c[j - 1] + 1; } if (i > 1 && j > 1 && x === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === y && p2[j - 2] + 1 < v) { v = p2[j - 2] + 1; } c[j] = v; if (v < low) { low = v; } }
+      if (low > max) { return 9; } const t = p2; p2 = p1; p1 = c; c = t;
+    }
+    return p1[b.length];
+  }
+  function alike(L, k) {   // when no name has those letters: the ones that sound the same, or have one or two letters wrong
+    const set = w => { let m = 0; for (let i = 0; i < w.length; i++) { m |= 1 << w.charCodeAt(i) % 31; } return m; }, bits = m => { let n = 0; while (m) { m &= m - 1; n++; } return n; };   // which letters it has: most names are put aside by this alone
+    k = k.replace(ART, ''); const s = sound(k), c = k.replace(/ /g, ''), C = set(c), max = c.length < 5 ? 0 : c.length < 9 ? 1 : 2, out = [];
+    for (const t of L) {
+      t.snd = t.snd || t.keys.map(x => { const w = x.replace(/ /g, ''); return [sound(x), w, set(w)]; }); let r = 9;
+      for (const [y, x, m] of t.snd) { r = Math.min(r, y === s ? 0 : s.length > 3 && y.startsWith(s) ? 1 : 9); if (max && r > 1 && x.length >= c.length - max && bits(C & ~m) <= max) { const d = far(c, x, max), e = c.length > 5 && x.length > c.length ? far(c, x.slice(0, c.length), max) : 9; r = Math.min(r, d <= max ? 1 + d : 9, e <= max ? 1.6 + e : 9); } }
+      if (r < 9) { r += t.of ? .5 : 0; out.push([r, -(t.pop || 0), t, r]); }
+    }
+    return out;
+  }
   async function find(q) {
+    q = q.slice(0, 90).replace(/^\s*(.+?)\s*[,(]\s*(el|la|los|las|els|les|lo|l|o|a|os|as|es|sa|ses)['’]?\s*\)?\s*$/i, '$1')   // 'Rozas, Las', 'Coruña (A)'
+      .replace(/^\s*sta\.?\s+/i, 'Santa ').replace(/^\s*sto\.?\s+/i, 'Santo ').replace(/^\s*(?:st\.|s\.)\s*(?=\S)/i, 'San ');
     let k = flat(q), where = ''; if (!k) { return []; }
     const m = q.match(/^(.+?)[,(]\s*([^,)]+)\)?\s*$/); if (m && flat(m[1]) && flat(m[2])) { k = flat(m[1]); where = flat(m[2]); }   // 'Villanueva, Badajoz' or 'Villanueva (Badajoz)'
     k = CAST[k] || k;
-    const rank = t => { let r = 9; for (const x of t.keys) { r = Math.min(r, x === k ? 0 : x.startsWith(k + ' ') ? 1 : x.startsWith(k) ? 2 : (' ' + x).includes(' ' + k) ? 3 : k.length > 3 && x.includes(k) ? 5 : 9); } return r; };
+    const rank = t => { let r = 9; for (const x of t.keys) { if (!x.includes(k)) { continue; } r = Math.min(r, x === k ? 0 : x.startsWith(k + ' ') ? 1 : x.startsWith(k) ? 2 : (' ' + x).includes(' ' + k) ? 3 : k.length > 3 && x.includes(k) ? 5 : 9); } return r; };
     const here = t => !where || (' ' + flat(t.prov + ' ' + (t.ofName || ''))).includes(' ' + where), row = (t, add) => { const r = rank(t) + add; return [r, -(t.pop || 0), t, r - (r < 4 ? Math.min(2.3, Math.log10(1 + (t.pop || 0)) * .46) : 0)]; };   // many small places called Santiago come after Santiago de Compostela
     let L = (await list()).filter(here).map(t => row(t, 0));
     if (k.length > 2) { L = L.concat((await villages().catch(() => [])).filter(here).map(t => row(t, .5))); }
-    return L.filter(r => r[0] < 9).sort((a, b) => a[3] - b[3] || a[1] - b[1]).slice(0, 8).map(r => r[2]);
+    L = L.filter(r => r[0] < 9); if (/\S\/./.test(q) && !L.some(r => r[0] < 4.6)) { return find(q.split('/')[0]); } if (k.length > 3 && !L.some(r => r[0] < 4.6)) { let M = alike((await list()).filter(here), k); if (!M.length) { M = alike((small || []).filter(here), k); } L = M.concat(L.map(r => [r[0] + 5, r[1], r[2], r[3] + 5])); }
+    return L.sort((a, b) => a[3] - b[3] || a[1] - b[1]).slice(0, 8).map(r => r[2]);
   }
 
   // ---------- the houses. The shape of the file is told at the top of tools/pack.py
