@@ -3,7 +3,7 @@
 //
 //   TownData.list()         -> [{ id, name, slug (its address: it never changes), n, prov, lon, lat, pop, main, alt }]  the 8,132 municipalities. main = its main town when it has another name, alt = other names that lead there. n = buildings in the municipality, pop = people in 2026
 //   TownData.villages()     -> [{ id, name, n, prov, of, ofName, lon, lat, pop }]  other villages of a council (id '36049-010501', of = '36049'). n = buildings of its piece. A second file, 350 kB
-//   TownData.find(text)     -> at most 8 of both, the best first; looks in the villages only when the text has 3 letters or more
+//   TownData.find(text)     -> at most 8 of both, the best first; looks in the villages only when the text has 3 letters or more. The search is in names.js. near: true = nothing has that name, these are written nearly the same
 //   TownData.buildings(id)  -> the houses of the round piece: [{ ref, year (0 = no year we trust: it stands from the first second), reg (the year of the register), why ('' | 'bulk' | 'name' | 'odd'), mon, use, ruin, homes, floors, guess, top, polys: [[Float64Array lon,lat,...]], lon, lat }]
 //                              floors: above the ground, from the land register; guess true = ours, not the register's; floors 0 = everything is under the ground
 //                              top: how many floors higher its highest part goes (a tower, a lift house). The array also has .centre { lon, lat, R }, .name, .id, .capital,
@@ -21,66 +21,22 @@
     y1956: ['wms/pnoa-historico', 'AMS_1956-1957'], today: ['wms-inspire/pnoa-ma', 'OI.OrthoimageCoverage']
   };
   const USES = ['', '1_residential', '2_agriculture', '3_industrial', '4_1_office', '4_2_retail', '4_3_publicServices', '5_ancillary'];
-  const flat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), KY = 110574;
+  const KY = 110574;
   const got = new Map();   // one request each, kept; a failed one can be asked for again
   function json(u) { if (!got.has(u)) { got.set(u, fetch(PACK + u).then(r => { if (!r.ok) { throw new Error(u + ' ' + r.status); } return r.json(); }).catch(e => { got.delete(u); throw e; })); } return got.get(u); }
 
-  // ---------- the names
-  let towns = null, small = null;
-  const ART = /^(el|la|los|las|els|les|l|o|a|os|as|es|sa|ses|n|en) /;
-  function keys(name) {   // 'Elx/Elche' answers to both; 'La Selva del Camp' also to 'selva del camp'
-    const a = name.split(/[/|]/).map(flat); return [...new Set(a.concat(a.map(k => k.replace(ART, '')), flat(name.split('|')[0])))];
-  }
-  async function list() {
-    if (!towns) { const j = await json('index.json'); towns = j.t.map(a => ({ id: a[0], name: a[1], n: a[2], pop: a[3], lon: a[4], lat: a[5], prov: j.prov[a[0].slice(0, 2)], main: a[7] ? a[6] : '', alt: [a[6], ...(a[8] || '').split('|')].filter(Boolean), keys: keys([a[1], a[6], a[8]].filter(Boolean).join('|')) })); }
-    if (!towns[0].slug) {   // the same rule as make_pages.py; 'slug' in index.json: the ones whose name changed keep the address of the old name
-      const old = (await json('index.json')).slug || {}, s = x => flat(x).replace(/ /g, '-'), n = new Map(); for (const t of towns) { if (!old[t.id]) { const k = s(t.name); n.set(k, (n.get(k) || 0) + 1); } }
-      const near = p => s(/^Araba/.test(p) ? p : p.split('/')[0]); for (const t of towns) { const k = s(t.name); t.slug = old[t.id] || (n.get(k) > 1 ? k + '-' + near(t.prov) : k); }
+  // ---------- the names: names.js, the same search for these pages and for Teselo (enciende/site/names.js is the one to edit, the copy stands next to this file)
+  let towns = null, asked = null;
+  function names() {
+    if (!asked) {
+      asked = root.TownNames ? Promise.resolve(root.TownNames.book(json)) : new Promise((ok, no) => {
+        const s = document.createElement('script'); s.src = BASE + 'names.js'; s.onload = () => ok(root.TownNames.book(json)); s.onerror = () => { s.remove(); no(new Error('names.js')); }; document.head.append(s);
+      });
+      asked.catch(() => { asked = null; });
     }
-    return towns;
+    return asked;
   }
-  async function villages() {
-    if (!small) {
-      const [j, l] = await Promise.all([json('villages.json'), list()]), by = new Map(l.map(t => [t.id, t])); small = [];
-      for (const ine in j) { const o = by.get(ine); if (!o) { continue; } for (const a of j[ine]) { small.push({ id: ine + '-' + a[0], name: a[1], n: a[2], pop: a[3], lon: a[4], lat: a[5], prov: o.prov, of: ine, ofName: o.name, keys: keys(a[1]) }); } }
-    }
-    return small;
-  }
-  const CAST = { coruna: 'a coruna', 'la coruna': 'a coruna', lerida: 'lleida', gerona: 'girona', orense: 'ourense', poyo: 'poio', villagarcia: 'vilagarcia', 'villagarcia de arosa': 'vilagarcia de arousa', rianjo: 'rianxo', ribadavia: 'ribadavia', arosa: 'arousa', mahon: 'mao', ibiza: 'eivissa', ciudadela: 'ciutadella', fuenterrabia: 'hondarribia', mondragon: 'arrasate', vergara: 'bergara', oyarzun: 'oiartzun', guetaria: 'getaria', guecho: 'getxo', baracaldo: 'barakaldo', santurce: 'santurtzi', guernica: 'gernika', bermeo: 'bermeo', lequeitio: 'lekeitio', 'san baudilio': 'sant boi' };   // names in Spanish that the official list no longer has
-  const sound = k => k.replace(/ /g, '').replace(/^sant(?=[bcdfgjlmnpqrv])/, 'san').replace(/tx|ch/g, '%').replace(/tz/g, 's').replace(/h/g, '').replace(/ll/g, 'y').replace(/[vw]/g, 'b').replace(/qu(?=[ei])|k|c(?![ei])/g, 'k').replace(/[zc]/g, 's').replace(/gu(?=[ei])/g, 'g').replace(/g(?=[ei])/g, 'j').replace(/n(?=[pb])/g, 'm').replace(/y$/, 'i').replace(/(.)\1/g, '$1');
-  const ROW = [0, 0, 0].map(() => new Uint8Array(200));
-  function far(a, b, max) {   // how many letters are different; two that changed places count one
-    if (Math.abs(a.length - b.length) > max) { return 9; }
-    let [p2, p1, c] = ROW; const m = b.length; for (let j = 0; j <= m; j++) { p1[j] = j; }
-    for (let i = 1; i <= a.length; i++) {
-      const x = a.charCodeAt(i - 1); let low = c[0] = i; for (let j = 1; j <= m; j++) { const y = b.charCodeAt(j - 1); let v = p1[j - 1] + (x === y ? 0 : 1); if (p1[j] + 1 < v) { v = p1[j] + 1; } if (c[j - 1] + 1 < v) { v = c[j - 1] + 1; } if (i > 1 && j > 1 && x === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === y && p2[j - 2] + 1 < v) { v = p2[j - 2] + 1; } c[j] = v; if (v < low) { low = v; } }
-      if (low > max) { return 9; } const t = p2; p2 = p1; p1 = c; c = t;
-    }
-    return p1[b.length];
-  }
-  function alike(L, k) {   // when no name has those letters: the ones that sound the same, or have one or two letters wrong
-    const set = w => { let m = 0; for (let i = 0; i < w.length; i++) { m |= 1 << w.charCodeAt(i) % 31; } return m; }, bits = m => { let n = 0; while (m) { m &= m - 1; n++; } return n; };   // which letters it has: most names are put aside by this alone
-    k = k.replace(ART, ''); const s = sound(k), c = k.replace(/ /g, ''), C = set(c), max = c.length < 5 ? 0 : c.length < 9 ? 1 : 2, out = [];
-    for (const t of L) {
-      t.snd = t.snd || t.keys.map(x => { const w = x.replace(/ /g, ''); return [sound(x), w, set(w)]; }); let r = 9;
-      for (const [y, x, m] of t.snd) { r = Math.min(r, y === s ? 0 : s.length > 3 && y.startsWith(s) ? 1 : 9); if (max && r > 1 && x.length >= c.length - max && bits(C & ~m) <= max) { const d = far(c, x, max), e = c.length > 5 && x.length > c.length ? far(c, x.slice(0, c.length), max) : 9; r = Math.min(r, d <= max ? 1 + d : 9, e <= max ? 1.6 + e : 9); } }
-      if (r < 9) { r += t.of ? .5 : 0; out.push([r, -(t.pop || 0), t, r]); }
-    }
-    return out;
-  }
-  async function find(q) {
-    q = q.slice(0, 90).replace(/^\s*(.+?)\s*[,(]\s*(el|la|los|las|els|les|lo|l|o|a|os|as|es|sa|ses)['’]?\s*\)?\s*$/i, '$1')   // 'Rozas, Las', 'Coruña (A)'
-      .replace(/^\s*sta\.?\s+/i, 'Santa ').replace(/^\s*sto\.?\s+/i, 'Santo ').replace(/^\s*(?:st\.|s\.)\s*(?=\S)/i, 'San ');
-    let k = flat(q), where = ''; if (!k) { return []; }
-    const m = q.match(/^(.+?)[,(]\s*([^,)]+)\)?\s*$/); if (m && flat(m[1]) && flat(m[2])) { k = flat(m[1]); where = flat(m[2]); }   // 'Villanueva, Badajoz' or 'Villanueva (Badajoz)'
-    k = CAST[k] || k;
-    const rank = t => { let r = 9; for (const x of t.keys) { if (!x.includes(k)) { continue; } r = Math.min(r, x === k ? 0 : x.startsWith(k + ' ') ? 1 : x.startsWith(k) ? 2 : (' ' + x).includes(' ' + k) ? 3 : k.length > 3 && x.includes(k) ? 5 : 9); } return r; };
-    const here = t => !where || (' ' + flat(t.prov + ' ' + (t.ofName || ''))).includes(' ' + where), row = (t, add) => { const r = rank(t) + add; return [r, -(t.pop || 0), t, r - (r < 4 ? Math.min(2.3, Math.log10(1 + (t.pop || 0)) * .46) : 0)]; };   // many small places called Santiago come after Santiago de Compostela
-    let L = (await list()).filter(here).map(t => row(t, 0));
-    if (k.length > 2) { L = L.concat((await villages().catch(() => [])).filter(here).map(t => row(t, .5))); }
-    L = L.filter(r => r[0] < 9); if (/\S\/./.test(q) && !L.some(r => r[0] < 4.6)) { return find(q.split('/')[0]); } if (k.length > 3 && !L.some(r => r[0] < 4.6)) { let M = alike((await list()).filter(here), k); if (!M.length) { M = alike((small || []).filter(here), k); } L = M.concat(L.map(r => [r[0] + 5, r[1], r[2], r[3] + 5])); }
-    return L.sort((a, b) => a[3] - b[3] || a[1] - b[1]).slice(0, 8).map(r => r[2]);
-  }
+  const list = async () => { towns = await (await names()).list(); return towns; }, villages = async () => (await names()).villages(), find = async (q, o) => (await names()).find(q, o);
 
   // ---------- the houses. The shape of the file is told at the top of tools/pack.py
   async function buildings(id) {
