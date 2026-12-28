@@ -385,11 +385,11 @@
 12007;Alfondeguilla;Castellón;876;561;1954
 43009;Alforja;Tarragona;2086;1327;
 50019;Alforque;Zaragoza;64;206;1934
-27002;Alfoz;Lugo;1465;2501;1953
 09011;Alfoz de Bricia;Burgos;69;521;
 39001;Alfoz de Lloredo;Cantabria;2533;1586;1956
 09907;Alfoz de Quintanadueñas;Burgos;2184;820;1966
 09012;Alfoz de Santa Gadea;Burgos;100;247;1911
+27002;Alfoz do Castrodouro;Lugo;1465;2501;1953
 41007;Algaba, La;Sevilla;16972;4800;1982
 24002;Algadefe;León;326;349;1943
 07004;Algaida;Illes Balears;6516;4137;1949
@@ -1646,7 +1646,7 @@
 37077;Campo de Peñaranda, El;Salamanca;249;366;1970
 40039;Campo de San Pedro;Segovia;250;585;1960
 24033;Campo de Villavidel;León;209;359;1955
-36007;Campo Lameiro;Pontevedra;1652;1296;1950
+36007;Campo Lameiro, O;Pontevedra;1652;1296;1950
 10043;Campo Lugar;Cáceres;804;1022;
 28033;Campo Real;Madrid;7229;2051;1983
 21019;Campofrío;Huelva;747;877;1959
@@ -1684,7 +1684,7 @@
 08040;Canet de Mar;Barcelona;15408;2805;1963
 12036;Canet lo Roig;Castellón;723;960;1947
 22078;Canfranc;Huesca;625;217;
-36008;Cangas;Pontevedra;26754;9768;1971
+36008;Cangas de Morrazo;Pontevedra;26754;9768;1971
 33012;Cangas de Onís;Asturias;6511;3748;1944
 33011;Cangas del Narcea;Asturias;11181;6009;1933
 09067;Canicosa de la Sierra;Burgos;409;536;1956
@@ -1694,6 +1694,7 @@
 29034;Canillas de Albaida;Málaga;794;932;1976
 47034;Canillas de Esgueva;Valladolid;69;260;1924
 26039;Canillas de Río Tuerto;La Rioja;43;188;1932
+36009;Caniza, A;Pontevedra;5014;4229;1948
 04030;Canjáyar;Almería;1186;1416;1949
 43907;Canonja, La;Tarragona;6007;961;1959
 08041;Canovelles;Barcelona;17470;2232;1976
@@ -1734,7 +1735,6 @@
 16052;Cañete;Cuenca;900;905;1962
 14014;Cañete de las Torres;Córdoba;2752;1864;1972
 29035;Cañete la Real;Málaga;1551;1598;1970
-36009;Cañiza, A;Pontevedra;5014;4229;1948
 49034;Cañizal;Zamora;393;743;1948
 19066;Cañizar;Guadalajara;83;226;1941
 44063;Cañizar del Olivar;Teruel;108;262;1924
@@ -2026,7 +2026,7 @@
 09090;Castrillo Mota de Judíos;Burgos;49;169;
 47039;Castrillo-Tejeriego;Valladolid;155;243;1917
 33016;Castrillón;Asturias;22008;4952;1953
-32023;Castro Caldelas;Ourense;1231;3011;
+32023;Castro de Caldelas, O;Ourense;1231;3011;
 04033;Castro de Filabres;Almería;104;214;1930
 40047;Castro de Fuentidueña;Segovia;42;220;1954
 27010;Castro de Rei;Lugo;4986;4911;1962
@@ -2114,7 +2114,7 @@
 08268;Cercs;Barcelona;1249;553;1962
 46096;Cerdà;Valencia;371;174;1940
 08266;Cerdanyola del Vallès;Barcelona;58959;4845;1971
-36902;Cerdedo-Cotobade;Pontevedra;5667;4726;1943
+36902;Cerdedo Cotobade;Pontevedra;5667;4726;1943
 15025;Cerdido;A Coruña;1004;1005;
 37099;Cereceda de la Sierra;Salamanca;56;248;1925
 49046;Cerecinos de Campos;Zamora;222;496;1933
@@ -4300,7 +4300,7 @@
 12077;Moncofa;Castellón;9024;2893;1976
 29073;Monda;Málaga;2900;1877;1984
 36030;Mondariz;Pontevedra;4470;3361;
-36031;Mondariz-Balneario;Pontevedra;748;383;1953
+36031;Mondariz Balneario;Pontevedra;748;383;1953
 19192;Mondéjar;Guadalajara;2895;1665;1966
 27030;Mondoñedo;Lugo;3320;4201;1912
 50170;Monegrillo;Zaragoza;370;477;1942
@@ -4698,7 +4698,7 @@
 50190;Novallas;Zaragoza;887;700;1949
 03093;Novelda;Alicante;27115;7735;1966
 45118;Novés;Toledo;3664;2095;1982
-46180;Novetlè;Valencia;871;;
+46180;Novetlè;Valencia;871;424;
 42132;Noviercas;Soria;142;373;1951
 50191;Novillas;Zaragoza;491;483;
 03094;Nucia, la;Alicante;19373;5088;1979
@@ -4894,7 +4894,7 @@
 15062;Outes;A Coruña;5987;5268;1955
 33044;Oviedo;Asturias;225774;18511;1953
 01043;Oyón-Oion;Araba/Álava;3527;2124;1961
-15902;Oza-Cesuras;A Coruña;5201;4357;1949
+15902;Oza Cesuras;A Coruña;5201;4357;1949
 08154;Pacs del Penedès;Barcelona;914;427;1962
 15064;Paderne;A Coruña;2488;1924;1954
 32055;Paderne de Allariz;Ourense;1364;2529;1937
@@ -4927,7 +4927,7 @@
 37228;Palaciosrubios;Salamanca;278;491;
 08155;Palafolls;Barcelona;10101;2556;1982
 17117;Palafrugell;Girona;24800;7516;1966
-17118;Palamós;Girona;19314;3967;1966
+17118;Palamós i Sant Joan;Girona;19314;3967;1966
 12087;Palanques;Castellón;34;139;1913
 27040;Palas de Rei;Lugo;3231;5320;1947
 25158;Palau d'Anglesola, El;Lleida;2224;981;1964
@@ -5019,7 +5019,7 @@
 38027;Paso, El;Santa Cruz de Tenerife;8332;4104;1971
 43101;Passanant i Belltall;Tarragona;145;458;1903
 37233;Pastores;Salamanca;54;126;1944
-27044;Pastoriza, A;Lugo;2778;3557;1953
+27044;Pastoriza;Lugo;2778;3557;1953
 19212;Pastrana;Guadalajara;985;1132;
 50203;Pastriz;Zaragoza;1344;825;
 46190;Paterna;Valencia;77165;8971;1973
@@ -5349,7 +5349,7 @@
 42140;Portillo de Soria;Soria;11;71;
 45134;Portillo de Toledo;Toledo;2469;1210;
 49162;Porto;Zamora;147;725;
-15071;Porto do Son;A Coruña;9031;5668;1965
+15071;Porto do Son, O;A Coruña;9031;5668;1965
 27049;Portomarín;Lugo;1245;1863;1947
 48078;Portugalete;Bizkaia;44852;2398;1962
 18163;Pórtugos;Granada;370;399;1960
@@ -5605,7 +5605,7 @@
 46208;Rafelcofer;Valencia;1467;738;1951
 46209;Rafelguaraf;Valencia;2436;1653;1969
 03110;Ràfol d'Almúnia, el;Alicante;756;707;1977
-46210;Ráfol de Salem;Valencia;476;319;
+46210;Ràfol de Salem, El;Valencia;476;319;
 37265;Rágama;Salamanca;185;332;1953
 04077;Rágol;Almería;289;449;1964
 32067;Rairiz de Veiga;Ourense;1133;2010;
@@ -5710,7 +5710,7 @@
 27052;Ribas de Sil;Lugo;887;2291;1940
 28122;Ribatejada;Madrid;937;660;1977
 15073;Ribeira;A Coruña;27136;9590;1965
-27053;Ribeira de Piquín;Lugo;530;1025;1921
+27053;Ribeira de Piquín, A;Lugo;530;1025;1921
 01047;Ribera Baja/Erriberabeitia;Araba/Álava;1484;1178;1971
 25905;Ribera d'Ondara;Lleida;429;497;1911
 25185;Ribera d'Urgellet;Lleida;1016;899;1938
@@ -5748,7 +5748,7 @@
 39063;Rionansa;Cantabria;1029;1756;
 49177;Rionegro del Puente;Zamora;221;858;1943
 02067;Riópar;Albacete;1356;1627;1968
-32071;Riós;Ourense;1372;3391;1945
+32071;Riós, O;Ourense;1372;3391;1945
 33058;Riosa;Asturias;1716;1100;1947
 42158;Rioseco de Soria;Soria;130;333;1941
 24133;Rioseco de Tapia;León;386;760;
@@ -7111,14 +7111,14 @@
 20077;Urretxu;Gipuzkoa;6746;1038;
 50270;Urriés;Zaragoza;49;169;
 31244;Urroz;Navarra;182;186;
-31243;Urroz-Villa;Navarra;404;213;
+31243;Urroz Villa/Urrotz;Navarra;404;213;
 47178;Urueña;Valladolid;201;319;1924
 40210;Urueñas;Segovia;102;326;1953
 26160;Uruñuela;La Rioja;1026;780;1970
 17206;Urús;Girona;195;136;1953
 31245;Urzainqui/Urzainki;Navarra;76;91;
 06136;Usagre;Badajoz;1665;1705;1958
-48916;Usansolo;Bizkaia;4612;;
+48916;Usansolo;Bizkaia;4612;525;1972
 50271;Used;Zaragoza;240;668;
 12122;Useres, les/Useras;Castellón;985;1601;1939
 20073;Usurbil;Gipuzkoa;6468;2040;
@@ -8135,6 +8135,5 @@
 Habitantes y nombres: INE, cifras oficiales de población a 1 de enero de 2026.
 "Edificios y años: Dirección General del Catastro (CC BY 4.0); Diputación Foral de Álava (CC BY 4.0), Diputación Foral de Bizkaia, Diputación Foral de Gipuzkoa (CC BY-SA 4.0) y Gobierno de Navarra (CC BY 4.0). Solo cuentan los edificios que siguen en pie."
 El año medio falta donde menos de 80 de cada 100 edificios tienen año, o donde muchos años del registro son dudosos.
-Sin edificios: Novetlè y Usansolo. Los datos de edificios que usamos no los traen.
 Puedes usar esta lista citando las fuentes y cesio.es/pueblos: licencia CC BY 4.0 (la de Gipuzkoa, CC BY-SA 4.0).
 https://cesio.es/pueblos/todos/

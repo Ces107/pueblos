@@ -1,7 +1,7 @@
 // Everything a town is made of. Our own files (made by tools/pack.py and tools/facts.py, next to this file): pack/index.json, pack/villages.json, pack/<pp>/<id>.bin, pack/<pp>/<ine>.json
 // Old maps and photos come from the IGN and the relief from the Terrarium tiles, asked for by the page itself.
 //
-//   TownData.list()         -> [{ id, name, n, prov, lon, lat, pop, main, alt }]  the 8,130 municipalities. main = its main town when it has another name, alt = other names that lead there. n = buildings in the municipality, pop = people in 2026
+//   TownData.list()         -> [{ id, name, slug (its address: it never changes), n, prov, lon, lat, pop, main, alt }]  the 8,132 municipalities. main = its main town when it has another name, alt = other names that lead there. n = buildings in the municipality, pop = people in 2026
 //   TownData.villages()     -> [{ id, name, n, prov, of, ofName, lon, lat, pop }]  other villages of a council (id '36049-010501', of = '36049'). n = buildings of its piece. A second file, 350 kB
 //   TownData.find(text)     -> at most 8 of both, the best first; looks in the villages only when the text has 3 letters or more
 //   TownData.buildings(id)  -> the houses of the round piece: [{ ref, year (0 = no year we trust: it stands from the first second), reg (the year of the register), why ('' | 'bulk' | 'name' | 'odd'), mon, use, ruin, homes, floors, guess, top, polys: [[Float64Array lon,lat,...]], lon, lat }]
@@ -33,6 +33,10 @@
   }
   async function list() {
     if (!towns) { const j = await json('index.json'); towns = j.t.map(a => ({ id: a[0], name: a[1], n: a[2], pop: a[3], lon: a[4], lat: a[5], prov: j.prov[a[0].slice(0, 2)], main: a[7] ? a[6] : '', alt: [a[6], ...(a[8] || '').split('|')].filter(Boolean), keys: keys([a[1], a[6], a[8]].filter(Boolean).join('|')) })); }
+    if (!towns[0].slug) {   // the same rule as make_pages.py; 'slug' in index.json: the ones whose name changed keep the address of the old name
+      const old = (await json('index.json')).slug || {}, s = x => flat(x).replace(/ /g, '-'), n = new Map(); for (const t of towns) { if (!old[t.id]) { const k = s(t.name); n.set(k, (n.get(k) || 0) + 1); } }
+      const near = p => s(/^Araba/.test(p) ? p : p.split('/')[0]); for (const t of towns) { const k = s(t.name); t.slug = old[t.id] || (n.get(k) > 1 ? k + '-' + near(t.prov) : k); }
+    }
     return towns;
   }
   async function villages() {

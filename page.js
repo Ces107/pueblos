@@ -97,9 +97,8 @@
   }
   async function load() {
     if (towns) { return towns; }
-    const l = (await TownData.list()).filter(t => !(t.id.slice(0, 2) > '52')).map(t => seed && t.id === seed.id ? Object.assign(seed, t) : t), seen = new Map(); byId = new Map(); l.forEach(ready);
-    for (const t of l) { if (!t.of) { const s = slugOf(t.name); seen.set(s, (seen.get(s) || 0) + 1); } }
-    bySlug = new Map(); for (const t of l) { if (!t.of) { const s = slugOf(t.name); t.slug = seen.get(s) > 1 ? s + '-' + slugOf(t.prov) : s; bySlug.set(t.slug, t); } }
+    const l = (await TownData.list()).filter(t => !(t.id.slice(0, 2) > '52')).map(t => seed && t.id === seed.id ? Object.assign(seed, t) : t); byId = new Map(); l.forEach(ready);
+    bySlug = new Map(); for (const t of l) { if (!t.of) { bySlug.set(t.slug, t); } }   // the address comes from data.js: it stays when a town changes its name
     return (towns = l);
   }
   async function loadAll() {   // the 20,000 villages that belong to another council come in a second file
