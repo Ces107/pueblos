@@ -10,7 +10,7 @@
   // ---------- every line, Spanish and English
   const W = {
     h1: ['Mira crecer tu pueblo, casa a casa', 'Watch a Spanish town grow, house by house'],
-    lead: ['Cada edificio aparece en el año en que se construyó.', 'Every building appears in the year it was built.'],
+    lead: ['Cada edificio aparece en el año en que se construyó, sobre el mapa o la foto aérea de entonces.', 'Every building appears in the year it was built, over the map or the aerial photo of the time.'],
     ph: ['Tu pueblo o el de tus abuelos', 'Your family’s town in Spain'],
     none: ['No encontramos ese nombre. Prueba con el del ayuntamiento.', 'We cannot find that name. Try the name of its town council.'],
     listErr: ['No se ha podido cargar la lista de pueblos. Comprueba la conexión y vuelve a escribir.', 'The list of towns did not load. Check your connection and type again.'],
