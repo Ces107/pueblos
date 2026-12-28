@@ -1,0 +1,75 @@
+﻿Código INE;Municipio;Provincia;Habitantes 2026;Edificios;Año medio de sus edificios
+07002;Alaior;Illes Balears;10274;4906;1954
+07001;Alaró;Illes Balears;6279;2579;1941
+07003;Alcúdia;Illes Balears;22293;5839;1972
+07004;Algaida;Illes Balears;6516;4137;1949
+07005;Andratx;Illes Balears;12530;6103;1956
+07901;Ariany;Illes Balears;1103;983;1951
+07006;Artà;Illes Balears;8972;5463;1960
+07007;Banyalbufar;Illes Balears;579;652;1935
+07008;Binissalem;Illes Balears;9397;3510;1963
+07009;Búger;Illes Balears;1227;913;1949
+07010;Bunyola;Illes Balears;7669;3175;1965
+07011;Calvià;Illes Balears;54378;9379;1977
+07012;Campanet;Illes Balears;2883;1891;1945
+07013;Campos;Illes Balears;12666;7742;1960
+07014;Capdepera;Illes Balears;13400;4602;1968
+07064;Castell, Es;Illes Balears;7824;2457;1962
+07015;Ciutadella de Menorca;Illes Balears;32746;10734;1966
+07016;Consell;Illes Balears;4545;1613;1965
+07017;Costitx;Illes Balears;1612;1223;1948
+07018;Deià;Illes Balears;721;686;1926
+07026;Eivissa;Illes Balears;55205;3108;1955
+07019;Escorca;Illes Balears;200;224;1945
+07020;Esporles;Illes Balears;5363;2040;
+07021;Estellencs;Illes Balears;350;469;1915
+07022;Felanitx;Illes Balears;19504;9919;1951
+07023;Ferreries;Illes Balears;5245;1317;1970
+07024;Formentera;Illes Balears;11897;3859;1974
+07025;Fornalutx;Illes Balears;725;755;1947
+07027;Inca;Illes Balears;36561;7134;1956
+07028;Lloret de Vistalegre;Illes Balears;1750;997;1940
+07029;Lloseta;Illes Balears;6605;2092;1954
+07030;Llubí;Illes Balears;2666;2135;1950
+07031;Llucmajor;Illes Balears;40860;13029;1958
+07033;Manacor;Illes Balears;49785;18390;1963
+07034;Mancor de la Vall;Illes Balears;1691;786;1944
+07032;Maó;Illes Balears;30408;7822;1951
+07035;Maria de la Salut;Illes Balears;2533;1878;
+07036;Marratxí;Illes Balears;40788;9966;1985
+07037;Mercadal, Es;Illes Balears;6664;3044;1971
+07902;Migjorn Gran, Es;Illes Balears;1799;845;1955
+07038;Montuïri;Illes Balears;3377;2408;1952
+07039;Muro;Illes Balears;8628;4942;1953
+07040;Palma;Illes Balears;437705;39481;1960
+07041;Petra;Illes Balears;3297;2813;1951
+07044;Pobla, Sa;Illes Balears;15357;5762;1960
+07042;Pollença;Illes Balears;17745;7935;1968
+07043;Porreres;Illes Balears;6023;3620;1934
+07045;Puigpunyent;Illes Balears;2061;1206;1954
+07059;Salines, Ses;Illes Balears;5335;2593;1966
+07046;Sant Antoni de Portmany;Illes Balears;30079;5707;1963
+07049;Sant Joan;Illes Balears;2451;2207;1955
+07050;Sant Joan de Labritja;Illes Balears;7265;2686;1956
+07048;Sant Josep de sa Talaia;Illes Balears;30044;8911;1977
+07051;Sant Llorenç des Cardassar;Illes Balears;9427;4260;1968
+07052;Sant Lluís;Illes Balears;7386;4737;1972
+07053;Santa Eugènia;Illes Balears;1953;1192;1944
+07054;Santa Eulària des Riu;Illes Balears;43245;9856;1977
+07055;Santa Margalida;Illes Balears;14447;5620;1965
+07056;Santa María del Camí;Illes Balears;7875;2928;1964
+07057;Santanyí;Illes Balears;13137;8903;1972
+07058;Selva;Illes Balears;4422;3069;1964
+07047;Sencelles;Illes Balears;4136;3170;1952
+07060;Sineu;Illes Balears;4668;2741;1937
+07061;Sóller;Illes Balears;14068;5536;1935
+07062;Son Servera;Illes Balears;12711;3890;1965
+07063;Valldemossa;Illes Balears;2053;1164;1942
+07065;Vilafranca de Bonany;Illes Balears;3981;1812;1955
+
+Habitantes y nombres: INE, cifras oficiales de población a 1 de enero de 2026.
+"Edificios y años: Dirección General del Catastro (CC BY 4.0); Diputación Foral de Álava (CC BY 4.0), Diputación Foral de Bizkaia, Diputación Foral de Gipuzkoa (CC BY-SA 4.0) y Gobierno de Navarra (CC BY 4.0). Solo cuentan los edificios que siguen en pie."
+El año medio falta donde menos de 80 de cada 100 edificios tienen año, o donde muchos años del registro son dudosos.
+Novetlè (Valencia) y Usansolo (Bizkaia) no llevan edificios: el Catastro que usamos no los da por separado.
+Puedes usar esta lista citando las fuentes y cesio.es/pueblos: licencia CC BY 4.0 (la de Gipuzkoa, CC BY-SA 4.0).
+https://cesio.es/pueblos/todos/

@@ -1,0 +1,53 @@
+﻿Código INE;Municipio;Provincia;Habitantes 2026;Edificios;Año medio de sus edificios
+30001;Abanilla;Murcia;6391;6323;1964
+30002;Abarán;Murcia;13341;5527;1966
+30003;Águilas;Murcia;38158;8659;1979
+30004;Albudeite;Murcia;1402;945;1971
+30005;Alcantarilla;Murcia;44000;6283;1977
+30902;Alcázares, Los;Murcia;21176;5366;1983
+30006;Aledo;Murcia;1136;1123;1981
+30007;Alguazas;Murcia;10626;3398;1980
+30008;Alhama de Murcia;Murcia;24636;8568;1974
+30009;Archena;Murcia;20431;6075;1975
+30010;Beniel;Murcia;11508;2391;1978
+30011;Blanca;Murcia;6929;3111;1966
+30012;Bullas;Murcia;12147;6206;1971
+30013;Calasparra;Murcia;10582;5003;1976
+30014;Campos del Río;Murcia;2195;1231;1953
+30015;Caravaca de la Cruz;Murcia;26482;10154;1965
+30016;Cartagena;Murcia;221398;53895;1967
+30017;Cehegín;Murcia;14783;8554;
+30018;Ceutí;Murcia;13326;3856;1985
+30019;Cieza;Murcia;35595;8524;1969
+30020;Fortuna;Murcia;11739;5824;1980
+30021;Fuente Álamo de Murcia;Murcia;19062;9747;
+30022;Jumilla;Murcia;27987;9759;1959
+30023;Librilla;Murcia;6049;3239;1979
+30024;Lorca;Murcia;99754;27884;1966
+30025;Lorquí;Murcia;8171;3165;1981
+30026;Mazarrón;Murcia;36035;10578;1979
+30027;Molina de Segura;Murcia;80010;17448;1985
+30028;Moratalla;Murcia;7469;6386;1951
+30029;Mula;Murcia;18296;7443;1964
+30030;Murcia;Murcia;486453;81608;1974
+30031;Ojós;Murcia;545;749;1968
+30032;Pliego;Murcia;4092;2604;1968
+30033;Puerto Lumbreras;Murcia;17938;5697;1981
+30034;Ricote;Murcia;1193;1893;1955
+30035;San Javier;Murcia;37460;11037;1984
+30036;San Pedro del Pinatar;Murcia;30570;9429;1982
+30901;Santomera;Murcia;16583;3707;1979
+30037;Torre-Pacheco;Murcia;42521;11677;1982
+30038;Torres de Cotillas, Las;Murcia;22877;8043;1982
+30039;Totana;Murcia;33412;11383;1970
+30040;Ulea;Murcia;924;979;1967
+30041;Unión, La;Murcia;21559;4597;1960
+30042;Villanueva del Río Segura;Murcia;4202;1518;1977
+30043;Yecla;Murcia;37189;11161;1974
+
+Habitantes y nombres: INE, cifras oficiales de población a 1 de enero de 2026.
+"Edificios y años: Dirección General del Catastro (CC BY 4.0); Diputación Foral de Álava (CC BY 4.0), Diputación Foral de Bizkaia, Diputación Foral de Gipuzkoa (CC BY-SA 4.0) y Gobierno de Navarra (CC BY 4.0). Solo cuentan los edificios que siguen en pie."
+El año medio falta donde menos de 80 de cada 100 edificios tienen año, o donde muchos años del registro son dudosos.
+Novetlè (Valencia) y Usansolo (Bizkaia) no llevan edificios: el Catastro que usamos no los da por separado.
+Puedes usar esta lista citando las fuentes y cesio.es/pueblos: licencia CC BY 4.0 (la de Gipuzkoa, CC BY-SA 4.0).
+https://cesio.es/pueblos/todos/

@@ -1,0 +1,42 @@
+﻿Código INE;Municipio;Provincia;Habitantes 2026;Edificios;Año medio de sus edificios
+35001;Agaete;Las Palmas;5719;1883;1954
+35002;Agüimes;Las Palmas;34471;8638;1986
+35020;Aldea de San Nicolás, La;Las Palmas;7394;3827;1968
+35003;Antigua;Las Palmas;14497;3265;1989
+35004;Arrecife;Las Palmas;71537;10320;1982
+35005;Artenara;Las Palmas;1009;746;
+35006;Arucas;Las Palmas;39330;10341;1967
+35007;Betancuria;Las Palmas;824;518;1976
+35008;Firgas;Las Palmas;7884;3310;1976
+35009;Gáldar;Las Palmas;25062;7876;1971
+35010;Haría;Las Palmas;5685;3532;1970
+35011;Ingenio;Las Palmas;33039;9406;1979
+35012;Mogán;Las Palmas;21337;3930;1978
+35013;Moya;Las Palmas;8018;3984;1967
+35014;Oliva, La;Las Palmas;30500;4840;1992
+35015;Pájara;Las Palmas;21887;2681;1981
+35016;Palmas de Gran Canaria, Las;Las Palmas;384340;41854;1967
+35017;Puerto del Rosario;Las Palmas;46813;7837;1988
+35018;San Bartolomé;Las Palmas;19781;4270;1985
+35019;San Bartolomé de Tirajana;Las Palmas;54520;7761;1978
+35021;Santa Brígida;Las Palmas;18729;5735;1973
+35022;Santa Lucía de Tirajana;Las Palmas;79777;12481;1981
+35023;Santa María de Guía de Gran Canaria;Las Palmas;14498;5479;
+35024;Teguise;Las Palmas;24366;7313;1984
+35025;Tejeda;Las Palmas;1801;1752;1963
+35026;Telde;Las Palmas;104900;18303;1975
+35027;Teror;Las Palmas;13295;5806;1962
+35028;Tías;Las Palmas;21754;5160;1985
+35029;Tinajo;Las Palmas;7045;2689;1987
+35030;Tuineje;Las Palmas;17184;4854;1984
+35032;Valleseco;Las Palmas;3750;2650;1960
+35031;Valsequillo de Gran Canaria;Las Palmas;9887;4013;
+35033;Vega de San Mateo;Las Palmas;7933;4470;1969
+35034;Yaiza;Las Palmas;19436;3010;1989
+
+Habitantes y nombres: INE, cifras oficiales de población a 1 de enero de 2026.
+"Edificios y años: Dirección General del Catastro (CC BY 4.0); Diputación Foral de Álava (CC BY 4.0), Diputación Foral de Bizkaia, Diputación Foral de Gipuzkoa (CC BY-SA 4.0) y Gobierno de Navarra (CC BY 4.0). Solo cuentan los edificios que siguen en pie."
+El año medio falta donde menos de 80 de cada 100 edificios tienen año, o donde muchos años del registro son dudosos.
+Novetlè (Valencia) y Usansolo (Bizkaia) no llevan edificios: el Catastro que usamos no los da por separado.
+Puedes usar esta lista citando las fuentes y cesio.es/pueblos: licencia CC BY 4.0 (la de Gipuzkoa, CC BY-SA 4.0).
+https://cesio.es/pueblos/todos/

@@ -1,0 +1,86 @@
+﻿Código INE;Municipio;Provincia;Habitantes 2026;Edificios;Año medio de sus edificios
+33001;Allande;Asturias;1476;1819;1921
+33002;Aller;Asturias;10047;9462;1938
+33003;Amieva;Asturias;572;2502;
+33004;Avilés;Asturias;76111;6329;1957
+33005;Belmonte de Miranda;Asturias;1362;3379;1931
+33006;Bimenes;Asturias;1619;3208;
+33007;Boal;Asturias;1351;2249;1929
+33008;Cabrales;Asturias;1888;3562;1936
+33009;Cabranes;Asturias;1085;1441;1926
+33010;Candamo;Asturias;1910;1868;1939
+33012;Cangas de Onís;Asturias;6511;3748;1944
+33011;Cangas del Narcea;Asturias;11181;6009;1933
+33013;Caravia;Asturias;467;694;1944
+33014;Carreño;Asturias;10349;3768;1949
+33015;Caso;Asturias;1404;2099;1924
+33016;Castrillón;Asturias;22008;4952;1953
+33017;Castropol;Asturias;3156;3281;1942
+33018;Coaña;Asturias;3310;2079;1947
+33019;Colunga;Asturias;3168;4040;1939
+33020;Corvera de Asturias;Asturias;15988;3281;1964
+33021;Cudillero;Asturias;4854;4687;1945
+33022;Degaña;Asturias;745;655;1946
+33023;Franco, El;Asturias;3723;2226;1949
+33024;Gijón;Asturias;272039;23059;1968
+33025;Gozón;Asturias;10339;4561;1955
+33026;Grado;Asturias;9685;6658;1930
+33027;Grandas de Salime;Asturias;754;1038;1937
+33028;Ibias;Asturias;1068;1839;1933
+33029;Illano;Asturias;277;766;1927
+33030;Illas;Asturias;1053;808;1949
+33031;Langreo;Asturias;39369;10879;1948
+33032;Laviana;Asturias;12432;5827;1949
+33033;Lena;Asturias;10560;5155;1939
+33035;Llanera;Asturias;14299;4607;1965
+33036;Llanes;Asturias;13536;11340;1940
+33037;Mieres;Asturias;37023;13559;1942
+33038;Morcín;Asturias;2462;1882;1941
+33039;Muros de Nalón;Asturias;1982;1172;1953
+33040;Nava;Asturias;5283;4147;1948
+33041;Navia;Asturias;7946;2969;1946
+33042;Noreña;Asturias;5213;1275;1960
+33043;Onís;Asturias;744;1831;1939
+33044;Oviedo;Asturias;225774;18511;1953
+33045;Parres;Asturias;5197;4526;1929
+33046;Peñamellera Alta;Asturias;502;1310;1919
+33047;Peñamellera Baja;Asturias;1199;2101;1928
+33048;Pesoz;Asturias;133;329;1928
+33049;Piloña;Asturias;6745;9588;1935
+33050;Ponga;Asturias;542;2136;
+33051;Pravia;Asturias;7851;3958;1936
+33052;Proaza;Asturias;694;1081;1916
+33053;Quirós;Asturias;1126;4809;1944
+33054;Regueras, Las;Asturias;1875;1692;1947
+33055;Ribadedeva;Asturias;1674;1482;1942
+33056;Ribadesella;Asturias;5618;4156;1949
+33057;Ribera de Arriba;Asturias;1853;1099;1944
+33058;Riosa;Asturias;1716;1100;1947
+33059;Salas;Asturias;4798;4218;1924
+33061;San Martín de Oscos;Asturias;321;748;1931
+33060;San Martín del Rey Aurelio;Asturias;15912;6279;1945
+33063;San Tirso de Abres;Asturias;395;842;
+33062;Santa Eulalia de Oscos;Asturias;422;609;1932
+33064;Santo Adriano;Asturias;279;770;
+33065;Sariego;Asturias;1269;1118;1954
+33066;Siero;Asturias;53700;17503;1959
+33067;Sobrescobio;Asturias;835;1518;1917
+33068;Somiedo;Asturias;1028;2799;1936
+33069;Soto del Barco;Asturias;3835;2363;1949
+33070;Tapia de Casariego;Asturias;3570;2268;1945
+33071;Taramundi;Asturias;534;992;1930
+33072;Teverga;Asturias;1454;1880;1926
+33073;Tineo;Asturias;8582;8093;1931
+33034;Valdés;Asturias;10744;7631;1934
+33074;Vegadeo;Asturias;3974;2356;1936
+33075;Villanueva de Oscos;Asturias;247;446;1929
+33076;Villaviciosa;Asturias;15485;10972;1944
+33077;Villayón;Asturias;1043;1379;1931
+33078;Yernes y Tameza;Asturias;137;596;
+
+Habitantes y nombres: INE, cifras oficiales de población a 1 de enero de 2026.
+"Edificios y años: Dirección General del Catastro (CC BY 4.0); Diputación Foral de Álava (CC BY 4.0), Diputación Foral de Bizkaia, Diputación Foral de Gipuzkoa (CC BY-SA 4.0) y Gobierno de Navarra (CC BY 4.0). Solo cuentan los edificios que siguen en pie."
+El año medio falta donde menos de 80 de cada 100 edificios tienen año, o donde muchos años del registro son dudosos.
+Novetlè (Valencia) y Usansolo (Bizkaia) no llevan edificios: el Catastro que usamos no los da por separado.
+Puedes usar esta lista citando las fuentes y cesio.es/pueblos: licencia CC BY 4.0 (la de Gipuzkoa, CC BY-SA 4.0).
+https://cesio.es/pueblos/todos/

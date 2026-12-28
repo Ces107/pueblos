@@ -1,0 +1,75 @@
+﻿Código INE;Municipio;Provincia;Habitantes 2026;Edificios;Año medio de sus edificios
+27001;Abadín;Lugo;2222;3422;1941
+27002;Alfoz;Lugo;1465;2501;1953
+27003;Antas de Ulla;Lugo;1793;2879;1947
+27004;Baleira;Lugo;1085;1810;1947
+27901;Baralla;Lugo;2367;2763;1944
+27005;Barreiros;Lugo;3091;3663;1963
+27006;Becerreá;Lugo;2975;2877;1948
+27007;Begonte;Lugo;2874;3591;1958
+27008;Bóveda;Lugo;1373;1799;1944
+27902;Burela;Lugo;9884;1583;1971
+27009;Carballedo;Lugo;1974;3836;1943
+27010;Castro de Rei;Lugo;4986;4911;1962
+27011;Castroverde;Lugo;2489;2710;1927
+27012;Cervantes;Lugo;1116;2022;1949
+27013;Cervo;Lugo;4141;2296;1954
+27016;Chantada;Lugo;8260;8499;1943
+27014;Corgo, O;Lugo;3332;3462;1943
+27015;Cospeito;Lugo;4130;5069;1957
+27017;Folgoso do Courel;Lugo;864;2311;
+27018;Fonsagrada, A;Lugo;3015;4458;1941
+27019;Foz;Lugo;10351;4683;1954
+27020;Friol;Lugo;3613;4920;1957
+27022;Guitiriz;Lugo;5195;6029;1958
+27023;Guntín;Lugo;2469;3254;1950
+27024;Incio, O;Lugo;1489;2567;1923
+27026;Láncara;Lugo;2498;2436;1945
+27027;Lourenzá;Lugo;2065;2163;1934
+27028;Lugo;Lugo;101382;21744;1963
+27029;Meira;Lugo;1790;1272;1955
+27030;Mondoñedo;Lugo;3320;4201;1912
+27031;Monforte de Lemos;Lugo;19336;9765;1955
+27032;Monterroso;Lugo;3993;3733;1955
+27033;Muras;Lugo;573;1189;1935
+27034;Navia de Suarna;Lugo;989;1802;1939
+27035;Negueira de Muñiz;Lugo;226;366;1908
+27037;Nogais, As;Lugo;879;1329;1938
+27038;Ourol;Lugo;929;2038;1923
+27039;Outeiro de Rei;Lugo;5417;4978;1969
+27040;Palas de Rei;Lugo;3231;5320;1947
+27041;Pantón;Lugo;2369;4818;1939
+27042;Paradela;Lugo;1531;2452;1946
+27043;Páramo, O;Lugo;1244;1858;1945
+27044;Pastoriza, A;Lugo;2778;3557;1953
+27045;Pedrafita do Cebreiro;Lugo;858;1349;1944
+27047;Pobra do Brollón, A;Lugo;1521;2743;1939
+27046;Pol;Lugo;1535;2125;1945
+27048;Pontenova, A;Lugo;2073;2866;1938
+27049;Portomarín;Lugo;1245;1863;1947
+27050;Quiroga;Lugo;3070;5688;1928
+27056;Rábade;Lugo;1556;860;1959
+27051;Ribadeo;Lugo;10038;4572;1942
+27052;Ribas de Sil;Lugo;887;2291;1940
+27053;Ribeira de Piquín;Lugo;530;1025;1921
+27054;Riotorto;Lugo;1173;1861;1949
+27055;Samos;Lugo;1156;1931;1933
+27057;Sarria;Lugo;13954;6920;1949
+27058;Saviñao, O;Lugo;3461;5330;
+27059;Sober;Lugo;2077;4242;1935
+27060;Taboada;Lugo;2613;4267;1941
+27061;Trabada;Lugo;1067;1348;1949
+27062;Triacastela;Lugo;586;791;1934
+27063;Valadouro, O;Lugo;1884;2289;1940
+27064;Vicedo, O;Lugo;1525;1856;1942
+27065;Vilalba;Lugo;13868;9315;1955
+27066;Viveiro;Lugo;15187;6072;1939
+27021;Xermade;Lugo;1669;2446;1950
+27025;Xove;Lugo;3255;2177;1954
+
+Habitantes y nombres: INE, cifras oficiales de población a 1 de enero de 2026.
+"Edificios y años: Dirección General del Catastro (CC BY 4.0); Diputación Foral de Álava (CC BY 4.0), Diputación Foral de Bizkaia, Diputación Foral de Gipuzkoa (CC BY-SA 4.0) y Gobierno de Navarra (CC BY 4.0). Solo cuentan los edificios que siguen en pie."
+El año medio falta donde menos de 80 de cada 100 edificios tienen año, o donde muchos años del registro son dudosos.
+Novetlè (Valencia) y Usansolo (Bizkaia) no llevan edificios: el Catastro que usamos no los da por separado.
+Puedes usar esta lista citando las fuentes y cesio.es/pueblos: licencia CC BY 4.0 (la de Gipuzkoa, CC BY-SA 4.0).
+https://cesio.es/pueblos/todos/

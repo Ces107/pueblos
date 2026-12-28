@@ -1,0 +1,69 @@
+﻿Código INE;Municipio;Provincia;Habitantes 2026;Edificios;Año medio de sus edificios
+36020;Agolada;Pontevedra;2238;3571;1948
+36001;Arbo;Pontevedra;2616;2702;1939
+36003;Baiona;Pontevedra;12381;4102;1977
+36002;Barro;Pontevedra;3642;1761;1946
+36004;Bueu;Pontevedra;12054;4758;1960
+36005;Caldas de Reis;Pontevedra;9584;4389;1968
+36006;Cambados;Pontevedra;13795;5494;1968
+36007;Campo Lameiro;Pontevedra;1652;1296;1950
+36008;Cangas;Pontevedra;26754;9768;1971
+36009;Cañiza, A;Pontevedra;5014;4229;1948
+36010;Catoira;Pontevedra;3243;1660;1976
+36902;Cerdedo-Cotobade;Pontevedra;5667;4726;1943
+36013;Covelo;Pontevedra;2474;3108;1933
+36014;Crecente;Pontevedra;1924;2821;1938
+36015;Cuntis;Pontevedra;4483;3522;1947
+36016;Dozón;Pontevedra;942;1301;1947
+36017;Estrada, A;Pontevedra;20086;10848;1954
+36018;Forcarei;Pontevedra;3039;3405;1939
+36019;Fornelos de Montes;Pontevedra;1586;1282;1937
+36021;Gondomar;Pontevedra;15123;6710;1968
+36022;Grove, O;Pontevedra;10829;5169;1974
+36023;Guarda, A;Pontevedra;10067;3976;1969
+36901;Illa de Arousa, A;Pontevedra;4801;1930;1973
+36024;Lalín;Pontevedra;20229;9859;1961
+36025;Lama, A;Pontevedra;2421;2254;1935
+36026;Marín;Pontevedra;23889;6471;1967
+36027;Meaño;Pontevedra;5198;2254;1961
+36028;Meis;Pontevedra;4732;2364;1956
+36029;Moaña;Pontevedra;19322;6850;1968
+36030;Mondariz;Pontevedra;4470;3361;
+36031;Mondariz-Balneario;Pontevedra;748;383;1953
+36032;Moraña;Pontevedra;4118;2009;1943
+36033;Mos;Pontevedra;15253;6448;1972
+36034;Neves, As;Pontevedra;3674;4321;1959
+36035;Nigrán;Pontevedra;18186;7880;1977
+36036;Oia;Pontevedra;3050;2179;1978
+36037;Pazos de Borbén;Pontevedra;3013;1773;1961
+36041;Poio;Pontevedra;17336;5821;1969
+36043;Ponte Caldelas;Pontevedra;5580;3268;1947
+36042;Ponteareas;Pontevedra;23066;8273;1964
+36044;Pontecesures;Pontevedra;3090;1179;1959
+36038;Pontevedra;Pontevedra;83932;15470;1965
+36039;Porriño, O;Pontevedra;21262;6171;
+36040;Portas;Pontevedra;2756;1591;1956
+36045;Redondela;Pontevedra;28909;10158;1968
+36046;Ribadumia;Pontevedra;5151;1891;1955
+36047;Rodeiro;Pontevedra;2211;3442;1946
+36048;Rosal, O;Pontevedra;6601;3540;1969
+36049;Salceda de Caselas;Pontevedra;9440;3104;1967
+36050;Salvaterra de Miño;Pontevedra;10936;5250;1965
+36051;Sanxenxo;Pontevedra;18188;8365;1978
+36052;Silleda;Pontevedra;8920;5187;1953
+36053;Soutomaior;Pontevedra;7677;2439;1963
+36054;Tomiño;Pontevedra;13804;6036;1974
+36055;Tui;Pontevedra;17425;7565;1962
+36056;Valga;Pontevedra;5925;2741;1962
+36057;Vigo;Pontevedra;295729;42029;1965
+36059;Vila de Cruces;Pontevedra;4934;3280;1952
+36058;Vilaboa;Pontevedra;5883;2870;1974
+36060;Vilagarcía de Arousa;Pontevedra;38168;9946;1969
+36061;Vilanova de Arousa;Pontevedra;10211;4989;1968
+
+Habitantes y nombres: INE, cifras oficiales de población a 1 de enero de 2026.
+"Edificios y años: Dirección General del Catastro (CC BY 4.0); Diputación Foral de Álava (CC BY 4.0), Diputación Foral de Bizkaia, Diputación Foral de Gipuzkoa (CC BY-SA 4.0) y Gobierno de Navarra (CC BY 4.0). Solo cuentan los edificios que siguen en pie."
+El año medio falta donde menos de 80 de cada 100 edificios tienen año, o donde muchos años del registro son dudosos.
+Novetlè (Valencia) y Usansolo (Bizkaia) no llevan edificios: el Catastro que usamos no los da por separado.
+Puedes usar esta lista citando las fuentes y cesio.es/pueblos: licencia CC BY 4.0 (la de Gipuzkoa, CC BY-SA 4.0).
+https://cesio.es/pueblos/todos/
