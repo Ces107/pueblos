@@ -147,11 +147,11 @@
     return Math.min(1 + d, 1.6 + begin);
   }
   // they wrote more than the list has: Zahara de la Sierra, for Zahara
-  const longer = (k, x, t) => x.length > 3 && !t.of && k.replace(/ /g, '').startsWith(x) && k.startsWith(x.slice(0, 4)) && t.keys.some((y) => k.startsWith(y + ' '));
+  const longer = (k, c, x, t) => x.length > 3 && !t.of && c.startsWith(x) && k.startsWith(x.slice(0, 4)) && t.keys.some((y) => k.startsWith(y + ' '));
   // how unlike the written name `w` { k, c, s, has, max } one name [sound, letters together, which letters] of a place is
   function unlike(w, [y, x, m, b], t) {
     if (y === w.s) return 0;
-    let r = longer(w.k, x, t) ? 2.5 : 9;
+    let r = longer(w.k, w.c, x, t) ? 2.5 : 9;
     if (w.s.length > 3 && y.startsWith(w.s)) r = 1;
     if (w.max && r > 1 && w.b.length > 7 && (b !== x || w.b !== w.c) && Math.abs(b.length - w.b.length) <= w.max) r = Math.min(r, 1.1 + far(w.b, b, w.max));
     if (w.max && r > 1 && x.length >= w.c.length - w.max && bits(w.has & ~m) <= w.max) r = Math.min(r, wrong(w.c, x, w.max));
@@ -160,7 +160,7 @@
   function alike(l, k0) {
     const k = k0.replace(ART, ''), c = k.replace(/ /g, ''), w = { k, c, s: sound(k), b: bare(k), has: letters(c), max: [5, 9].filter((n) => c.length >= n).length }, out = [];
     for (const t of l) {
-      const r = Math.min(9, ...heard(t).map((x) => unlike(w, x, t)));
+      let r = 9; for (const x of heard(t)) r = Math.min(r, unlike(w, x, t));
       if (r < 9) out.push([r, r + (t.of ? 0.5 : 0), t]);
     }
     // one of them is nearly what they wrote: those that only begin like it are noise
@@ -204,6 +204,14 @@
     }
     return rows;
   }
+  // like it: where they say, then the councils; the villages too when no council sounds the same («puerto pollensa» is the port of Pollença, not El Puerto de Santa María)
+  function close(here, l, small, k) {
+    const a = alike(here, k); if (a.length) return a;
+    const b = alike(l, k); if (b.some((r) => r[0] < 1)) return b;
+    const all = [...b, ...alike(small, k)]; return all.some((r) => r[0] < 2.5) ? all.filter((r) => r[0] < 2.5) : all;
+  }
+  // «yo soy de Turrillas», «mi pueblo es Cox»: only when the whole is no name
+  const LEAD = /^(?:hola )?(?:(?:yo |nosotros )?(?:soy|somos|vivo|naci) (?:de|del|en) |(?:mi|el|nuestro) pueblo (?:es|se llama) |(?:el mio|el nuestro) es |pueblo (?:de )?|ayuntamiento de |enciende |encender )(?=...)/;
   // l: councils or towns, small: villages (may be empty) -> the places, the best first
   function search(l, small, text) {
     const [k, w] = read(text), where = landOf(w) ? '' : w;
@@ -211,9 +219,10 @@
     const all = k.length > 2 ? [...l, ...small] : l;
     let rows = exact(all, k, where);
     if (!good(rows) && /\S\/\S/.test(text)) return search(l, small, text.split('/')[0]);
+    if (!good(rows) && LEAD.test(k)) { const r = search(l, small, k.replace(LEAD, '')); if (r.length && !r[0].near) return r; }
     if (!good(rows) && where) rows = exact(all, k, '');              // the place they say is not where the list has it
     if (!good(rows) && k.length > 3) {
-      const here = where ? all.filter((t) => inside(t, where)) : [], some = [here, l, small].reduce((r, x) => (r.length ? r : alike(x, k)), []);
+      const here = where ? all.filter((t) => inside(t, where)) : [], some = close(here, l, small, k);
       rows = [...some, ...rows.map((r) => [r[0] + 5, r[1] + 5, r[2]])];
       if (!rows.length) return nearest(l, k).map((r) => ({ ...r[2], near: true }));
     }
@@ -240,12 +249,17 @@
     async function read1(cc) { const j = await json(cc === 'es' ? 'index.json' : cc + '.json'); return cc === 'es' ? spain(j) : abroad(j, cc); }
     async function read2() { const [j, l] = await Promise.all([json('villages.json'), list()]); return hamlets(j, l); }
     const list = (cc) => once(cc || 'es', () => read1(cc || 'es')), villages = () => once('villages', read2);
-    let ready = false;
+    let ready = false, warm = null;
+    // how each village sounds is worked out in small pieces: done at once, it stops the letters of who is typing
+    const heat = (small) => warm || (warm = (async () => {
+      for (let i = 0; i < small.length;) { const end = Date.now() + 8; while (i < small.length && Date.now() < end) heard(small[i++]); await new Promise((ok) => setTimeout(ok)); }
+    })());
     async function find(text, o) {
       const cc = (o && o.cc) || 'es', l = await list(cc), more = cc === 'es' && read(text)[0].length > 2;
       if (more && o && o.first && !ready) { const r = search(l, [], text); if (r.length && !r[0].near) o.first(r); }
       const small = more ? await villages().catch(() => []) : [];
       ready = ready || small.length > 0;
+      if (small.length) { const all = heat(small), [k, w] = read(text); if (!good(exact([...l, ...small], k, landOf(w) ? '' : w))) await all; }
       return search(l, small, text);
     }
     return { list, villages, find };
