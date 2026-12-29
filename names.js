@@ -45,11 +45,30 @@
   }
   const spain = (j) => addresses(j.t.map((a) => ({ id: a[0], cc: 'es', name: a[1], n: a[2], pop: a[3], lon: a[4], lat: a[5], prov: j.prov[a[0].slice(0, 2)] || '', main: a[7] ? a[6] : '',
     ...others(a[1], a[7] ? a[6] : '', [a[6], ...(a[8] || '').split('|')]) })), j.slug || {});
+  // A small place has only its official name: 'el Port de Sagunt' answers to 'Puerto de Sagunto' too, 'Santa Ponça' to 'Santa Ponsa', 'Praia de Panxón' to 'Playa de Panxón'
+  const SPANISH = { port: 'puerto', porto: 'puerto', platja: 'playa', platges: 'playas', praia: 'playa', grau: 'grao', sant: 'san', vila: 'villa', vilanova: 'villanueva', vilafranca: 'villafranca', barri: 'barrio', bairro: 'barrio', estacio: 'estacion', colonia: 'colonia', torre: 'torre', illa: 'isla', castell: 'castillo', pont: 'puente', ponte: 'puente', serra: 'sierra', vall: 'valle', els: 'los', les: 'las', os: 'los', as: 'las', dos: 'de los', das: 'de las', do: 'del', da: 'de la', i: 'y', e: 'y', nou: 'nuevo', nova: 'nueva', vell: 'viejo', vella: 'vieja' };
+  function inSpanish(name, pairs) {
+    const w = name.toLowerCase().replace(/ç/g, 's').replace(/\bd['’]/g, 'de ').replace(/\b[ls]['’]/g, ''), k = flat(w).split(' ').map((x) => pairs[x] || (Object.prototype.hasOwnProperty.call(SPANISH, x) ? SPANISH[x] : x)).join(' ');
+    return k === flat(name) ? '' : k;
+  }
+  const BOTH = /^(0[378]|1[257]|2[57]|3[26]|4[36])/;   // the provinces with Catalan, Valencian or Galician names
+  function wordsOf(o) {   // Sagunt/Sagunto: { sagunt: 'sagunto' }; Castelló de la Plana/Castellón de la Plana: { castello: 'castellon' }
+    const out = {}, own = o.name.split('/'), l = own.length > 1 ? own : [o.name, o.alt[1] || o.alt[0] || ''], [a, b] = l.map((x) => flat(x || '').split(' '));
+    if (b && a.length === b.length) a.forEach((x, n) => { if (x !== b[n] && x.length > 3 && x.slice(0, 1) === b[n].slice(0, 1)) out[x] = b[n]; });
+    return out;
+  }
+  // 'el Port' in Sóller is 'Puerto de Sóller'; 'Grau i Platja' in Gandia, 'Playa de Gandía' and 'Grao de Gandía'
+  const SHORE = { port: ['port', 'puerto'], porto: ['porto', 'puerto'], puerto: ['puerto'], platja: ['platja', 'playa'], praia: ['praia', 'playa'], playa: ['playa'], grau: ['grau', 'grao'], grao: ['grao'], estacio: ['estacio', 'estacion'], estacion: ['estacion'] };
+  function ofTown(name, o) {
+    const w = flat(name).replace(ART, '').split(' ').filter((x) => x !== 'i' && x !== 'y');
+    if (!w.every((x) => Object.prototype.hasOwnProperty.call(SHORE, x))) return [];
+    return w.flatMap((x) => SHORE[x]).flatMap((x) => [o.name, o.main, ...o.alt].filter(Boolean).flatMap((n) => n.split('/')).map((n) => x + ' de ' + n));
+  }
   function hamlets(j, l) {
     const by = new Map(l.map((t) => [t.id, t])), out = [];
     for (const ine of Object.keys(j)) {
-      const o = by.get(ine), of = o ? j[ine] : [];
-      for (const a of of) out.push({ id: ine + '-' + a[0], cc: 'es', name: a[1], n: a[2], pop: a[3], lon: a[4], lat: a[5], prov: o.prov, of: ine, ofName: o.name, slug: o.slug, main: '', alt: [], keys: keysOf([a[1]]), part: [] });
+      const o = by.get(ine), of = o ? j[ine] : [], pairs = o && BOTH.test(ine) ? wordsOf(o) : null;
+      for (const a of of) out.push({ id: ine + '-' + a[0], cc: 'es', name: a[1], n: a[2], pop: a[3], lon: a[4], lat: a[5], prov: o.prov, of: ine, ofName: o.name, slug: o.slug, main: '', alt: [], keys: keysOf([a[1], pairs && inSpanish(a[1], pairs), ...ofTown(a[1], o)]), part: [] });
     }
     return out;
   }
