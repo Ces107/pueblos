@@ -64,11 +64,18 @@
     if (!w.every((x) => Object.prototype.hasOwnProperty.call(SHORE, x))) return [];
     return w.flatMap((x) => SHORE[x]).flatMap((x) => [o.name, o.main, ...o.alt].filter(Boolean).flatMap((n) => n.split('/')).map((n) => x + ' de ' + n));
   }
+  // a neighbourhood of a big city (code from 910000): «Vilapicina i la Torre Llobeta» is found by each half too, and by its district
+  const PARTED = / (?:i|y) |[,\/|-]/, HOOD = /^(?:el |la )?(?:barri|barrio) (?:de |del |de la |de los |de les |d )?/;
+  // how Barcelona's are called in Spanish
+  const SPOKEN = [['gotic', 'gotico'], ['eixample', 'ensanche'], ['carmel', 'carmelo'], ['sant gervasi', 'san gervasio'], ['sant andreu', 'san andres'], ['sant marti', 'san martin'], ['sant antoni', 'san antonio'], ['poblenou', 'pueblo nuevo'], ['poble sec', 'pueblo seco'],
+    ['vila', 'villa'], ['vall d hebron', 'valle de hebron'], ['sarria', 'sarria'], ['marina', 'marina'], ['sant genis', 'san gines'], ['nou barris', 'nueve barrios'], ['ciutat vella', 'ciudad vieja']];
+  const spoken = (x) => SPOKEN.reduce((k, [a, b]) => (' ' + k + ' ').replace(' ' + a + ' ', ' ' + b + ' ').trim(), flat(x));
+  const halves = (a) => { const l = [a[1], ...(PARTED.test(a[1]) ? a[1].split(PARTED).map((x) => x.trim()).filter((x) => x.length > 3) : [])]; return keysOf([...l.slice(1), ...l.map(spoken), flat(a[1]).replace(HOOD, ''), spoken(a[1]).replace(HOOD, '')]); };
   function hamlets(j, l) {
     const by = new Map(l.map((t) => [t.id, t])), out = [];
     for (const ine of Object.keys(j)) {
       const o = by.get(ine), of = o ? j[ine] : [], pairs = o && BOTH.test(ine) ? wordsOf(o) : null;
-      for (const a of of) out.push({ id: ine + '-' + a[0], cc: 'es', name: a[1], n: a[2], pop: a[3], lon: a[4], lat: a[5], prov: o.prov, of: ine, ofName: o.name, slug: o.slug, main: '', alt: [], keys: keysOf([a[1], pairs && inSpanish(a[1], pairs), ...ofTown(a[1], o)]), part: [] });
+      for (const a of of) out.push({ id: ine + '-' + a[0], cc: 'es', name: a[1], n: a[2], pop: a[3], lon: a[4], lat: a[5], prov: o.prov, of: ine, ofName: o.name, slug: o.slug, main: '', alt: [], keys: keysOf([a[1], pairs && inSpanish(a[1], pairs), ...ofTown(a[1], o)]), part: a[0] >= '910000' ? halves(a) : [], ...(a[0] >= '910000' ? { hood: true, district: a[6] || '', zone: a[6] ? keysOf([a[6], ...a[6].split(PARTED).filter((x) => x.length > 3), spoken(a[6])]) : [], big: a[2] * 12 } : null) });
     }
     return out;
   }
@@ -89,7 +96,7 @@
     return k.length > 3 ? 5 : 9;
   }
   // [rank, how good it is, place]: a large place goes before the many small ones called the same
-  function row(t, r) { return [r, r < 4 ? r - Math.min(2.3, Math.log10(1 + (t.pop || 0)) * 0.46) : r, t]; }
+  function row(t, r) { return [r, r < 4 ? r - Math.min(2.3, Math.log10(1 + (t.big || t.pop || 0)) * 0.46) : r, t]; }
   function same(l, k) {
     const out = [];
     for (const t of l) {
@@ -97,6 +104,7 @@
       for (const x of t.keys) r = Math.min(r, how(x, k));
       let p = 9;
       for (const x of t.part) p = Math.min(p, how(x, k));
+      if (t.zone && p > 1 && r > 1) for (const x of t.zone) if (x === k) p = 1.6 - Math.min(0.5, t.big / 1e5);
       if (p < r) out.push([p + 0.3, p + 0.3, t]); else if (r < 9) out.push(row(t, r + (t.of ? 0.5 : 0)));
     }
     return out;
@@ -182,7 +190,7 @@
   }
 
   // ---------------- what was written ----------------
-  const best = (a, b) => a[1] - b[1] || (b[2].pop || 0) - (a[2].pop || 0);
+  const best = (a, b) => a[1] - b[1] || (b[2].big || b[2].pop || 0) - (a[2].big || a[2].pop || 0);
   const long = (k) => { const w = k.split(' '); return w.map((x, i) => ((i < w.length - 1 && SHORT.get(x)) || x)).join(' '); };
   // -> [name, where]: 'Rozas, Las' 'Coruña (A)' are one name; 'Villanueva, Badajoz' and 'Villanueva (Badajoz)' are a name and a place
   function read(q0) {
@@ -194,13 +202,15 @@
   const landOf = (w) => Object.keys(LAND).find((cc) => LAND[cc].includes(w)) || '';
   const good = (rows) => rows.some((r) => r[0] < 4.6);
   // the names that have these letters. 'mostoles madrid': the last words may be the place, when the whole says nothing
+  // «las delicias» is the neighbourhood that its city calls Delicias
+  function equal(l, k0) { const k = CAST[k0] || k0, rows = same(l, k); if (ART.test(k)) for (const r of same(l.filter((t) => t.hood), k.replace(ART, ''))) if (r[0] < 1 && !rows.some((x) => x[2] === r[2])) rows.push(r); return rows; }
   function exact(l, k, where) {
-    if (where) return same(l.filter((t) => inside(t, where)), CAST[k] || k);
-    let rows = same(l, CAST[k] || k);
+    if (where) return equal(l.filter((t) => inside(t, where)), k);
+    let rows = equal(l, k);
     const w = k.split(' ');
     for (let i = w.length - 1; i > 0 && !good(rows); i--) {
       const head = w.slice(0, i).join(' '), tail = w.slice(i).join(' ');
-      if (tail.length > 2 && !ART.test(tail + ' ')) { const some = same(l, CAST[head] || head).filter((r) => r[0] < 4.6 && inside(r[2], tail)); if (some.length) rows = some; }
+      if (tail.length > 2 && !ART.test(tail + ' ')) { const some = equal(l, head).filter((r) => r[0] < 4.6 && inside(r[2], tail)); if (some.length) rows = some; }
     }
     return rows;
   }
@@ -211,7 +221,7 @@
     const all = [...b, ...alike(small, k)]; return all.some((r) => r[0] < 2.5) ? all.filter((r) => r[0] < 2.5) : all;
   }
   // «yo soy de Turrillas», «mi pueblo es Cox»: only when the whole is no name
-  const LEAD = /^(?:hola )?(?:(?:yo |nosotros )?(?:soy|somos|vivo|naci) (?:de|del|en) |(?:mi|el|nuestro) pueblo (?:es|se llama) |(?:el mio|el nuestro) es |pueblo (?:de )?|ayuntamiento de |enciende |encender )(?=...)/;
+  const LEAD = /^(?:hola )?(?:(?:yo |nosotros )?(?:soy|somos|vivo|naci) (?:de|del|en) |(?:mi|el|nuestro) pueblo (?:es|se llama) |(?:el mio|el nuestro) es |pueblo (?:de )?|(?:el )?(?:barrio|barri|distrito|districte) (?:de |del |d )?|ayuntamiento de |enciende |encender )(?=...)/;
   // l: councils or towns, small: villages (may be empty) -> the places, the best first
   function search(l, small, text) {
     const [k, w] = read(text), where = landOf(w) ? '' : w;
@@ -219,6 +229,7 @@
     const all = k.length > 2 ? [...l, ...small] : l;
     let rows = exact(all, k, where);
     if (!good(rows) && /\S\/\S/.test(text)) return search(l, small, text.split('/')[0]);
+    if (HOOD.test(k) && small.length) { const r = equal(small.filter((t) => t.hood && (!where || inside(t, where))), k.replace(HOOD, '')).filter((x) => x[0] < 2); if (r.length) return r.sort(best).slice(0, 8).map((x) => x[2]); }
     if (!good(rows) && LEAD.test(k)) { const r = search(l, small, k.replace(LEAD, '')); if (r.length && !r[0].near) return r; }
     if (!good(rows) && where) rows = exact(all, k, '');              // the place they say is not where the list has it
     if (!good(rows) && k.length > 3) {
@@ -234,7 +245,7 @@
   const under = (...l) => l.filter((x, i) => x && l.indexOf(x) === i).join(', '), clean = (x) => x.charAt(0).toUpperCase() + x.slice(1).replace(/\|/g, '/');
   function said(t, text) {
     const k = read(text)[0], has = (x) => (' ' + flat(x)).includes(' ' + k);
-    if (t.of) return [clean(t.name), under(t.ofName, t.prov)];
+    if (t.of) return [clean(t.name), under(t.district, t.ofName, t.prov)];
     const other = t.near || has(t.name) ? '' : [t.main, ...t.alt].find((x) => x && has(x));
     return other ? [clean(other), under(clean(t.name), t.prov)] : [clean(t.name), t.prov];
   }
@@ -265,7 +276,8 @@
     return { list, villages, find };
   }
 
-  const API = { book, said, search, spain, hamlets, abroad, keysOf, flat, slug, landOf, read };
+  const bareOf = (k) => k.replace(LEAD, '');       // «mi pueblo es cox» -> «cox»
+  const API = { book, bareOf, said, search, spain, hamlets, abroad, keysOf, flat, slug, landOf, read };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.TownNames = API;
 })(typeof window !== 'undefined' ? window : globalThis);
