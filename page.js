@@ -5,6 +5,7 @@
   const Q = new URLSearchParams(location.search), EN = (Q.get('lang') || (/^(es|ca|gl|eu|ast|an|oc)\b/i.test(navigator.language || 'es') ? 'es' : 'en')) === 'en', LG = EN ? 'en' : 'es';
   const base = D.querySelector('base') || D.head.insertBefore(D.createElement('base'), D.head.firstChild), ROOT = new URL(base.getAttribute('href') || '.', location.href).href; base.href = ROOT; D.documentElement.lang = LG;
   const num = n => Math.round(n).toLocaleString(EN ? 'en-GB' : 'es-ES', { useGrouping: 'always' });
+  const LIGHT = true;   // true: at the end of the film the first button is «Enciende tu casa» and the book goes below, small. The lead turns it on with /enciende/ (30 Dec); /enciende/ must be online
   const HOME = 'https://cesio.es/pueblos/';   // the public address written in what people send
 
   // ---------- every line, Spanish and English
@@ -61,7 +62,7 @@
     w3: ['La forma de cada edificio y sus plantas son las del Catastro, y se dibujan 3 metros por planta. Donde faltan las plantas, la altura es aproximada. Los colores, los tejados y las ventanas no son los reales.', 'The outline and floors of each building come from the land registry, drawn at 3 metres a floor. Where floors are missing, the height is a guess. Colours, roofs and windows are not the real ones.'],
     priv: ['Privacidad', 'Privacy'], privT: ['Contamos cuántas veces se abre, se ve y se envía cada pueblo, y cuántas se tocan los botones del gigante y del libro, sin cookies y sin saber quién eres. La casa que buscas y tu posición no salen de tu teléfono. Si envías una casa, va dentro del enlace: la ve quien lo recibe y nadie más. Los últimos pueblos y casas se guardan solo en este teléfono.', 'We count how often each town is opened, watched and sent, and how often the giant and book buttons are tapped, without cookies and without knowing who you are. The house you look for and your position never leave your phone. If you send a house, it travels inside the link: only the person who receives it sees it. Your latest towns and houses are kept on this phone only.'], forget: ['Borrar los pueblos y casas guardados aquí', 'Delete the towns and houses kept here'], forgot: ['Borrado', 'Deleted'],
     src: ['Fuentes', 'Sources'], srcT: ['Edificios, años y plantas: Dirección General del Catastro y registros de Navarra, Bizkaia, Gipuzkoa y Álava; años reunidos por IagoFrenandez en GitHub (CC BY 4.0; Gipuzkoa, CC BY-SA). Mapas, fotos aéreas y nombres de pueblos: CC BY 4.0 scne.es, Instituto Geográfico Nacional. Calles: CartoCiudad, CC BY 4.0 scne.es. Relieve: Mapzen, Tilezen y sus fuentes. Habitantes: INE y P. Vall Prat, Historical municipal boundaries of Spain (CC BY 4.0). Citas de hacia 1850: diccionario de Pascual Madoz. Iglesias, castillos y nombres de calles dibujados: © colaboradores de OpenStreetMap. Fechas de monumentos: Wikidata (CC0).', 'Buildings, years and floors: Dirección General del Catastro and the registers of Navarre, Bizkaia, Gipuzkoa and Álava; years gathered by IagoFrenandez on GitHub (CC BY 4.0; Gipuzkoa CC BY-SA). Maps, aerial photos and names of villages: CC BY 4.0 scne.es, Instituto Geográfico Nacional. Streets: CartoCiudad, CC BY 4.0 scne.es. Relief: Mapzen, Tilezen and their sources. People: INE and P. Vall Prat, Historical municipal boundaries of Spain (CC BY 4.0). Quotations from about 1850: dictionary by Pascual Madoz. Churches, castles and street names drawn: © OpenStreetMap contributors. Dates of monuments: Wikidata (CC0).'],
-    tes: ['De los mismos autores', 'From the same makers'], tesB: ['Teselo, juego gratis para Android', 'Teselo, a free Android game'], book: ['Libro: {a}, casa a casa', 'Book: {a}, house by house'], bookP: ['Libro: los pueblos de {a}', 'Book: the towns of {a}'], bookE: ['Libro: los pueblos de España que quedaron bajo un embalse', 'Book: the villages of Spain now under a reservoir'], provs: ['Ver los pueblos por provincias', 'See the towns by province'],
+    tes: ['De los mismos autores', 'From the same makers'], tesB: ['Teselo, juego gratis para Android', 'Teselo, a free Android game'], book: ['Libro: {a}, casa a casa', 'Book: {a}, house by house'], bookP: ['Libro: los pueblos de {a}', 'Book: the towns of {a}'], bookE: ['Libro: los pueblos de España que quedaron bajo un embalse', 'Book: the villages of Spain now under a reservoir'], provs: ['Ver los pueblos por provincias', 'See the towns by province'], light: ['Enciende tu casa', 'Light your house'],
     fewB: ['El Catastro solo tiene {n} edificios en el centro de {a}: muy pocos para la película.', 'The land register has only {n} buildings in the centre of {a}: too few for the film.'], fewV: ['En el mismo municipio hay más edificios en:', 'In the same municipality there are more in:'], fewGo: ['Verla de todos modos', 'Watch it anyway']
   };
   const PC = matchMedia('(hover:hover) and (pointer:fine)').matches, onPC = s => PC ? s.replace(/teléfono/g, 'ordenador').replace(/phone/g, 'computer') : s;   // the words name the machine in front of the reader
@@ -85,15 +86,12 @@
   const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   // letters that sound the same in Spain are the same letter here: b/v, c/k/qu, c/z/s, g/j/x, ll/y, silent h, doubled letters
   const sound = s => plain(s).replace(/tx|tz/g, 'ch').replace(/ch/g, '1').replace(/ny/g, 'n').replace(/qu(?=[ei])/g, 'k').replace(/gu(?=[ei])/g, 'g').replace(/g(?=[ei])/g, 'j').replace(/c(?=[ei])/g, 's').replace(/ll/g, 'y').replace(/ph/g, 'f').replace(/[ck]/g, 'k').replace(/z/g, 's').replace(/v/g, 'b').replace(/x/g, 'j').replace(/h/g, '').replace(/(.)\1+/g, '$1');
-  const OTHER = { '08298': 'Vich', 17079: 'Gerona', 25120: 'Lérida', 15030: 'La Coruña', 32054: 'Orense', '07026': 'Ibiza', '07032': 'Mahón', '07015': 'Ciudadela', 20069: 'San Sebastián', '01059': 'Vitoria', 31201: 'Pamplona', 48020: 'Bilbo', 20036: 'Fuenterrabía', 20067: 'Rentería', 36051: 'Sangenjo', 36060: 'Villagarcía de Arosa', 46250: 'València', '07040': 'Palma de Mallorca', 25203: 'Seo de Urgel', 15078: 'Santiago', 38038: 'Tenerife', 35016: 'Gran Canaria' };
-  const ART = /^(el|la|los|las|els|les|l|a|o|as|os|es|sa|ses|en|na) /;
   let towns = null, all = null, bySlug = null, byId = null, asked = 0;
   const slugOf = s => plain(s).replace(/ /g, '-');
-  function ready(t) {   // the ways a place can be written
+  function ready(t) {
     t.name = t.name.charAt(0).toUpperCase() + t.name.slice(1);
     if (t.id.includes('-')) { t.of = t.of || t.id.slice(0, 5); } t.prov = PROV[Number(t.id.slice(0, 2)) - 1] || t.prov || '';
-    const names = [t.name, ...t.name.split('/'), ...(t.alt || []), t.main, OTHER[t.id]].filter(Boolean).map(plain); for (const n of [...names]) { if (ART.test(n)) { names.push(n.replace(ART, '')); } }
-    const own = new Set([...t.name.split('/'), t.name, t.main, OTHER[t.id]].filter(Boolean).flatMap(x => [plain(x), plain(x).replace(ART, '')])); t.ways = [...new Set(names)]; t.minor = new Set(t.ways.filter(n => !own.has(n)).flatMap(n => [n, sound(n)])); t.snd = [...new Set(names.map(sound))]; t.big = Math.min(1.1, Math.log10(1 + (t.pop || t.n || 0)) * .2) - (t.of ? .6 : 0); byId.set(t.id, t);
+    byId.set(t.id, t);
   }
   async function load() {
     if (towns) { return towns; }
@@ -104,21 +102,8 @@
   async function loadAll() {   // the 20,000 villages that belong to another council come in a second file
     await load(); if (!all && TownData.villages) { const v = await TownData.villages(); v.forEach(ready); all = towns.concat(v); } return all || towns;
   }
-  function off(a, b, max) {   // how many letters must change for a to be the start of b (a swap counts one)
-    let p2 = null, p = Array.from({ length: b.length + 1 }, (_, i) => i);
-    for (let i = 1; i <= a.length; i++) { const r = [i]; let low = i; for (let j = 1; j <= b.length; j++) { let v = Math.min(p[j] + 1, r[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (p2 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) { v = Math.min(v, p2[j - 2] + 1); } r.push(v); low = Math.min(low, v); } if (low > max) { return 99; } p2 = p; p = r; }
-    return Math.min(...p) + (p[b.length] <= max ? 0 : .3);
-  }
-  function search(q) {
-    const parts = q.split(/[,(]/), only = parts.length > 1 ? plain(parts[1]) : '', k = plain(only ? parts[0] : q), s = sound(only ? parts[0] : q); if (!k) { return []; }
-    const L = (k.length > 2 && all || towns).filter(t => !only || plain(t.prov).startsWith(only) || t.of && byId.get(t.of).ways[0].startsWith(only)), out = [], max = s.length < 4 ? 0 : s.length < 8 ? 1 : 2;
-    for (const t of L) {
-      let r = 99; for (const n of t.ways) { r = Math.min(r, (n === k ? 0 : n.startsWith(k + ' ') ? 1 : n.startsWith(k) ? 1.2 : n.includes(' ' + k) ? 2.2 : 99) + (t.minor.has(n) ? .8 : 0)); }
-      if (r > 2) { for (const n of t.snd) { r = Math.min(r, (n === s ? 1.1 : n.startsWith(s) ? 1.8 : n.includes(' ' + s) ? 2.6 : 99) + (t.minor.has(n) ? .8 : 0)); } } if (r < 50) { out.push([r - t.big, t]); }
-    }
-    if (max && !out.some(r => r[0] < 1.9)) { const had = new Set(out.map(r => r[1])); for (const t of L) { if (had.has(t)) { continue; } let d = 99; for (const n of t.snd) { if (n[0] === s[0] || n[1] === s[0] || n[0] === s[1]) { d = Math.min(d, off(s, n, max)); } } if (d < 50) { out.push([3 + d - t.big, t]); } } }
-    out.sort((a, b) => a[0] - b[0]); return out.slice(0, 7).map(r => r[1]);
-  }
+  // names.js, which data.js brings: one search for all the pages and for Teselo
+  const search = q => TownNames.search(towns, all ? all.slice(towns.length) : [], q).slice(0, 7).map(t => byId.get(t.id));
   const provLine = t => t.prov === t.name || t.name.split('/').includes(t.prov) ? (/^(ceuta|melilla)$/i.test(t.prov) ? '' : T('provOf', { a: t.prov })) : t.prov;
   const where = t => t.of && byId.get(t.of) ? `${T('of')} ${byId.get(t.of).name}, ${t.prov}` : t.main && TownData.title ? `${TownData.title(t).replace(/^[^,]*, /, '')}, ${t.prov}` : provLine(t);
   const broken = s => s.replace(/\//g, '/\u200b'), under = t => t.of ? where(t) : t.main ? T('mainT', { a: t.main }) + ' · ' + t.prov : provLine(t);   // under the name: where it is, and which town is seen when the council has another name
@@ -140,7 +125,7 @@
   $('q').onkeydown = e => { if (e.key === 'Enter') { const b = $('hits').querySelector('button.hit'); if (b) { b.click(); } } };
 
   // how often each town is opened, seen and sent: a count for the town, never the house, the position or the person
-  function tell(ev) { if (location.hostname !== 'cesio.es') { return; } try { navigator.sendBeacon('https://gamekit-api.onrender.com/v1/city/web', new Blob([JSON.stringify({ ev, city: 'pueblos', block: town ? Number(town.id.slice(0, 5)) : -1 })], { type: 'text/plain' })); } catch (e) { /* no matter */ } }
+  function tell(ev, how) { if (location.hostname !== 'cesio.es') { return; } try { navigator.sendBeacon('https://gamekit-api.onrender.com/v1/city/web', new Blob([JSON.stringify({ ev, how, city: 'pueblos', block: town ? Number(town.id.slice(0, 5)) : -1 })], { type: 'text/plain' })); } catch (e) { /* no matter */ } }
 
   // ---------- one town
   let film = null, town = null, house = null, facts = null, st = null, turn = 0, given = false, hist = null, streets = null, streetsP = null, lastTick = -1, everything = null;
@@ -180,12 +165,21 @@
       if (me !== turn) { f.close(); return; } film = f; if (!o.anyway && !first.length && f.town.count < 25 && await few(t, f.town.list.length, me)) { return; } if (me !== turn) { return; }
     } catch (e) { console.warn(e); if (me === turn) { hideQuestion(); fail(T('err', { a: t.name })); } return; }
     for (const [i, k] of first.entries()) { const h = film.town.list.find(b => b.ref === k.ref); if (h) { kin.push({ h, w: k.w, st: o.streets && o.streets[i] || '' }); } }
-    const bk = bookOf(t); $('book').hidden = !bk; if (bk) { $('book').href = bk[0]; $('book').textContent = bk[1]; $('book').onclick = () => tell('book'); } seeToo(me);
+    const bk = bookOf(t); $('book').hidden = !bk; if (bk) { $('book').href = bk[0]; $('book').textContent = bk[1]; $('book').onclick = () => tell('book', bk[2]); } door(t); seeToo(me); shelf(t, me);
     if (pend || skipped || $('who').hidden) { begin(); } else { B.dataset.ask = 1; say('film'); if (film.opening) { film.seek(-film.opening); } else { film.setYear(2027); film.whole(); } } window.ready = true;
   }
   function begin() {   // the question is answered or left out: the film
     hideQuestion(); delete B.dataset.ask; if (pend) { const h = homeNear(pend.lon, pend.lat); if (h) { kin = [{ h, w: '', st: pend.label }]; } else { hint(T('fNone'), 5, true); } pend = null; }
     marks(); remember(); say('film'); years(); inset(); film.play(); tell('play');
+  }
+  // the page of the book «Todos los pueblos» where this town is: at the end of the film, in place of the button of the atlas; the book of the town itself or of its province stays. Nothing until book-page.js has the address of the book
+  let lib = null; const bookPage = () => lib = lib || new Promise((ok, no) => D.head.append(el('script', { src: ROOT + 'book-page.js', onload: () => ok(window.BookPage), onerror: () => { lib = null; no(new Error('book-page.js')); } })));
+  async function shelf(t, me) {
+    let s = $('bookpage'); if (s) { s.remove(); }
+    try { const K = await bookPage(), low = innerHeight < 760, o = { en: EN, tell, small: low }, [a, b] = await Promise.all([K.card(t, o), low ? null : K.drowned(t, o)]); if (me !== turn || !a) { return; } s = el('div', { id: 'bookpage' }, a, b); $('book').after(s); if ((bookOf(t) || [])[2] !== 'propio') { $('book').hidden = true; } if (B.dataset.p === 'end') { inset(); } } catch (e) { /* the old button stays */ }
+  }
+  function door(t) {   // the last button of the film: the same village at night, where each one lights his own house
+    if (!LIGHT) { return; } let a = $('light'); if (!a) { a = el('a', { id: 'light', textContent: T('light') }); $('acts').prepend(a); B.dataset.light = 1; } const c = t.of ? byId.get(t.of) : t; a.href = new URL(`../enciende/${c.slug}/${t.of ? '#lugar=' + t.id.slice(6) : ''}`, ROOT).href;
   }
   function marks() { if (!film) { return; } aim(kin); $('mine').lastChild.textContent = T(kin.length ? 'more' : 'mine'); }
   const label = k => k.st ? (k.w ? who(k.w) + ', ' : '') + k.st : who(k.w);   // painted by the film over the first house
@@ -197,7 +191,7 @@
     hideQuestion(); bar(0); $('waitbox').querySelector('em').replaceChildren(el('p', { textContent: T('fewB', { a: t.name, n }) }), ...(V.length ? [el('p', { textContent: T('fewV') }), ...V.flatMap(v => [btn(v.name, () => open(v), 'go'), el('p')])] : []), btn(T('fewGo'), () => open(t, { stay: true, anyway: true })), el('p'), btn(T('other'), leave)); return true;
   }
   const villagesOf = async t => (await loadAll().catch(() => [])).filter(v => v.of === (t.of || t.id) && v.id !== t.id && v.n > 20).sort((a, b) => b.n - a.n);
-  const bookOf = t => { const K = window.BOOKS || {}, i = t.of || t.id, p = i.slice(0, 2); return K[i] ? [K[i], T('book', { a: t.of ? byId.get(t.of).name : t.name })] : K[p] ? [K[p], T('bookP', { a: t.prov })] : K.es ? [K.es, T('bookE')] : null; };   // the town's own book, its province's, or the atlas of the drowned villages
+  const bookOf = t => { const K = window.BOOKS || {}, i = t.of || t.id, p = i.slice(0, 2); return K[i] ? [K[i], T('book', { a: t.of ? byId.get(t.of).name : t.name }), 'propio'] : K[p] ? [K[p], T('bookP', { a: t.prov }), 'propio'] : K.es ? [K.es, T('bookE'), 'agua'] : null; };   // the town's own book, its province's, or the atlas of the drowned villages
   async function seeToo(me) {   // two places nearby, for the end of the film
     const V = (await villagesOf(town)).filter(v => v.n >= 40), here = t => (t.lon - town.lon) ** 2 * .58 + (t.lat - town.lat) ** 2; if (me !== turn) { return; }
     const L = (town.of ? [byId.get(town.of)] : []).concat(V.sort((a, b) => here(a) - here(b)).slice(0, 2), towns.filter(t => t !== town && t.id !== town.of && t.n >= 60 && t.lon).sort((a, b) => here(a) - here(b)).slice(0, 2)).slice(0, 2);
@@ -453,7 +447,9 @@
     const f = [], a = D.querySelector('article.about'), l = town && facts && facts.lines ? once(facts.lines[LG] || []) : [];
     if (town) { f.push(el('h2', { textContent: town.name })); if (a && !town.of && a.dataset.id === town.id) { const c = a.cloneNode(true); c.querySelectorAll('h1').forEach(x => x.remove()); f.push(c); } else if (l.length) { f.push(el('ul', { className: 'facts' }, ...l.map(t => el('li', { textContent: t })))); } }
     f.push(el('h3', { textContent: T('what') }), ...['w1', 'w2', 'w3'].map(k => el('p', { textContent: T(k) })), el('h3', { textContent: T('src') }), el('p', { textContent: T('srcT') }), el('h3', { textContent: T('priv') }), el('p', { textContent: T('privT') }));
-    if (kept().length) { const x = btn(T('forget'), () => { keepAll([]); x.replaceWith(el('p', { textContent: T('forgot') })); }); f.push(x); } const bk = town && bookOf(town); if (bk) { f.push(el('p'), el('a', { className: 'big go', href: bk[0], target: '_blank', rel: 'noopener', textContent: bk[1], onclick: () => tell('book') })); }
+    if (kept().length) { const x = btn(T('forget'), () => { keepAll([]); x.replaceWith(el('p', { textContent: T('forgot') })); }); f.push(x); } const bk = town && bookOf(town); if (bk) {
+      const a = el('a', { className: 'big go', href: bk[0], target: '_blank', rel: 'noopener', textContent: bk[1], onclick: () => tell('book', bk[2]) }); f.push(el('p'), a); bookPage().then(K => K.card(town, { en: EN, tell })).then(c => { if (c) { a.replaceWith(c); } }).catch(() => null);
+    }
     f.push(el('h3', { textContent: T('tes') }), el('div', { className: 'col' }, town && el('a', { className: 'big', href: giant(house), target: '_blank', rel: 'noopener', textContent: T('giant', { a: town.name }), onclick: () => tell('install') }), el('a', { className: 'big', href: 'https://play.google.com/store/apps/details?id=io.github.ces107.teselo', target: '_blank', rel: 'noopener', textContent: T('tesB') }))); sheet(...f);
   }
   $('name').onclick = $('credit').onclick = $('credit0').onclick = infoSheet;
