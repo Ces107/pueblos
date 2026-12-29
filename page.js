@@ -174,9 +174,10 @@
   }
   // the page of the book «Todos los pueblos» where this town is: at the end of the film, in place of the button of the atlas; the book of the town itself or of its province stays. Nothing until book-page.js has the address of the book
   let lib = null; const bookPage = () => lib = lib || new Promise((ok, no) => D.head.append(el('script', { src: ROOT + 'book-page.js', onload: () => ok(window.BookPage), onerror: () => { lib = null; no(new Error('book-page.js')); } })));
+  let noted = 0, eyed = 0; const count = (ev, how) => { if (ev === 'shelf' && noted++) { return; } tell(ev, how); };   // «shelf» = a book was on the screen: once in a visit, the button as much as the card
   async function shelf(t, me) {
     let s = $('bookpage'); if (s) { s.remove(); }
-    try { const K = await bookPage(), low = innerHeight < 760, o = { en: EN, tell, small: low }, [a, b] = await Promise.all([K.card(t, o), low ? null : K.drowned(t, o)]); if (me !== turn || !a) { return; } s = el('div', { id: 'bookpage' }, a, b); $('book').after(s); if ((bookOf(t) || [])[2] !== 'propio') { $('book').hidden = true; } if (B.dataset.p === 'end') { inset(); } } catch (e) { /* the old button stays */ }
+    try { const K = await bookPage(), low = innerHeight < 760, o = { en: EN, tell: count, small: low }; if (!eyed) { eyed = 1; K.seen($('book'), count); } const [a, b] = await Promise.all([K.card(t, o), low ? null : K.drowned(t, o)]); if (me !== turn || !a) { return; } s = el('div', { id: 'bookpage' }, a, b); $('book').after(s); if ((bookOf(t) || [])[2] !== 'propio') { $('book').hidden = true; } if (B.dataset.p === 'end') { inset(); } } catch (e) { /* the old button stays */ }
   }
   function door(t) {   // the last button of the film: the same village at night, where each one lights his own house
     if (!LIGHT) { return; } let a = $('light'); if (!a) { a = el('a', { id: 'light', textContent: T('light') }); $('acts').prepend(a); B.dataset.light = 1; } const c = t.of ? byId.get(t.of) : t; a.href = new URL(`../enciende/${c.slug}/${t.of ? '#lugar=' + t.id.slice(6) : ''}`, ROOT).href;
@@ -448,7 +449,7 @@
     if (town) { f.push(el('h2', { textContent: town.name })); if (a && !town.of && a.dataset.id === town.id) { const c = a.cloneNode(true); c.querySelectorAll('h1').forEach(x => x.remove()); f.push(c); } else if (l.length) { f.push(el('ul', { className: 'facts' }, ...l.map(t => el('li', { textContent: t })))); } }
     f.push(el('h3', { textContent: T('what') }), ...['w1', 'w2', 'w3'].map(k => el('p', { textContent: T(k) })), el('h3', { textContent: T('src') }), el('p', { textContent: T('srcT') }), el('h3', { textContent: T('priv') }), el('p', { textContent: T('privT') }));
     if (kept().length) { const x = btn(T('forget'), () => { keepAll([]); x.replaceWith(el('p', { textContent: T('forgot') })); }); f.push(x); } const bk = town && bookOf(town); if (bk) {
-      const a = el('a', { className: 'big go', href: bk[0], target: '_blank', rel: 'noopener', textContent: bk[1], onclick: () => tell('book', bk[2]) }); f.push(el('p'), a); bookPage().then(K => K.card(town, { en: EN, tell })).then(c => { if (c) { a.replaceWith(c); } }).catch(() => null);
+      const a = el('a', { className: 'big go', href: bk[0], target: '_blank', rel: 'noopener', textContent: bk[1], onclick: () => tell('book', bk[2]) }); f.push(el('p'), a); bookPage().then(K => { K.seen(a, count); return K.card(town, { en: EN, tell: count }); }).then(c => { if (c) { a.replaceWith(c); } }).catch(() => null);
     }
     f.push(el('h3', { textContent: T('tes') }), el('div', { className: 'col' }, town && el('a', { className: 'big', href: giant(house), target: '_blank', rel: 'noopener', textContent: T('giant', { a: town.name }), onclick: () => tell('install') }), el('a', { className: 'big', href: 'https://play.google.com/store/apps/details?id=io.github.ces107.teselo', target: '_blank', rel: 'noopener', textContent: T('tesB') }))); sheet(...f);
   }
