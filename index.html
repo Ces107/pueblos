@@ -12,6 +12,20 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Map", "name": "Los edificios de España por año de construcción", "description": "Escribe un pueblo o una ciudad de España y mira aparecer cada edificio en el año en que se construyó, sobre los mapas y las fotos aéreas de cada época.", "url": "https://cesio.es/pueblos/", "image": "https://cesio.es/pueblos/page/portada.jpg", "inLanguage": ["es", "en"], "isAccessibleForFree": true, "about": {"@type": "Country", "name": "España"}, "creator": {"@type": "Organization", "name": "Cesio", "url": "https://cesio.es/"}}</script>
 <link rel="icon" href="page/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<style>
+/* the night of the Three Kings: until 6 January at 14:00. The same bar as the front page of cesio.es */
+.tres-reyes{position:relative;z-index:3;flex:none;display:flex;align-items:center;justify-content:center;gap:8px 18px;min-height:60px;padding:calc(9px + env(safe-area-inset-top)) 16px 9px;background:#101a26;border-bottom:1px solid #2b3643;color:#f7f1e0;text-decoration:none;line-height:1.25}
+.tres-reyes[hidden],body[data-typing] .tres-reyes{display:none}
+.tres-reyes svg{width:60px;height:27px;flex:none;stroke:none;fill:#fff4cf}
+.tres-reyes span{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+.tres-reyes b{font-size:18px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#e2b45a}
+.tres-reyes small{font-size:16px;color:#c9c3b2}
+@media (max-width:760px){.tres-reyes small{display:none}.tres-reyes b{font-size:17px}}
+body[data-s=home] .tres-reyes:not([hidden])~#hero{background-position:50% 0}.tres-reyes:not([hidden])~#hero video{object-position:50% 0}
+.tres-reyes:hover,.tres-reyes:focus-visible{background:#131c27}
+.tres-reyes:focus-visible{outline:3px solid #e2b45a;outline-offset:-5px}
+@media (min-aspect-ratio:1/1){.tres-reyes{position:absolute;left:0;right:0;top:0}.tres-reyes:not([hidden])~#ask,.tres-reyes:not([hidden])~#hero{margin-top:60px}}
+</style>
 </head><body data-s="home">
 <canvas id="c" aria-label=""></canvas>
 <canvas id="still" hidden></canvas>
@@ -46,6 +60,8 @@
 </footer>
 
 <main id="home">
+<a class="tres-reyes" id="tres-reyes" href="https://cesio.es/reyes/" hidden><svg viewBox="0 0 76 34" aria-hidden="true" fill="#fff4cf"><path d="M12 15l1.7 7.3L21 24l-7.3 1.7L12 33l-1.700-7.300L3 24l7.300-1.700zM38 8l1.700 7.300L47 17l-7.300 1.700L38 26l-1.700-7.300L29 17l7.300-1.700zM64 1l1.700 7.300L73 10l-7.300 1.700L64 19l-1.700-7.300L55 10l7.300-1.700z"/></svg><span><b>¿A qué hora vienen los Reyes Magos a tu casa?</b><small>La noche del martes 5 de enero, pueblo a pueblo</small></span></a>
+<script>if(Date.now()<Date.parse('2027-01-06T14:00:00+01:00'))document.getElementById('tres-reyes').hidden=false</script>
   <div id="hero"><video id="loop" muted loop playsinline preload="none"></video></div>
   <div id="ask">
     <h1 data-t="h1">Mira crecer tu pueblo, casa a casa</h1>
